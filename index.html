@@ -2885,6 +2885,7 @@ themeToggle.addEventListener('click',()=>{
 const search=document.getElementById('search'),country=document.getElementById('country'),status=document.getElementById('status'),cards=document.getElementById('cards');
 const archiveSearch=document.getElementById('archiveSearch');
 let category='All', lens='All';
+const searchIndex=new Map();
 places.forEach(p=>searchIndex.set(String(p.id),buildSearchText(p)));
 function populateSearchSuggestions(){
   const list=document.getElementById('anomalySearchSuggestions');
@@ -2922,7 +2923,7 @@ const searchSynonyms={
   structure:['structure','building','monument','installation','man-made'],
   satellite:['satellite','aerial','google earth','imagery','overhead']
 };
-const searchIndex=new Map();
+
 function buildSearchText(p){
   const id=String(p.id);
   const note=typeof researchNotes!=='undefined'?researchNotes[id]:null;
