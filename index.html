@@ -437,22 +437,15 @@ const globe=Globe()(globeEl)
   .atmosphereAltitude(0.16)
   .enablePointerInteraction(true)
   .showPointerCursor(true)
-  .htmlElementsData([])
-  .htmlLat(p=>p.lat)
-  .htmlLng(p=>p.lon)
-  .htmlElement(p=>{
-    const pin=document.createElement('div');
-    const color=(p.investigationStatus==="Unidentified"||p.investigationStatus==="Under investigation"||p.investigationStatus==="Disputed")?"#ffb52e":"#fff06a";
-    pin.className='earth-map-pin';
-    pin.innerHTML='<svg viewBox="0 0 32 42" width="30" height="40" aria-hidden="true"><path d="M16 1.5C7.8 1.5 1.5 7.8 1.5 16c0 10.2 14.5 24.2 14.5 24.2S30.5 26.2 30.5 16C30.5 7.8 24.2 1.5 16 1.5Z" fill="'+color+'" stroke="#18232a" stroke-width="1.8"/><circle cx="16" cy="15.5" r="6.1" fill="#17232a" stroke="#f5f7f2" stroke-width="2"/></svg>';
-    pin.title=p.name+' · '+p.country;
-    pin.setAttribute('role','button');
-    pin.setAttribute('aria-label','Open '+p.name);
-    pin.addEventListener('click',event=>{event.stopPropagation();showDiscovery(p)});
-    return pin;
-  })
-  .htmlAltitude(0.025)
-  .htmlTransitionDuration(0)
+  .pointsData([])
+  .pointLat(p=>p.lat)
+  .pointLng(p=>p.lon)
+  .pointAltitude(0.018)
+  .pointRadius(0.72)
+  .pointColor(p=>(p.investigationStatus==="Unidentified"||p.investigationStatus==="Under investigation"||p.investigationStatus==="Disputed")?"#ffb52e":"#fff06a")
+  .pointResolution(12)
+  .pointsMerge(false)
+  .onPointClick(p=>showDiscovery(p))
 globe.controls().autoRotate=false;
 globe.controls().enableDamping=true;
 globe.controls().dampingFactor=0.08;
@@ -474,7 +467,7 @@ window.addEventListener('resize',()=>globe.width(globeEl.clientWidth).height(glo
 const search=document.getElementById('search'),country=document.getElementById('country'),status=document.getElementById('status'),cards=document.getElementById('cards');let category='All', lens='All';
 [...new Set(places.map(p=>p.country))].sort().forEach(c=>{let o=document.createElement('option');o.value=c;o.textContent=c;country.append(o)});
 function earth(p){return 'https://earth.google.com/web/search/'+encodeURIComponent(p.lat+','+p.lon)}
-function render(){const q=search.value.toLowerCase().trim();const filtered=places.filter(p=>(category==='All'||p.cat===category)&&(lens==='All'||p.lenses.includes(lens))&&(!country.value||p.country===country.value)&&(!status.value||p.investigationStatus===status.value)&&(!q||[p.name,p.country,p.cat,p.status,p.investigationStatus,p.desc,p.lat,p.lon].join(' ').toLowerCase().includes(q)));cards.innerHTML='';globe.htmlElementsData(filtered);filtered.forEach(p=>{const el=document.createElement('article');el.className='card';el.innerHTML='<div class="card-top"><span class="category"></span><span class="status"></span></div><h3></h3><div class="place"></div><p></p><div class="coords"></div><p style="min-height:0;margin:10px 0 0"><a class="source-link" target="_blank" rel="noopener"></a></p><p style="min-height:0;margin:6px 0 0"><a class="earth-link" target="_blank" rel="noopener">OPEN IN GOOGLE EARTH ↗</a></p>';el.querySelector('.category').textContent=p.cat;el.querySelector('.status').textContent=p.investigationStatus;el.querySelector('.status').dataset.state=p.investigationStatus;el.querySelector('h3').textContent=p.name;el.querySelector('.place').textContent=p.country;el.querySelector('article p');el.querySelectorAll('p')[0].textContent=p.desc;el.querySelector('.coords').textContent=p.lat.toFixed(3)+', '+p.lon.toFixed(3);const sourceLink=el.querySelector('.source-link');if(p.source){sourceLink.href=p.source;sourceLink.textContent=(p.community?'COMMUNITY LEAD · ':'SOURCE · ')+(p.sourceLabel||'Reference')+' ↗'}else{sourceLink.hidden=true}const a=el.querySelector('.earth-link');a.href=earth(p);el.setAttribute('role','button');el.setAttribute('tabindex','0');el.setAttribute('aria-label','Show '+p.name+' on the globe');el.classList.add('interactive-card');const openOnGlobe=()=>showDiscovery(p);el.addEventListener('click',e=>{if(e.target.closest('a'))return;openOnGlobe()});el.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===el){e.preventDefault();openOnGlobe()}});cards.append(el);});document.getElementById('resultCount').textContent=filtered.length+' records';document.getElementById('count').textContent=String(places.length).padStart(2,'0');if(!filtered.length)cards.innerHTML='<div class="empty">No discoveries match those filters. Try a broader search.</div>'}
+function render(){const q=search.value.toLowerCase().trim();const filtered=places.filter(p=>(category==='All'||p.cat===category)&&(lens==='All'||p.lenses.includes(lens))&&(!country.value||p.country===country.value)&&(!status.value||p.investigationStatus===status.value)&&(!q||[p.name,p.country,p.cat,p.status,p.investigationStatus,p.desc,p.lat,p.lon].join(' ').toLowerCase().includes(q)));cards.innerHTML='';globe.pointsData(filtered);filtered.forEach(p=>{const el=document.createElement('article');el.className='card';el.innerHTML='<div class="card-top"><span class="category"></span><span class="status"></span></div><h3></h3><div class="place"></div><p></p><div class="coords"></div><p style="min-height:0;margin:10px 0 0"><a class="source-link" target="_blank" rel="noopener"></a></p><p style="min-height:0;margin:6px 0 0"><a class="earth-link" target="_blank" rel="noopener">OPEN IN GOOGLE EARTH ↗</a></p>';el.querySelector('.category').textContent=p.cat;el.querySelector('.status').textContent=p.investigationStatus;el.querySelector('.status').dataset.state=p.investigationStatus;el.querySelector('h3').textContent=p.name;el.querySelector('.place').textContent=p.country;el.querySelector('article p');el.querySelectorAll('p')[0].textContent=p.desc;el.querySelector('.coords').textContent=p.lat.toFixed(3)+', '+p.lon.toFixed(3);const sourceLink=el.querySelector('.source-link');if(p.source){sourceLink.href=p.source;sourceLink.textContent=(p.community?'COMMUNITY LEAD · ':'SOURCE · ')+(p.sourceLabel||'Reference')+' ↗'}else{sourceLink.hidden=true}const a=el.querySelector('.earth-link');a.href=earth(p);el.setAttribute('role','button');el.setAttribute('tabindex','0');el.setAttribute('aria-label','Show '+p.name+' on the globe');el.classList.add('interactive-card');const openOnGlobe=()=>showDiscovery(p);el.addEventListener('click',e=>{if(e.target.closest('a'))return;openOnGlobe()});el.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===el){e.preventDefault();openOnGlobe()}});cards.append(el);});document.getElementById('resultCount').textContent=filtered.length+' records';document.getElementById('count').textContent=String(places.length).padStart(2,'0');if(!filtered.length)cards.innerHTML='<div class="empty">No discoveries match those filters. Try a broader search.</div>'}
 document.querySelectorAll('#filters .chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#filters .chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.cat;render()}));
 document.querySelectorAll('#lenses .chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#lenses .chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');lens=b.dataset.lens;render()}));[search,country,status].forEach(x=>x.addEventListener('input',render));render();
 </script>
