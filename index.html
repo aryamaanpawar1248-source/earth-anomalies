@@ -738,19 +738,29 @@ if(globe){
       refreshGeographicLabels();
     }
     let labelAltitude=globe.pointOfView().altitude||2.5;
-    function refreshGeographicLabels(){
+    let activeLabelTier=-1;
+    let labelUpdateTimer=null;
+    function refreshGeographicLabels(force=false){
       if(!globe)return;
-      const visible=labelAltitude>1.55
+      const tier=labelAltitude>1.55?0:labelAltitude>0.62?1:labelAltitude>0.28?2:3;
+      // Rebuild the label layer only when crossing a zoom threshold, not on every wheel/touch event.
+      if(!force&&tier===activeLabelTier)return;
+      activeLabelTier=tier;
+      const visible=tier===0
         ? countryLabels.filter(d=>['United States of America','United States','Canada','Brazil','Russia','China','India','Australia','Argentina','Mexico','Kazakhstan','Algeria','Saudi Arabia','Indonesia','Greenland','Democratic Republic of the Congo'].includes(d.name))
-        : labelAltitude>0.62
+        : tier===1
           ? countryLabels
-          : labelAltitude>0.28
+          : tier===2
             ? countryLabels.filter(d=>d.name.length<19).concat(regionalLabels.filter(d=>d.kind==='state'))
             : regionalLabels;
       globe.labelsData(visible);
     }
-    globe.onZoom(({altitude})=>{labelAltitude=altitude;refreshGeographicLabels();});
-    refreshGeographicLabels();
+    globe.onZoom(({altitude})=>{
+      labelAltitude=altitude;
+      if(labelUpdateTimer!==null)clearTimeout(labelUpdateTimer);
+      labelUpdateTimer=setTimeout(()=>{labelUpdateTimer=null;refreshGeographicLabels();},120);
+    });
+    refreshGeographicLabels(true);
     fetch('https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson')
       .then(response=>{if(!response.ok)throw new Error('Country label data unavailable');return response.json();})
       .then(addCountryLabels)
