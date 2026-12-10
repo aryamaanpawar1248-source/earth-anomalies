@@ -931,7 +931,20 @@ document.getElementById('surpriseExplore').addEventListener('click',surpriseMe);
 document.getElementById('randomExplore').addEventListener('click',exploreRandomLocation);
 document.getElementById('zoomIn').addEventListener('click',()=>changeGlobeZoom('in'));
 document.getElementById('zoomOut').addEventListener('click',()=>changeGlobeZoom('out'));
-document.getElementById('resetGlobe').addEventListener('click',()=>{if(globe)globe.pointOfView({lat:15,lng:0,altitude:2.5},900);});
+document.getElementById('resetGlobe').addEventListener('click',()=>{
+  // Cancel any in-progress flight so it cannot override the reset view.
+  globeFlightToken++;
+  if(globeFlightTimer!==null){clearTimeout(globeFlightTimer);globeFlightTimer=null;}
+  // Clear temporary exploration markers; archive discovery pins remain.
+  randomLocationMarker=null;
+  selectedSurpriseMarker=null;
+  render();
+  // Restore the neutral detail and timeline states.
+  document.getElementById('globeInfo').textContent='Select a marker on the globe to inspect a discovery.';
+  document.getElementById('historyCurrent').textContent='Awaiting a discovery selection';
+  document.getElementById('historyTrack').innerHTML='<div class="history-empty">Choose a location on the globe or in the discovery index to load its timeline.</div>';
+  if(globe)globe.pointOfView({lat:15,lng:0,altitude:2.5},900);
+});
 
 const themeToggle=document.getElementById('themeToggle');
 function applyTheme(theme){
