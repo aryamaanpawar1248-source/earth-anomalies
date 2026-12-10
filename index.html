@@ -3068,21 +3068,31 @@ function populateArchiveFilters(){
   [...new Set(places.map(p=>getInvestigationStatus(p)))].sort().forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;archiveStatus.append(option)});
   document.getElementById('archiveTotal').textContent=places.length;
 }
+function clearArchiveFilters(clearQuery=true){
+  if(clearQuery){archiveSearch.value='';search.value=''}
+  archiveCategory.value='';archiveCountry.value='';archiveContinent.value='';
+  archiveHemisphere.value='';archiveStatus.value='';archiveEnvironment.value='';archiveEvidence.value='';
+}
 function switchMainView(view){
-  if(view==='archive')archiveSavedOnly=false;
-  if(view==='saved')archiveSavedOnly=true;
-  const archive=view!=='globe';
-  globeView.hidden=archive;archiveView.hidden=!archive;
-  globeNav.classList.toggle('active',!archive);archiveNav.classList.toggle('active',archive);
-  globeNav.setAttribute('aria-pressed',String(!archive));archiveNav.setAttribute('aria-pressed',String(view==='archive'));savedNav.setAttribute('aria-pressed',String(view==='saved'));
+  const next=view==='saved'?'saved':view==='archive'?'archive':'globe';
+  archiveSavedOnly=next==='saved';
+  if(next==='saved')clearArchiveFilters(true);
+  globeView.hidden=next!=='globe';
+  archiveView.hidden=next==='globe';
+  globeNav.classList.toggle('active',next==='globe');
+  archiveNav.classList.toggle('active',next==='archive');
+  savedNav.classList.toggle('active',next==='saved');
+  globeNav.setAttribute('aria-pressed',String(next==='globe'));
+  archiveNav.setAttribute('aria-pressed',String(next==='archive'));
+  savedNav.setAttribute('aria-pressed',String(next==='saved'));
   document.getElementById('backToGlobe').classList.remove('visible');
   window.scrollTo({top:0,behavior:'smooth'});
-  if(archive)renderArchive();
+  if(next!=='globe')renderArchive();
 }
 function renderArchive(){
   if(!archiveCards)return;
   const query=archiveSearch.value;
-  const eligible=places.filter(p=>(!archiveSavedOnly||isBookmarked(p))&&(!archiveCategory.value||p.cat===archiveCategory.value)&&(!archiveCountry.value||p.country===archiveCountry.value)&&(!archiveContinent.value||continentForCountry(p.country)===archiveContinent.value)&&(!archiveHemisphere.value||(archiveHemisphere.value==='north'?Number(p.lat)>=0:archiveHemisphere.value==='south'?Number(p.lat)<0:archiveHemisphere.value==='east'?Number(p.lon)>=0:Number(p.lon)<0))&&(!archiveStatus.value||getInvestigationStatus(p)===archiveStatus.value)&&matchesAdvancedFilters(p,archiveEnvironment.value,archiveEvidence.value,archiveContinent.value));
+  const eligible=places.filter(p=>(!archiveSavedOnly||isBookmarked(p))&&(!archiveCategory.value||p.cat===archiveCategory.value)&&(!archiveCountry.value||p.country===archiveCountry.value)&&(!archiveContinent.value||continentForCountry(p.country)===archiveContinent.value)&&(!archiveHemisphere.value||(archiveHemisphere.value==='north'?Number(p.lat)>=0:archiveHemisphere.value==='south'?Number(p.lat)<0:archiveHemisphere.value==='east'?Number(p.lon)>=0:Number(p.lon)<0))&&(!archiveStatus.value||getInvestigationStatus(p)===archiveStatus.value)&&matchesAdvancedFilters(p,archiveEnvironment.value,archiveEvidence.value,''));
   const ranked=getOrderedSearchResults(eligible,query);
   const filtered=ranked.map(item=>item.place);
   archiveCards.innerHTML='';
@@ -3119,7 +3129,7 @@ function renderArchive(){
     actions.append(dossier,locate,bookmark);if(query.trim()){const relevance=document.createElement('div');relevance.className='search-match-reason';relevance.textContent=match.reason;body.append(meta,title,place,desc,coords,relevance,actions)}else body.append(meta,title,place,desc,coords,actions);card.append(body);archiveCards.append(card);
   });
   const coordinateQuery=parseCoordinateSearch(query);
-  document.getElementById('archiveResultCount').textContent=(coordinateQuery?'Within '+Math.round(coordinateQuery.radiusKm)+' km of '+coordinateQuery.lat.toFixed(4)+', '+coordinateQuery.lon.toFixed(4)+' · ':'')+(archiveSavedOnly?'Showing saved discoveries: ':'Showing ')+filtered.length+' of '+places.length+' discoveries';
+  document.getElementById('archiveResultCount').textContent=(coordinateQuery?'Within '+Math.round(coordinateQuery.radiusKm)+' km of '+coordinateQuery.lat.toFixed(4)+', '+coordinateQuery.lon.toFixed(4)+' · ':'')+(archiveSavedOnly?'Showing saved discoveries: ':'Showing ')+filtered.length+' of '+(archiveSavedOnly?bookmarkedIds.size:places.length)+' discoveries';
   if(!filtered.length){const empty=document.createElement('div');empty.className='archive-empty';empty.textContent=archiveSavedOnly?'You have not saved any discoveries yet. Use the star button on a dossier or archive card to save one.':'No discoveries match these filters. Try another search or clear the filters.';archiveCards.append(empty)}
 }
 globeNav.addEventListener('click',()=>switchMainView('globe'));
@@ -3127,8 +3137,8 @@ archiveNav.addEventListener('click',()=>switchMainView('archive'));
 savedNav.addEventListener('click',()=>switchMainView('saved'));
 [archiveSearch,archiveCategory,archiveCountry,archiveContinent,archiveHemisphere,archiveStatus,archiveEnvironment,archiveEvidence].forEach(control=>control.addEventListener(control===archiveSearch?'input':'change',renderArchive));
 search.addEventListener('input',()=>{if(archiveSearch.value!==search.value)archiveSearch.value=search.value;});
-archiveSearch.addEventListener('input',()=>{if(search.value!==archiveSearch.value){search.value=archiveSearch.value;render();}});
-document.getElementById('archiveClear').addEventListener('click',()=>{archiveSearch.value='';search.value='';archiveCategory.value='';archiveCountry.value='';archiveContinent.value='';archiveHemisphere.value='';archiveStatus.value='';archiveEnvironment.value='';archiveEvidence.value='';render();renderArchive()});
+archiveSearch.addEventListener('input',()=>{if(search.value!==archiveSearch.value){search.value=archiveSearch.value;render();}renderArchive();});
+document.getElementById('archiveClear').addEventListener('click',()=>{clearArchiveFilters(true);render();renderArchive()});
 populateArchiveFilters();
 renderArchive();
 updateSavedCount();
