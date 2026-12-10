@@ -3182,6 +3182,23 @@ function handleFilterChange(which){
 country.addEventListener('change',()=>handleFilterChange('country'));
 status.addEventListener('change',()=>handleFilterChange('status'));
 search.addEventListener('keydown',event=>{if(event.key==='Enter'){const first=cards.querySelector('.card');if(first){first.scrollIntoView({behavior:'smooth',block:'center'});first.focus()}}});
+
+// Keep saved discoveries and appearance preferences synchronized across tabs.
+window.addEventListener('storage',event=>{
+  if(event.key===BOOKMARK_STORAGE_KEY||event.key===null){
+    let stored=[];
+    try{
+      const parsed=event.key===null?[]:JSON.parse(event.newValue||'[]');
+      if(Array.isArray(parsed))stored=parsed;
+    }catch(error){console.warn('Updated saved discoveries could not be read:',error)}
+    bookmarkedIds=new Set(stored.map(String).filter(id=>validPlaceIds.has(id)));
+    updateSavedCount();
+    render();
+    renderArchive();
+  }
+  if(event.key==='earth-anomalies-palette'||event.key===null)applyPalette(event.key===null?'aurora':event.newValue||'aurora');
+  if(event.key==='earth-anomalies-theme'||event.key===null)applyTheme(event.key===null?'dark':event.newValue==='light'?'light':'dark');
+});
 render();
 </script>
 </body></html>
