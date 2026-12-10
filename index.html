@@ -496,8 +496,17 @@ function render(){
 document.querySelectorAll('#filters .chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#filters .chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.cat;render()}));
 document.querySelectorAll('#lenses .chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#lenses .chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');lens=b.dataset.lens;render()}));
 search.addEventListener('input',render);search.addEventListener('search',render);
-function renderAndRevealResults(){render();document.getElementById('discoveryHeading').scrollIntoView({behavior:'smooth',block:'start'});}
-country.addEventListener('change',renderAndRevealResults);status.addEventListener('change',renderAndRevealResults);
+let countryFilterUsed=false,statusFilterUsed=false;
+function handleFilterChange(which){
+  if(which==='country')countryFilterUsed=true;
+  if(which==='status')statusFilterUsed=true;
+  render();
+  if(countryFilterUsed&&statusFilterUsed){
+    document.getElementById('discoveryHeading').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+}
+country.addEventListener('change',()=>handleFilterChange('country'));
+status.addEventListener('change',()=>handleFilterChange('status'));
 search.addEventListener('keydown',event=>{if(event.key==='Enter'){const first=cards.querySelector('.card');if(first){first.scrollIntoView({behavior:'smooth',block:'center'});first.focus()}}});
 render();
 </script>
