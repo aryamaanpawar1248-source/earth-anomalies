@@ -10,6 +10,7 @@
 
 .history-section{margin:24px 0 30px;padding:20px;background:linear-gradient(145deg,#14232b,#0d151c);border:1px solid #35504d;border-radius:12px}.history-section .history-kicker{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.18em}.history-section h2{margin:5px 0;font-size:22px}.history-section .history-intro{color:var(--muted);font-size:13px;margin:0 0 16px}.history-track{display:flex;gap:0;overflow-x:auto;padding:12px 2px 16px;scroll-snap-type:x proximity}.history-event{position:relative;flex:0 0 220px;padding:18px 16px 12px 20px;border-top:2px solid #47645f;scroll-snap-align:start}.history-event:before{content:'';position:absolute;top:-6px;left:16px;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px #e5b96b22}.history-event time{display:block;color:var(--accent);font-weight:800;font-size:13px;margin-bottom:7px}.history-event strong{display:block;font-size:13px;margin-bottom:5px}.history-event p{font-size:12px;line-height:1.55;color:#b7c5c9;margin:0}.history-empty{color:var(--muted);font-size:13px;padding:12px 0}.history-foot{font-size:11px;color:#81949d;border-top:1px solid var(--line);padding-top:12px}.history-current{font-size:11px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase}
 #discoveryHeading{scroll-margin-top:82px}
+.pin-hit-target{display:block;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:transparent;opacity:0;cursor:pointer;pointer-events:auto;touch-action:manipulation}
 </style>
 </head>
 <body>
@@ -447,6 +448,24 @@ const globe=Globe()(globeEl)
   .pointResolution(12)
   .pointsMerge(false)
   .onPointClick(p=>showDiscovery(p))
+  // Invisible HTML hit targets make the existing markers easier to select at distant zoom levels.
+  .htmlElementsData([])
+  .htmlLat(p=>p.lat)
+  .htmlLng(p=>p.lon)
+  .htmlAltitude(0.035)
+  .htmlElement(p=>{
+    const hit=document.createElement('button');
+    hit.type='button';
+    hit.className='pin-hit-target';
+    hit.setAttribute('aria-label','Open '+p.name);
+    hit.title='Open '+p.name;
+    hit.addEventListener('click',event=>{
+      event.preventDefault();
+      event.stopPropagation();
+      showDiscovery(p);
+    });
+    return hit;
+  })
 globe.controls().autoRotate=false;
 globe.controls().enableDamping=true;
 globe.controls().dampingFactor=0.08;
@@ -491,7 +510,7 @@ function render(){
   document.getElementById('count').textContent=String(places.length).padStart(2,'0');
   if(!filtered.length)cards.innerHTML='<div class="empty">No discoveries match that search and the active filters. Clear a filter or try another clue.</div>';
   // Keep the archive usable even if the 3D globe library fails to update.
-  try{if(globe&&typeof globe.pointsData==='function')globe.pointsData(filtered)}catch(error){console.error('Globe marker update failed:',error)}
+  try{if(globe&&typeof globe.pointsData==='function'){globe.pointsData(filtered);globe.htmlElementsData(filtered)}}catch(error){console.error('Globe marker update failed:',error)}
 }
 document.querySelectorAll('#filters .chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#filters .chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.cat;render()}));
 document.querySelectorAll('#lenses .chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#lenses .chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');lens=b.dataset.lens;render()}));
