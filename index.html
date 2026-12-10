@@ -2855,7 +2855,7 @@ function applyPalette(palette){
 }
 let savedPalette='aurora';
 try{savedPalette=localStorage.getItem('earth-anomalies-palette')||'aurora'}catch(error){}
-applyPalette(savedPalette);
+try{applyPalette(savedPalette)}catch(error){console.warn('Saved colour palette could not be applied; using the default palette:',error)}
 // Appearance controls are optional enhancements; failures must not stop atlas startup.
 try{
  if(themeStudioToggle&&themeStudioPanel){
