@@ -16,7 +16,7 @@
 <body>
 <header class="top"><div class="wrap nav"><div class="brand">EARTH <b>ANOMALIES</b></div><small>FIELD ATLAS · SATELLITE INVESTIGATIONS</small></div></header>
 <main class="wrap">
-<section class="hero"><div><div class="eyebrow">A GLOBAL ATLAS OF THE UNUSUAL</div><h1>The Earth is<br><span style="color:var(--accent)">not always</span> what it seems.</h1><p>Explore strange formations, forgotten places, curious structures and satellite-image puzzles. Every entry separates observable facts from interpretation and speculation.</p><div class="stats"><div class="stat"><strong id="count">44</strong><span>Field notes</span></div><div class="stat"><strong>06</strong><span>Categories</span></div><div class="stat"><strong>01</strong><span>Living atlas</span></div></div></div><aside class="hero-note"><strong>INVESTIGATION PRINCIPLE</strong>Unidentified until evidence establishes otherwise. New finds start as unidentified; classifications change only when reliable evidence supports an explanation.</aside></section>
+<section class="hero"><div><div class="eyebrow">A GLOBAL ATLAS OF THE UNUSUAL</div><h1>The Earth is<br><span style="color:var(--accent)">not always</span> what it seems.</h1><p>Explore strange formations, forgotten places, curious structures and satellite-image puzzles. Every entry separates observable facts from interpretation and speculation.</p><div class="stats"><div class="stat"><strong id="count">44</strong><span>Field notes</span></div><div class="stat"><strong>08</strong><span>Categories</span></div><div class="stat"><strong>01</strong><span>Living atlas</span></div></div></div><aside class="hero-note"><strong>INVESTIGATION PRINCIPLE</strong>Unidentified until evidence establishes otherwise. New finds start as unidentified; classifications change only when reliable evidence supports an explanation.</aside></section>
 <div class="section-head"><h2>Explore the atlas</h2><span>Search, filter and investigate</span></div>
 
 <div class="toolbar"><input id="search" type="search" placeholder="Search a place, country, clue or coordinate…"><select id="country"><option value="">All countries</option></select><select id="status" aria-label="Filter by investigation status"><option value="">All investigation statuses</option><option>Unidentified</option><option>Under investigation</option><option>Partially identified</option><option>Explained</option><option>Identified</option><option>Disputed</option><option>Imagery artefact</option></select></div>
@@ -25,7 +25,7 @@
 <div class="section-head"><h2>Global locations</h2><span>Drag to rotate · pinch or scroll to zoom · tap a marker</span></div><div class="globe-shell"><div id="globe" aria-label="Interactive 3D satellite globe showing Earth anomaly locations"></div><div class="globe-help">Drag to rotate · Scroll or pinch to zoom</div><div class="globe-controls" aria-label="Globe navigation controls"><button type="button" id="zoomIn" aria-label="Zoom in" title="Zoom in">+</button><button type="button" id="zoomOut" aria-label="Zoom out" title="Zoom out">−</button><button type="button" id="resetGlobe" class="globe-reset" aria-label="Reset globe view" title="Reset globe view">RESET</button></div></div><div id="globeInfo">Select a marker on the globe to inspect a discovery.</div>
 <section class="history-section" id="historySection"><div class="history-kicker">THE PLACE THROUGH TIME</div><h2>Historical Timeline</h2><p class="history-intro">Select a discovery to trace its documented history. Dates describe events at the place, not the capture dates of satellite images.</p><div class="history-current" id="historyCurrent">Awaiting a discovery selection</div><div class="history-track" id="historyTrack"><div class="history-empty">Choose a location on the globe or in the discovery index to load its timeline.</div></div><div class="history-foot">This is a historical record timeline, not a historical-imagery playback control. For dated satellite imagery, open the location in Google Earth and use its Historical Imagery feature where available.</div></section>
 
-<div class="section-head" id="discoveryHeading"><h2>Discovery index</h2><span id="resultCount">8 records</span></div><div class="grid" id="cards"></div>
+<div class="section-head" id="discoveryHeading"><h2>Discovery index</h2><span id="resultCount">44 records</span></div><div class="grid" id="cards"></div>
 <div class="disclaimer"><strong>Evidence protocol:</strong> Every new find starts as <strong>Unidentified</strong>. It remains that way until reliable evidence supports a change. “Under investigation” means the lead is being checked; “Partially identified” means a plausible explanation exists but is not conclusive; “Explained” and “Identified” require credible supporting evidence; “Disputed” means credible interpretations conflict; “Imagery artefact” is used only when an imaging or processing effect is established. We do not infer paranormal, extraterrestrial or artificial origins from appearance alone. Community posts and videos are leads, not proof. Coordinates are approximate map pins.</div>
 </main>
 <footer class="about"><div class="wrap"><strong>EARTH ANOMALIES</strong> · Independent discovery archive<br>New discoveries enter as Unidentified and are reclassified only when reliable evidence supports it. Some leads originate in r/GoogleEarthFinds and YouTube investigations; these are discovery leads, not proof. Each record should be checked against independent sources before its interpretation is accepted. Satellite imagery can be outdated, distorted by perspective, or affected by stitching and processing. Google Earth links open a location search.</div></footer>
@@ -468,7 +468,7 @@ const historyData={"37":[["29 January 2026","Image captured","A passenger airlin
 };
 function renderHistoryTimeline(p){const track=document.getElementById('historyTrack');const current=document.getElementById('historyCurrent');const events=historyData[p.id]||[];current.textContent=p.name+' · '+p.country;track.innerHTML=events.length?events.map(e=>'<article class="history-event"><time>'+e[0]+'</time><strong>'+e[1]+'</strong><p>'+e[2]+'</p></article>').join(''):'<div class="history-empty">No verified timeline entries have been added for this location yet.</div>';}
 function showDiscovery(p){
-    globe.pointOfView({lat:p.lat,lng:p.lon,altitude:0.62},1500);
+    if(globe) globe.pointOfView({lat:p.lat,lng:p.lon,altitude:0.62},1500);
 const panel=document.getElementById('globeInfo');
     const research=p.research||{};
     const missing='Research pending — this section must be completed and checked before the entry is treated as fully researched.';
@@ -479,49 +479,63 @@ const panel=document.getElementById('globeInfo');
     document.getElementById('globe').scrollIntoView({behavior:'smooth',block:'center'});
   }
 const globeEl=document.getElementById('globe');
-const globe=Globe()(globeEl)
-  .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg')
-  .backgroundColor('#080d12')
-  .showAtmosphere(true)
-  .atmosphereColor('#72e0c0')
-  .atmosphereAltitude(0.16)
-  .enablePointerInteraction(true)
-  .showPointerCursor(true)
-  .pointsData([])
-  .pointLat(p=>p.lat)
-  .pointLng(p=>p.lon)
-  .pointAltitude(0.018)
-  .pointRadius(0.72)
-  .pointColor(p=>(p.investigationStatus==="Unidentified"||p.investigationStatus==="Under investigation"||p.investigationStatus==="Disputed")?"#ffb52e":"#fff06a")
-  .pointResolution(12)
-  .pointsMerge(false)
-  .onPointClick(p=>showDiscovery(p))
-  // Invisible HTML hit targets make the existing markers easier to select at distant zoom levels.
-  .htmlElementsData([])
-  .htmlLat(p=>p.lat)
-  .htmlLng(p=>p.lon)
-  .htmlAltitude(0.035)
-  .htmlElement(p=>{
-    const hit=document.createElement('button');
-    hit.type='button';
-    hit.className='pin-hit-target';
-    hit.setAttribute('aria-label','Open '+p.name);
-    hit.title='Open '+p.name;
-    hit.addEventListener('click',event=>{
-      event.preventDefault();
-      event.stopPropagation();
-      showDiscovery(p);
+let globe=null;
+try{
+  if(typeof Globe!=='function') throw new Error('Globe library did not load');
+  globe=Globe()(globeEl)
+    .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg')
+    .backgroundColor('#080d12')
+    .showAtmosphere(true)
+    .atmosphereColor('#72e0c0')
+    .atmosphereAltitude(0.16)
+    .enablePointerInteraction(true)
+    .showPointerCursor(true)
+    .pointsData([])
+    .pointLat(p=>p.lat)
+    .pointLng(p=>p.lon)
+    .pointAltitude(0.018)
+    .pointRadius(0.72)
+    .pointColor(p=>(p.investigationStatus==="Unidentified"||p.investigationStatus==="Under investigation"||p.investigationStatus==="Disputed")?"#ffb52e":"#fff06a")
+    .pointResolution(12)
+    .pointsMerge(false)
+    .onPointClick(p=>showDiscovery(p))
+    // Transparent hit targets preserve the visible marker size while improving selection at distant zoom levels.
+    .htmlElementsData([])
+    .htmlLat(p=>p.lat)
+    .htmlLng(p=>p.lon)
+    .htmlAltitude(0.035)
+    .htmlElement(p=>{
+      const hit=document.createElement('button');
+      hit.type='button';
+      hit.className='pin-hit-target';
+      hit.setAttribute('aria-label','Open '+p.name);
+      hit.title='Open '+p.name;
+      hit.addEventListener('click',event=>{
+        event.preventDefault();
+        event.stopPropagation();
+        showDiscovery(p);
+      });
+      return hit;
     });
-    return hit;
-  })
-globe.controls().autoRotate=false;
-globe.controls().enableDamping=true;
-globe.controls().dampingFactor=0.08;
-globe.controls().rotateSpeed=0.65;
-globe.controls().zoomSpeed=1.15;
-globe.controls().minDistance=115;
-globe.controls().maxDistance=650;
+  globe.controls().autoRotate=false;
+  globe.controls().enableDamping=true;
+  globe.controls().dampingFactor=0.08;
+  globe.controls().rotateSpeed=0.65;
+  globe.controls().zoomSpeed=1.15;
+  globe.controls().minDistance=115;
+  globe.controls().maxDistance=650;
+  globe.width(globeEl.clientWidth).height(globeEl.clientHeight);
+  window.addEventListener('resize',()=>{
+    if(globe) globe.width(globeEl.clientWidth).height(globeEl.clientHeight);
+  });
+}catch(error){
+  console.error('3D globe unavailable; keeping the discovery archive usable:',error);
+  globe=null;
+  globeEl.innerHTML='<div class="empty" role="status">The 3D globe could not load. You can still search, filter and open every discovery below.</div>';
+  ['zoomIn','zoomOut','resetGlobe'].forEach(id=>{const button=document.getElementById(id);if(button)button.disabled=true;});
+}
 function changeGlobeZoom(direction){
+  if(!globe)return;
   const view=globe.pointOfView();
   const currentAltitude=Number(view.altitude)||2.5;
   const nextAltitude=direction==='in'?Math.max(0.12,currentAltitude/1.45):Math.min(4.5,currentAltitude*1.45);
@@ -529,17 +543,15 @@ function changeGlobeZoom(direction){
 }
 document.getElementById('zoomIn').addEventListener('click',()=>changeGlobeZoom('in'));
 document.getElementById('zoomOut').addEventListener('click',()=>changeGlobeZoom('out'));
-document.getElementById('resetGlobe').addEventListener('click',()=>globe.pointOfView({lat:15,lng:0,altitude:2.5},900));
-globe.width(globeEl.clientWidth).height(globeEl.clientHeight);
-window.addEventListener('resize',()=>globe.width(globeEl.clientWidth).height(globeEl.clientHeight));
+document.getElementById('resetGlobe').addEventListener('click',()=>{if(globe)globe.pointOfView({lat:15,lng:0,altitude:2.5},900);});
 const search=document.getElementById('search'),country=document.getElementById('country'),status=document.getElementById('status'),cards=document.getElementById('cards');let category='All', lens='All';
 [...new Set(places.map(p=>p.country))].sort().forEach(c=>{let o=document.createElement('option');o.value=c;o.textContent=c;country.append(o)});
 function earth(p){return 'https://earth.google.com/web/search/'+encodeURIComponent(p.lat+','+p.lon)}
-function normalizeSearch(value){return String(value??'').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9.+-]+/g,' ').trim()}
+function normalizeSearch(value){return String(value??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9.+-]+/g,' ').trim()}
 function matchesSearch(p,query){
   if(!query)return true;
   const haystack=normalizeSearch([p.name,p.country,p.cat,p.status,p.investigationStatus,p.desc,p.fact,p.sourceLabel,p.lat,p.lon].join(' '));
-  const terms=normalizeSearch(query).split(/\\s+/).filter(Boolean);
+  const terms=normalizeSearch(query).split(/\s+/).filter(Boolean);
   return terms.every(term=>haystack.includes(term));
 }
 function render(){
