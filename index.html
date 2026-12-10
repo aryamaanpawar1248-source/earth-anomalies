@@ -198,10 +198,34 @@ html[data-theme="light"] .theme-studio-trigger{background:#fff;color:#263b34;bor
 .theme-choice .theme-check{margin-left:auto;color:var(--accent);font-size:14px}
 @media(max-width:560px){.theme-studio-trigger{width:34px;height:34px}.theme-studio-panel{left:auto;right:0;width:210px}}
 
+
+/* Keep the two appearance controls together instead of distributing them across the header */
+.brand-group{justify-content:space-between}
+.theme-controls{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto}
+@media(max-width:560px){
+ .brand-group{justify-content:space-between;gap:10px}
+ .theme-controls{gap:7px}
+}
+html[data-palette="arctic"]{--accent:#8bd9e8;--gold:#d6c8a2}
+html[data-palette="forest"]{--accent:#8fc77b;--gold:#e0bd75}
+html[data-palette="sunset"]{--accent:#ff9b80;--gold:#ffd078}
+html[data-palette="graphite"]{--accent:#c1cbd4;--gold:#a9b7c5}
+html[data-palette="gold"]{--accent:#e6bd58;--gold:#f2d98b}
+html[data-palette="arctic"][data-theme="light"]{--accent:#187c91;--gold:#8b6d36}
+html[data-palette="forest"][data-theme="light"]{--accent:#397b35;--gold:#8b641a}
+html[data-palette="sunset"][data-theme="light"]{--accent:#b94c35;--gold:#98610e}
+html[data-palette="graphite"][data-theme="light"]{--accent:#536779;--gold:#8b641a}
+html[data-palette="gold"][data-theme="light"]{--accent:#8b6810;--gold:#8b6810}
+
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap nav"><div class="brand-group"><div class="brand">EARTH <b>ANOMALIES</b></div><button class="theme-toggle theme-icon-only" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☼</span></button><div class="theme-studio"><button class="theme-studio-trigger" id="themeStudioToggle" type="button" aria-label="Open theme options" aria-expanded="false" aria-controls="themeStudioPanel">◉</button><div class="theme-studio-panel" id="themeStudioPanel" hidden><div class="theme-studio-title">CHOOSE A COLOUR THEME</div><button class="theme-choice" type="button" data-palette="aurora" aria-pressed="true"><span class="theme-swatch"><i style="background:#72e0c0"></i><i style="background:#e5b96b"></i><i style="background:#17252d"></i></span>Aurora <span class="theme-check">✓</span></button><button class="theme-choice" type="button" data-palette="ocean" aria-pressed="false"><span class="theme-swatch"><i style="background:#62b8f2"></i><i style="background:#e8bd72"></i><i style="background:#17252d"></i></span>Ocean <span class="theme-check"></span></button><button class="theme-choice" type="button" data-palette="ember" aria-pressed="false"><span class="theme-swatch"><i style="background:#f2a45e"></i><i style="background:#f4cf79"></i><i style="background:#17252d"></i></span>Ember <span class="theme-check"></span></button><button class="theme-choice" type="button" data-palette="violet" aria-pressed="false"><span class="theme-swatch"><i style="background:#b69aff"></i><i style="background:#e5b4f2"></i><i style="background:#17252d"></i></span>Violet <span class="theme-check"></span></button><button class="theme-choice" type="button" data-palette="crimson" aria-pressed="false"><span class="theme-swatch"><i style="background:#f07887"></i><i style="background:#f3bd79"></i><i style="background:#17252d"></i></span>Crimson <span class="theme-check"></span></button></div></div></div><nav class="main-nav" aria-label="Main navigation"><button type="button" class="nav-view active" id="globeNav">GLOBE</button><button type="button" class="nav-view" id="archiveNav">DISCOVERY ARCHIVE</button><button type="button" class="nav-view" id="savedNav">SAVED <span id="savedCount">0</span></button></nav><small class="nav-tagline">FIELD ATLAS · SATELLITE INVESTIGATIONS</small></div></header>
+<header class="top"><div class="wrap nav"><div class="brand-group"><div class="brand">EARTH <b>ANOMALIES</b></div><div class="theme-controls"><button class="theme-toggle theme-icon-only" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☼</span></button><div class="theme-studio"><button class="theme-studio-trigger" id="themeStudioToggle" type="button" aria-label="Open theme options" aria-expanded="false" aria-controls="themeStudioPanel">◉</button><div class="theme-studio-panel" id="themeStudioPanel" hidden><div class="theme-studio-title">CHOOSE A COLOUR THEME</div><button class="theme-choice" type="button" data-palette="aurora" aria-pressed="true"><span class="theme-swatch"><i style="background:#72e0c0"></i><i style="background:#e5b96b"></i><i style="background:#17252d"></i></span>Aurora <span class="theme-check">✓</span></button><button class="theme-choice" type="button" data-palette="ocean" aria-pressed="false"><span class="theme-swatch"><i style="background:#62b8f2"></i><i style="background:#e8bd72"></i><i style="background:#17252d"></i></span>Ocean <span class="theme-check"></span></button><button class="theme-choice" type="button" data-palette="ember" aria-pressed="false"><span class="theme-swatch"><i style="background:#f2a45e"></i><i style="background:#f4cf79"></i><i style="background:#17252d"></i></span>Ember <span class="theme-check"></span></button><button class="theme-choice" type="button" data-palette="violet" aria-pressed="false"><span class="theme-swatch"><i style="background:#b69aff"></i><i style="background:#e5b4f2"></i><i style="background:#17252d"></i></span>Violet <span class="theme-check"></span></button><button class="theme-choice" type="button" data-palette="crimson" aria-pressed="false"><span class="theme-swatch"><i style="background:#f07887"></i><i style="background:#f3bd79"></i><i style="background:#17252d"></i></span>Crimson <span class="theme-check"></span></button>
+<button class="theme-choice" type="button" data-palette="arctic" aria-pressed="false"><span class="theme-swatch"><i style="background:#8bd9e8"></i><i style="background:#d6c8a2"></i><i style="background:#17252d"></i></span>Arctic <span class="theme-check"></span></button>
+<button class="theme-choice" type="button" data-palette="forest" aria-pressed="false"><span class="theme-swatch"><i style="background:#8fc77b"></i><i style="background:#e0bd75"></i><i style="background:#17252d"></i></span>Forest <span class="theme-check"></span></button>
+<button class="theme-choice" type="button" data-palette="sunset" aria-pressed="false"><span class="theme-swatch"><i style="background:#ff9b80"></i><i style="background:#ffd078"></i><i style="background:#17252d"></i></span>Sunset <span class="theme-check"></span></button>
+<button class="theme-choice" type="button" data-palette="graphite" aria-pressed="false"><span class="theme-swatch"><i style="background:#c1cbd4"></i><i style="background:#a9b7c5"></i><i style="background:#17252d"></i></span>Graphite <span class="theme-check"></span></button>
+<button class="theme-choice" type="button" data-palette="gold" aria-pressed="false"><span class="theme-swatch"><i style="background:#e6bd58"></i><i style="background:#f2d98b"></i><i style="background:#17252d"></i></span>Gold <span class="theme-check"></span></button></div></div></div></div><nav class="main-nav" aria-label="Main navigation"><button type="button" class="nav-view active" id="globeNav">GLOBE</button><button type="button" class="nav-view" id="archiveNav">DISCOVERY ARCHIVE</button><button type="button" class="nav-view" id="savedNav">SAVED <span id="savedCount">0</span></button></nav><small class="nav-tagline">FIELD ATLAS · SATELLITE INVESTIGATIONS</small></div></header>
 <main class="wrap">
 <div id="globeView">
 <section class="hero"><div><div class="eyebrow">A GLOBAL ATLAS OF THE UNUSUAL</div><h1>The Earth is<br><span style="color:var(--accent)">not always</span> what it seems.</h1><p>Explore an interactive global atlas of unusual discoveries: mysterious aircraft, abandoned sites, strange structures, underwater anomalies, unexplained objects and extraordinary satellite imagery. Investigate each location through photographs, coordinates, historical records, evidence dossiers and competing explanations.</p></div><aside class="hero-note"><strong>INVESTIGATION PRINCIPLE</strong>Every discovery begins with a question, not an assumption. We distinguish verified facts, plausible explanations and unresolved claims, updating each investigation as stronger evidence emerges.</aside></section>
@@ -1139,7 +1163,7 @@ const themeStudioToggle=document.getElementById('themeStudioToggle');
 const themeStudioPanel=document.getElementById('themeStudioPanel');
 const themeChoices=[...document.querySelectorAll('.theme-choice')];
 function applyPalette(palette){
- const allowed=['aurora','ocean','ember','violet','crimson'];
+ const allowed=['aurora','ocean','ember','violet','crimson','arctic','forest','sunset','graphite','gold'];
  const selected=allowed.includes(palette)?palette:'aurora';
  document.documentElement.dataset.palette=selected;
  themeChoices.forEach(button=>{
