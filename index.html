@@ -172,10 +172,36 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 @media(max-width:900px){#archiveCards.archive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#archiveCards.archive-grid{grid-template-columns:minmax(0,1fr)}}
 
+
+/* Theme Studio palettes: palette accents are independent of light/dark mode */
+html[data-palette="ocean"]{--accent:#62b8f2;--gold:#e8bd72}
+html[data-palette="ember"]{--accent:#f2a45e;--gold:#f4cf79}
+html[data-palette="violet"]{--accent:#b69aff;--gold:#e5b4f2}
+html[data-palette="crimson"]{--accent:#f07887;--gold:#f3bd79}
+html[data-palette="aurora"]{--accent:#72e0c0;--gold:#e5b96b}
+html[data-palette="ocean"][data-theme="light"]{--accent:#176ca7;--gold:#9b681b}
+html[data-palette="ember"][data-theme="light"]{--accent:#b95c19;--gold:#95620d}
+html[data-palette="violet"][data-theme="light"]{--accent:#7048b5;--gold:#95631b}
+html[data-palette="crimson"][data-theme="light"]{--accent:#b7354c;--gold:#95631b}
+html[data-palette="aurora"][data-theme="light"]{--accent:#087d65;--gold:#9b681b}
+.theme-studio{position:relative;display:inline-flex;align-items:center}
+.theme-studio-trigger{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #52646b;border-radius:8px;background:#17252d;color:var(--text);font-size:19px;cursor:pointer}
+.theme-studio-trigger:hover,.theme-studio-trigger[aria-expanded="true"]{border-color:var(--accent);color:var(--accent)}
+html[data-theme="light"] .theme-studio-trigger{background:#fff;color:#263b34;border-color:#c4d2cb}
+.theme-studio-panel{position:absolute;top:calc(100% + 10px);left:0;z-index:1200;width:218px;padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--panel);box-shadow:0 14px 36px #0005}
+.theme-studio-panel[hidden]{display:none!important}
+.theme-studio-title{font-size:10px;font-weight:850;letter-spacing:.13em;color:var(--muted);margin:2px 4px 9px}
+.theme-choice{width:100%;display:flex;align-items:center;gap:10px;padding:9px 8px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--text);text-align:left;font-size:12px;font-weight:750;cursor:pointer}
+.theme-choice:hover,.theme-choice[aria-pressed="true"]{border-color:var(--accent);background:var(--panel2)}
+.theme-swatch{display:flex;gap:3px}
+.theme-swatch i{display:block;width:12px;height:20px;border-radius:4px}
+.theme-choice .theme-check{margin-left:auto;color:var(--accent);font-size:14px}
+@media(max-width:560px){.theme-studio-trigger{width:34px;height:34px}.theme-studio-panel{left:auto;right:0;width:210px}}
+
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap nav"><div class="brand-group"><div class="brand">EARTH <b>ANOMALIES</b></div><button class="theme-toggle theme-icon-only" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☼</span></button></div><nav class="main-nav" aria-label="Main navigation"><button type="button" class="nav-view active" id="globeNav">GLOBE</button><button type="button" class="nav-view" id="archiveNav">DISCOVERY ARCHIVE</button><button type="button" class="nav-view" id="savedNav">SAVED <span id="savedCount">0</span></button></nav><small class="nav-tagline">FIELD ATLAS · SATELLITE INVESTIGATIONS</small></div></header>
+<header class="top"><div class="wrap nav"><div class="brand-group"><div class="brand">EARTH <b>ANOMALIES</b></div><button class="theme-toggle theme-icon-only" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☼</span></button><div class="theme-studio"><button class="theme-studio-trigger" id="themeStudioToggle" type="button" aria-label="Open theme options" aria-expanded="false" aria-controls="themeStudioPanel">◉</button><div class="theme-studio-panel" id="themeStudioPanel" hidden><div class="theme-studio-title">CHOOSE A COLOUR THEME</div><button class="theme-choice" type="button" data-palette="aurora" aria-pressed="true"><span class="theme-swatch"><i style="background:#72e0c0"></i><i style="background:#e5b96b"></i><i style="background:#17252d"></i></span>Aurora <span class="theme-check">✓</span></button><button class="theme-choice" type="button" data-palette="ocean" aria-pressed="false"><span class="theme-swatch"><i style="background:#62b8f2"></i><i style="background:#e8bd72"></i><i style="background:#17252d"></i></span>Ocean <span class="theme-check"></span></button><button class="theme-choice" type="button" data-palette="ember" aria-pressed="false"><span class="theme-swatch"><i style="background:#f2a45e"></i><i style="background:#f4cf79"></i><i style="background:#17252d"></i></span>Ember <span class="theme-check"></span></button><button class="theme-choice" type="button" data-palette="violet" aria-pressed="false"><span class="theme-swatch"><i style="background:#b69aff"></i><i style="background:#e5b4f2"></i><i style="background:#17252d"></i></span>Violet <span class="theme-check"></span></button><button class="theme-choice" type="button" data-palette="crimson" aria-pressed="false"><span class="theme-swatch"><i style="background:#f07887"></i><i style="background:#f3bd79"></i><i style="background:#17252d"></i></span>Crimson <span class="theme-check"></span></button></div></div></div><nav class="main-nav" aria-label="Main navigation"><button type="button" class="nav-view active" id="globeNav">GLOBE</button><button type="button" class="nav-view" id="archiveNav">DISCOVERY ARCHIVE</button><button type="button" class="nav-view" id="savedNav">SAVED <span id="savedCount">0</span></button></nav><small class="nav-tagline">FIELD ATLAS · SATELLITE INVESTIGATIONS</small></div></header>
 <main class="wrap">
 <div id="globeView">
 <section class="hero"><div><div class="eyebrow">A GLOBAL ATLAS OF THE UNUSUAL</div><h1>The Earth is<br><span style="color:var(--accent)">not always</span> what it seems.</h1><p>Explore an interactive global atlas of unusual discoveries: mysterious aircraft, abandoned sites, strange structures, underwater anomalies, unexplained objects and extraordinary satellite imagery. Investigate each location through photographs, coordinates, historical records, evidence dossiers and competing explanations.</p></div><aside class="hero-note"><strong>INVESTIGATION PRINCIPLE</strong>Every discovery begins with a question, not an assumption. We distinguish verified facts, plausible explanations and unresolved claims, updating each investigation as stronger evidence emerges.</aside></section>
@@ -1106,6 +1132,50 @@ document.getElementById('resetGlobe').addEventListener('click',()=>{
   document.getElementById('historyCurrent').textContent='Awaiting a discovery selection';
   document.getElementById('historyTrack').innerHTML='<div class="history-empty">Choose a location on the globe or in the discovery index to load its timeline.</div>';
   if(globe)globe.pointOfView({lat:15,lng:0,altitude:2.5},900);
+});
+
+
+const themeStudioToggle=document.getElementById('themeStudioToggle');
+const themeStudioPanel=document.getElementById('themeStudioPanel');
+const themeChoices=[...document.querySelectorAll('.theme-choice')];
+function applyPalette(palette){
+ const allowed=['aurora','ocean','ember','violet','crimson'];
+ const selected=allowed.includes(palette)?palette:'aurora';
+ document.documentElement.dataset.palette=selected;
+ themeChoices.forEach(button=>{
+  const active=button.dataset.palette===selected;
+  button.setAttribute('aria-pressed',String(active));
+  const check=button.querySelector('.theme-check');
+  if(check)check.textContent=active?'✓':'';
+ });
+}
+let savedPalette='aurora';
+try{savedPalette=localStorage.getItem('earth-anomalies-palette')||'aurora'}catch(error){}
+applyPalette(savedPalette);
+themeStudioToggle.addEventListener('click',()=>{
+ const opening=themeStudioPanel.hidden;
+ themeStudioPanel.hidden=!opening;
+ themeStudioToggle.setAttribute('aria-expanded',String(opening));
+});
+themeChoices.forEach(button=>button.addEventListener('click',()=>{
+ const palette=button.dataset.palette;
+ applyPalette(palette);
+ try{localStorage.setItem('earth-anomalies-palette',palette)}catch(error){}
+ themeStudioPanel.hidden=true;
+ themeStudioToggle.setAttribute('aria-expanded','false');
+}));
+document.addEventListener('click',event=>{
+ if(!event.target.closest('.theme-studio')){
+  themeStudioPanel.hidden=true;
+  themeStudioToggle.setAttribute('aria-expanded','false');
+ }
+});
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'){
+  themeStudioPanel.hidden=true;
+  themeStudioToggle.setAttribute('aria-expanded','false');
+  themeStudioToggle.focus();
+ }
 });
 
 const themeToggle=document.getElementById('themeToggle');
