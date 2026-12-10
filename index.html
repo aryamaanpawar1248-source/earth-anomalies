@@ -49,6 +49,17 @@ html[data-theme="light"] .globe-help{background:#f4f8f5e8;color:#263b34}
 html[data-theme="light"] .about{border-color:#d2ddd8}
 html[data-theme="light"] .empty{border-color:#cbd8d1;color:#5c6d68}
 
+
+/* Floating shortcut back to the interactive globe. */
+.back-to-globe{position:fixed;right:22px;bottom:22px;z-index:1200;display:flex;align-items:center;gap:9px;padding:12px 16px;border:1px solid #52756d;border-radius:999px;background:#0b1918ed;color:#a5f0d9;font-size:11px;font-weight:850;letter-spacing:.08em;box-shadow:0 8px 28px #0006;backdrop-filter:blur(10px);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);pointer-events:none;transition:opacity .22s ease,transform .22s ease,visibility .22s ease,border-color .18s,background .18s}
+.back-to-globe.visible{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+.back-to-globe:hover{border-color:var(--accent);background:#14312d;color:#fff}
+.back-to-globe:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.back-to-globe .back-arrow{font-size:17px;line-height:1}
+html[data-theme="light"] .back-to-globe{background:#f4f8f5ed;color:#087d65;border-color:#9aada3}
+html[data-theme="light"] .back-to-globe:hover{background:#e7f2ec;border-color:#087d65}
+@media(max-width:560px){.back-to-globe{right:13px;bottom:14px;padding:11px 13px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.back-to-globe{transition:none}}
 </style>
 </head>
 <body>
@@ -66,6 +77,7 @@ html[data-theme="light"] .empty{border-color:#cbd8d1;color:#5c6d68}
 <div class="section-head" id="discoveryHeading"><h2>Discovery index</h2><span id="resultCount">50 records</span></div><div class="grid" id="cards"></div>
 <div class="disclaimer"><strong>Evidence protocol:</strong> Every new find starts as <strong>Unidentified</strong>. It remains that way until reliable evidence supports a change. “Under investigation” means the lead is being checked; “Partially identified” means a plausible explanation exists but is not conclusive; “Explained” and “Identified” require credible supporting evidence; “Disputed” means credible interpretations conflict; “Imagery artefact” is used only when an imaging or processing effect is established. We do not infer paranormal, extraterrestrial or artificial origins from appearance alone. Community posts and videos are leads, not proof. Coordinates are approximate map pins.</div>
 </main>
+<button type="button" class="back-to-globe" id="backToGlobe" aria-label="Jump back to the interactive globe"><span class="back-arrow" aria-hidden="true">↑</span> BACK TO GLOBE</button>
 <footer class="about"><div class="wrap"><strong>EARTH ANOMALIES</strong> · Independent discovery archive<br>New discoveries enter as Unidentified and are reclassified only when reliable evidence supports it. Some leads originate in r/GoogleEarthFinds and YouTube investigations; these are discovery leads, not proof. Each record should be checked against independent sources before its interpretation is accepted. Satellite imagery can be outdated, distorted by perspective, or affected by stitching and processing. Google Earth links open a location search.</div></footer>
 <script src="https://unpkg.com/globe.gl"></script>
 <script>
@@ -657,6 +669,19 @@ const sourceCount=(research.sources||[]).length+(p.source?1:0);
     if(window.matchMedia('(max-width: 700px)').matches) panel.scrollIntoView({behavior:'smooth',block:'nearest'});
     document.getElementById('globe').scrollIntoView({behavior:'smooth',block:'center'});
   }
+const backToGlobeButton=document.getElementById('backToGlobe');
+const globeSection=document.querySelector('.globe-shell');
+function updateBackToGlobeVisibility(){
+  if(!backToGlobeButton||!globeSection)return;
+  const globeBottom=globeSection.getBoundingClientRect().bottom;
+  backToGlobeButton.classList.toggle('visible',globeBottom < 90);
+}
+window.addEventListener('scroll',updateBackToGlobeVisibility,{passive:true});
+window.addEventListener('resize',updateBackToGlobeVisibility);
+backToGlobeButton.addEventListener('click',()=>{
+  globeSection.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+});
+updateBackToGlobeVisibility();
 const globeEl=document.getElementById('globe');
 let globe=null;
 let randomLocationMarker=null;
