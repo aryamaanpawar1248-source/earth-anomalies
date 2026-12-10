@@ -48,3 +48,28 @@ The homepage now has a second, independent filter row:
 - **Restricted locations** — hazardous, exclusion-zone or controlled-access sites; inclusion is not an invitation to visit.
 
 Lenses are editorial groupings and do not replace the primary category or evidence-status label. Current assignments are conservative and limited to records with a clear fit.
+
+
+## Discovery profile standard
+
+Every discovery is expected to have a researched profile shown when its globe marker is selected. The profile fields are:
+
+1. **Overview** — concise identification and location.
+2. **History & background** — origin, discovery or construction, chronology and important events.
+3. **What the imagery reveals** — observable satellite/aerial features, scale and limits of the imagery.
+4. **What explains it?** — the best-supported scientific, archaeological or historical interpretation.
+5. **Claims, mysteries & uncertainty** — popular claims and disputed theories, explicitly separated from established evidence.
+6. **Coordinates and exploration** — coordinates and a Google Earth link.
+7. **References** — direct links to credible primary, institutional or scholarly sources where available.
+
+### Editorial rules for new entries
+- Do not publish a new discovery as fully researched until all profile fields are completed.
+- Use primary sources, official heritage or government agencies, scientific publications, museums and recognised research institutions where possible.
+- Reddit and social-media posts are leads, not verification. Preserve the original post link and label the entry as unverified until independently checked.
+- Distinguish direct observation, documented fact, accepted explanation, plausible hypothesis, folklore and speculation.
+- Never invent dates, dimensions, discovery stories, coordinates, historical events or source links. State when information is unavailable or disputed.
+- For dark-history and memorial locations, provide accurate context and respectful language; do not frame victims' suffering as entertainment.
+- Note access restrictions and hazards when relevant. A map pin is not an invitation to visit.
+- Satellite imagery may be old, seasonally different, obscured or stitched from multiple captures. Do not claim a feature is visible if the imagery cannot establish it.
+
+The current 18 records have been given expanded profiles. If a future record lacks a profile, the detail panel displays a research-pending notice rather than implying that the entry has been fully checked.
