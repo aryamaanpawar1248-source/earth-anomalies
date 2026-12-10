@@ -926,6 +926,13 @@ const backToGlobeButton=document.getElementById('backToGlobe');
 const globeSection=document.querySelector('.globe-shell');
 function updateBackToGlobeVisibility(){
   if(!backToGlobeButton||!globeSection)return;
+  // This shortcut is only useful while browsing the Globe view.
+  // The Archive and Saved views must never inherit its visibility.
+  const globeViewActive=!document.getElementById('globeView')?.hidden;
+  if(!globeViewActive){
+    backToGlobeButton.classList.remove('visible');
+    return;
+  }
   const globeBottom=globeSection.getBoundingClientRect().bottom;
   backToGlobeButton.classList.toggle('visible',globeBottom < 90);
 }
