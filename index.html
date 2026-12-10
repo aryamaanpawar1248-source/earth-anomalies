@@ -52,7 +52,7 @@ const places=[
 const lensById={1:[],2:[],3:["Unsettling locations"],4:[],5:["Unexplained claims","Unsettling locations"],6:[],7:[],8:[],9:[],10:[],11:[],12:["Unexplained claims"],13:["Dark history","Unsettling locations","Restricted locations"],14:["Dark history","Unsettling locations","Restricted locations"],15:["Dark history","Unsettling locations"],16:["Unsettling locations"],17:["Dark history","Unsettling locations","Restricted locations"],18:["Dark history"]};
 places.forEach(p=>p.lenses=lensById[p.id]||[]);
 const map=L.map('map',{scrollWheelZoom:false}).setView([18,5],2);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:18}).addTo(map);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'Imagery &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community',maxZoom:19}).addTo(map);
 const markers=L.layerGroup().addTo(map);
 const search=document.getElementById('search'),country=document.getElementById('country'),status=document.getElementById('status'),cards=document.getElementById('cards');let category='All', lens='All';
 [...new Set(places.map(p=>p.country))].sort().forEach(c=>{let o=document.createElement('option');o.value=c;o.textContent=c;country.append(o)});
