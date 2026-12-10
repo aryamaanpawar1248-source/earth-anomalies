@@ -3054,6 +3054,8 @@ function refreshGlobePins(data){
   }catch(error){console.error('Globe pin refresh failed:',error)}
 }
 function render(){
+  try{
+  if(!cards||!search||!country||!status||!mainEnvironment||!mainEvidence||!mainContinent)return;
   const q=search.value;
   const eligible=places.filter(p=>(category==='All'||p.cat===category)&&(lens==='All'||(Array.isArray(p.lenses)&&p.lenses.includes(lens)))&&(!country.value||p.country===country.value)&&(!status.value||getInvestigationStatus(p)===status.value)&&matchesAdvancedFilters(p,mainEnvironment.value,mainEvidence.value,mainContinent.value));
   const ranked=getOrderedSearchResults(eligible,q);
@@ -3073,6 +3075,10 @@ function render(){
   if(!filtered.length)cards.innerHTML='<div class="empty">No discoveries match that search and the active filters. Clear a filter or try another clue.</div>';
   // Keep visible pins and their hit targets synchronized with the filtered results.
   refreshGlobePins(filtered);
+  }catch(error){
+    console.error('Globe discovery view could not render:',error);
+    if(cards)cards.innerHTML='<div class="empty" role="status">The discovery list could not be displayed. The Archive and Saved Discoveries may still be available.</div>';
+  }
 }
 
 const archiveView=document.getElementById('archiveView');
@@ -3134,6 +3140,9 @@ function switchMainView(view){
 }
 function renderArchive(){
   if(!archiveCards||!archiveSearch)return;
+  try{
+  const requiredControls=[archiveCategory,archiveCountry,archiveContinent,archiveHemisphere,archiveStatus,archiveEnvironment,archiveEvidence];
+  if(requiredControls.some(control=>!control))throw new Error('Archive filter controls are unavailable');
   const query=archiveSearch.value;
   const eligible=places.filter(p=>(!archiveSavedOnly||isBookmarked(p))&&(!archiveCategory.value||p.cat===archiveCategory.value)&&(!archiveCountry.value||p.country===archiveCountry.value)&&(!archiveContinent.value||continentForCountry(p.country)===archiveContinent.value)&&(!archiveHemisphere.value||(archiveHemisphere.value==='north'?Number(p.lat)>=0:archiveHemisphere.value==='south'?Number(p.lat)<0:archiveHemisphere.value==='east'?Number(p.lon)>=0:Number(p.lon)<0))&&(!archiveStatus.value||getInvestigationStatus(p)===archiveStatus.value)&&matchesAdvancedFilters(p,archiveEnvironment.value,archiveEvidence.value,''));
   const ranked=getOrderedSearchResults(eligible,query);
@@ -3174,6 +3183,10 @@ function renderArchive(){
   const coordinateQuery=parseCoordinateSearch(query);
   document.getElementById('archiveResultCount').textContent=(coordinateQuery?'Within '+Math.round(coordinateQuery.radiusKm)+' km of '+coordinateQuery.lat.toFixed(4)+', '+coordinateQuery.lon.toFixed(4)+' · ':'')+(archiveSavedOnly?'Showing saved discoveries: ':'Showing ')+filtered.length+' of '+(archiveSavedOnly?bookmarkedIds.size:places.length)+' discoveries';
   if(!filtered.length){const empty=document.createElement('div');empty.className='archive-empty';empty.textContent=archiveSavedOnly?'You have not saved any discoveries yet. Use the star button on a dossier or archive card to save one.':'No discoveries match these filters. Try another search or clear the filters.';archiveCards.append(empty)}
+  }catch(error){
+    console.error('Discovery Archive could not render:',error);
+    archiveCards.innerHTML='<div class="archive-empty" role="status">The Archive could not be displayed. Return to the Globe view and try again.</div>';
+  }
 }
 globeNav.addEventListener('click',()=>switchMainView('globe'));
 archiveNav.addEventListener('click',()=>switchMainView('archive'));
@@ -3181,7 +3194,7 @@ savedNav.addEventListener('click',()=>switchMainView('saved'));
 [archiveSearch,archiveCategory,archiveCountry,archiveContinent,archiveHemisphere,archiveStatus,archiveEnvironment,archiveEvidence].forEach(control=>control.addEventListener(control===archiveSearch?'input':'change',renderArchive));
 archiveSearch.addEventListener('input',()=>{if(search.value!==archiveSearch.value){search.value=archiveSearch.value;render();}renderArchive();});
 document.getElementById('archiveClear').addEventListener('click',()=>{clearArchiveFilters(true);render();renderArchive()});
-populateArchiveFilters();
+try{populateArchiveFilters()}catch(error){console.error('Archive filters could not initialise:',error)}
 renderArchive();
 updateSavedCount();
 document.querySelectorAll('#filters .chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#filters .chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.cat;render()}));
