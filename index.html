@@ -665,76 +665,8 @@ try{
       return hit;
     });
   globe.controls().autoRotate=false;
-  // Labels are loaded independently of the anomaly archive. Country names come from Natural Earth;
-  // state/province and city labels provide finer context as the user zooms in.
-  const regionalLabels=[
-    // United States
-    ['Alaska',64.2,-152.0,'state'],['Hawaii',20.8,-156.3,'state'],['Washington',47.4,-120.7,'state'],['Oregon',44.0,-120.5,'state'],['California',36.7,-119.5,'state'],['Nevada',39.3,-116.6,'state'],['Idaho',44.2,-114.4,'state'],['Montana',46.8,-110.5,'state'],['Wyoming',43.0,-107.5,'state'],['Utah',39.3,-111.7,'state'],['Arizona',34.3,-111.7,'state'],['Colorado',39.0,-105.5,'state'],['New Mexico',34.5,-106.0,'state'],['North Dakota',47.5,-100.5,'state'],['South Dakota',44.5,-100.2,'state'],['Nebraska',41.5,-99.8,'state'],['Kansas',38.5,-98.0,'state'],['Oklahoma',35.5,-97.3,'state'],['Texas',31.0,-99.0,'state'],['Minnesota',46.0,-94.5,'state'],['Iowa',42.1,-93.5,'state'],['Missouri',38.5,-92.5,'state'],['Arkansas',34.8,-92.3,'state'],['Louisiana',31.0,-92.0,'state'],['Wisconsin',44.5,-89.5,'state'],['Illinois',40.0,-89.2,'state'],['Michigan',44.3,-85.5,'state'],['Indiana',40.0,-86.1,'state'],['Ohio',40.4,-82.8,'state'],['Kentucky',37.8,-85.5,'state'],['Tennessee',35.8,-86.3,'state'],['Mississippi',32.7,-89.7,'state'],['Alabama',32.8,-86.8,'state'],['Georgia',32.7,-83.3,'state'],['Florida',28.1,-82.0,'state'],['South Carolina',33.8,-80.9,'state'],['North Carolina',35.5,-79.5,'state'],['Virginia',37.7,-78.5,'state'],['West Virginia',38.6,-80.6,'state'],['Pennsylvania',41.0,-77.7,'state'],['New York',42.9,-75.5,'state'],['Vermont',44.0,-72.7,'state'],['New Hampshire',43.8,-71.6,'state'],['Maine',45.3,-69.0,'state'],['Massachusetts',42.3,-71.8,'state'],['Connecticut',41.6,-72.7,'state'],['New Jersey',40.1,-74.5,'state'],['Maryland',39.0,-76.7,'state'],['Delaware',39.0,-75.4,'state'],
-    // Canada
-    ['Yukon',63.0,-135.0,'state'],['Northwest Territories',64.5,-119.0,'state'],['Nunavut',ส63.0,-96.0,'state'],['British Columbia',54.0,-125.0,'state'],['Alberta',54.0,-115.0,'state'],['Saskatchewan',54.0,-106.0,'state'],['Manitoba',55.0,-98.0,'state'],['Ontario',50.0,-85.0,'state'],['Quebec',52.0,-71.0,'state'],['Newfoundland and Labrador',53.0,-58.0,'state'],['New Brunswick',46.5,-66.5,'state'],['Nova Scotia',45.1,-63.2,'state'],
-    // India
-    ['Jammu and Kashmir',34.2,76.0,'state'],['Himachal Pradesh',31.8,77.2,'state'],['Punjab',31.0,75.3,'state'],['Haryana',29.2,76.0,'state'],['Rajasthan',26.8,73.8,'state'],['Uttar Pradesh',27.0,80.5,'state'],['Madhya Pradesh',23.5,78.5,'state'],['Gujarat',22.5,71.5,'state'],['Maharashtra',19.3,75.5,'state'],['Goa',15.4,74.0,'state'],['Karnataka',15.0,76.0,'state'],['Kerala',10.5,76.3,'state'],['Tamil Nadu',11.0,78.5,'state'],['Telangana',17.8,79.0,'state'],['Andhra Pradesh',16.5,80.5,'state'],['Odisha',20.5,84.5,'state'],['Chhattisgarh',21.5,82.0,'state'],['Jharkhand',23.6,85.5,'state'],['Bihar',25.8,85.5,'state'],['West Bengal',23.5,87.8,'state'],['Assam',26.2,92.8,'state'],['Sikkim',27.6,88.5,'state'],['Arunachal Pradesh',28.2,94.5,'state'],['Nagaland',26.0,94.5,'state'],['Manipur',24.7,93.9,'state'],['Mizoram',23.2,92.8,'state'],['Tripura',23.8,91.5,'state'],['Meghalaya',25.5,91.3,'state'],
-    // Australia
-    ['Western Australia',25.5,121.0,'state'],['Northern Territory',-19.5,133.5,'state'],['Queensland',-21.5,146.0,'state'],['South Australia',-30.0,135.5,'state'],['New South Wales',-32.0,147.0,'state'],['Victoria',-36.8,144.0,'state'],['Tasmania',-42.0,146.5,'state'],
-    // Major city labels
-    ['New York',40.7128,-74.006,'city'],['London',51.5072,-0.1276,'city'],['Paris',48.8566,2.3522,'city'],['Tokyo',35.6762,139.6503,'city'],['Delhi',28.6139,77.209,'city'],['Mumbai',19.076,72.8777,'city'],['Pune',18.5204,73.8567,'city'],['Sydney',-33.8688,151.2093,'city'],['Cairo',30.0444,31.2357,'city'],['Rio de Janeiro',-22.9068,-43.1729,'city'],['Los Angeles',34.0522,-118.2437,'city'],['Chicago',41.8781,-87.6298,'city'],['Toronto',43.6532,-79.3832,'city'],['Moscow',55.7558,37.6173,'city'],['Singapore',1.3521,103.8198,'city'],['Dubai',25.2048,55.2708,'city'],['Istanbul',41.0082,28.9784,'city'],['Mexico City',19.4326,-99.1332,'city'],['Cape Town',-33.9249,18.4241,'city'],['Nairobi',-1.2921,36.8219,'city']
-  ].filter(x=>Number.isFinite(x[1])&&Number.isFinite(x[2])).map(x=>({name:x[0],lat:x[1],lng:x[2],kind:x[3]}));
-  const countryLabels=[
-    {name:'Canada',lat:57,lng:-106,kind:'country'},{name:'United States of America',lat:39,lng:-98,kind:'country'},
-    {name:'Mexico',lat:23,lng:-102,kind:'country'},{name:'Brazil',lat:-10,lng:-52,kind:'country'},
-    {name:'Argentina',lat:-38,lng:-64,kind:'country'},{name:'United Kingdom',lat:54,lng:-2,kind:'country'},
-    {name:'France',lat:46.5,lng:2.5,kind:'country'},{name:'Germany',lat:51,lng:10,kind:'country'},
-    {name:'Spain',lat:40,lng:-4,kind:'country'},{name:'Italy',lat:42.5,lng:12.5,kind:'country'},
-    {name:'Norway',lat:62,lng:10,kind:'country'},{name:'Sweden',lat:61,lng:15,kind:'country'},
-    {name:'Russia',lat:61,lng:100,kind:'country'},{name:'China',lat:35,lng:103,kind:'country'},
-    {name:'India',lat:22,lng:79,kind:'country'},{name:'Japan',lat:37,lng:138,kind:'country'},
-    {name:'Australia',lat:-25,lng:134,kind:'country'},{name:'New Zealand',lat:-41,lng:174,kind:'country'},
-    {name:'South Africa',lat:-29,lng:24,kind:'country'},{name:'Egypt',lat:26,lng:30,kind:'country'},
-    {name:'Algeria',lat:28,lng:2,kind:'country'},{name:'Saudi Arabia',lat:24,lng:45,kind:'country'},
-    {name:'Indonesia',lat:-2,lng:118,kind:'country'},{name:'Kazakhstan',lat:48,lng:68,kind:'country'},
-    {name:'Mongolia',lat:46,lng:103,kind:'country'},{name:'Chile',lat:-30,lng:-71,kind:'country'},
-    {name:'Peru',lat:-10,lng:-76,kind:'country'},{name:'Greenland',lat:72,lng:-40,kind:'country'}
-  ];
-  function polygonLabel(ring){
-    let area=0,cx=0,cy=0;
-    for(let i=0,j=ring.length-1;i<ring.length;j=i++){
-      const cross=ring[j][0]*ring[i][1]-ring[i][0]*ring[j][1];
-      area+=cross;cx+=(ring[j][0]+ring[i][0])*cross;cy+=(ring[j][1]+ring[i][1])*cross;
-    }
-    if(Math.abs(area)<1e-8)return null;
-    return {lng:cx/(3*area),lat:cy/(3*area),area:Math.abs(area/2)};
-  }
-  function addCountryLabels(geo){
-    (geo.features||[]).forEach(feature=>{
-      const props=feature.properties||{};
-      const name=props.ADMIN||props.NAME||props.name;
-      if(!name||name==='Antarctica')return;
-      const geom=feature.geometry;if(!geom)return;
-      const polygons=geom.type==='Polygon'?[geom.coordinates]:geom.type==='MultiPolygon'?geom.coordinates:[];
-      let best=null;
-      polygons.forEach(poly=>{const c=polygonLabel(poly[0]||[]);if(c&&(!best||c.area>best.area))best=c;});
-      if(best&&Number.isFinite(best.lat)&&Number.isFinite(best.lng)){const existing=countryLabels.findIndex(d=>d.name===name);const label={name,lat:best.lat,lng:best.lng,kind:'country'};if(existing>=0)countryLabels[existing]=label;else countryLabels.push(label);}
-    });
-    refreshGeographicLabels();
-  }
-  let labelAltitude=globe.pointOfView().altitude||2.5;
-  function refreshGeographicLabels(){
-    if(!globe)return;
-    const visible=labelAltitude>1.55
-      ? countryLabels.filter(d=>['United States of America','United States','Canada','Brazil','Russia','China','India','Australia','Argentina','Mexico','Kazakhstan','Algeria','Saudi Arabia','Indonesia','Greenland','Democratic Republic of the Congo'].includes(d.name))
-      : labelAltitude>0.62
-        ? countryLabels
-        : labelAltitude>0.28
-          ? countryLabels.filter(d=>d.name.length<19).concat(regionalLabels.filter(d=>d.kind==='state'))
-          : regionalLabels;
-    globe.labelsData(visible);
-  }
-  globe.onZoom(({altitude})=>{labelAltitude=altitude;refreshGeographicLabels();});
-  refreshGeographicLabels();
-  fetch('https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson')
-    .then(response=>{if(!response.ok)throw new Error('Country label data unavailable');return response.json();})
-    .then(addCountryLabels)
-    .catch(error=>console.warn('Country labels could not be loaded:',error));
+  // Geographic labels are initialized after the globe's core setup, in their own error boundary.
+
   globe.controls().enableDamping=true;
   globe.controls().dampingFactor=0.08;
   globe.controls().rotateSpeed=0.65;
@@ -750,6 +682,82 @@ try{
   globe=null;
   globeEl.innerHTML='<div class="empty" role="status">The 3D globe could not load. You can still search, filter and open every discovery below.</div>';
   ['zoomIn','zoomOut','resetGlobe'].forEach(id=>{const button=document.getElementById(id);if(button)button.disabled=true;});
+}
+if(globe){
+  try{
+    // Labels are loaded independently of the anomaly archive. Country names come from Natural Earth;
+    // state/province and city labels provide finer context as the user zooms in.
+    const regionalLabels=[
+      // United States
+      ['Alaska',64.2,-152.0,'state'],['Hawaii',20.8,-156.3,'state'],['Washington',47.4,-120.7,'state'],['Oregon',44.0,-120.5,'state'],['California',36.7,-119.5,'state'],['Nevada',39.3,-116.6,'state'],['Idaho',44.2,-114.4,'state'],['Montana',46.8,-110.5,'state'],['Wyoming',43.0,-107.5,'state'],['Utah',39.3,-111.7,'state'],['Arizona',34.3,-111.7,'state'],['Colorado',39.0,-105.5,'state'],['New Mexico',34.5,-106.0,'state'],['North Dakota',47.5,-100.5,'state'],['South Dakota',44.5,-100.2,'state'],['Nebraska',41.5,-99.8,'state'],['Kansas',38.5,-98.0,'state'],['Oklahoma',35.5,-97.3,'state'],['Texas',31.0,-99.0,'state'],['Minnesota',46.0,-94.5,'state'],['Iowa',42.1,-93.5,'state'],['Missouri',38.5,-92.5,'state'],['Arkansas',34.8,-92.3,'state'],['Louisiana',31.0,-92.0,'state'],['Wisconsin',44.5,-89.5,'state'],['Illinois',40.0,-89.2,'state'],['Michigan',44.3,-85.5,'state'],['Indiana',40.0,-86.1,'state'],['Ohio',40.4,-82.8,'state'],['Kentucky',37.8,-85.5,'state'],['Tennessee',35.8,-86.3,'state'],['Mississippi',32.7,-89.7,'state'],['Alabama',32.8,-86.8,'state'],['Georgia',32.7,-83.3,'state'],['Florida',28.1,-82.0,'state'],['South Carolina',33.8,-80.9,'state'],['North Carolina',35.5,-79.5,'state'],['Virginia',37.7,-78.5,'state'],['West Virginia',38.6,-80.6,'state'],['Pennsylvania',41.0,-77.7,'state'],['New York',42.9,-75.5,'state'],['Vermont',44.0,-72.7,'state'],['New Hampshire',43.8,-71.6,'state'],['Maine',45.3,-69.0,'state'],['Massachusetts',42.3,-71.8,'state'],['Connecticut',41.6,-72.7,'state'],['New Jersey',40.1,-74.5,'state'],['Maryland',39.0,-76.7,'state'],['Delaware',39.0,-75.4,'state'],
+      // Canada
+      ['Yukon',63.0,-135.0,'state'],['Northwest Territories',64.5,-119.0,'state'],['Nunavut',63.0,-96.0,'state'],['British Columbia',54.0,-125.0,'state'],['Alberta',54.0,-115.0,'state'],['Saskatchewan',54.0,-106.0,'state'],['Manitoba',55.0,-98.0,'state'],['Ontario',50.0,-85.0,'state'],['Quebec',52.0,-71.0,'state'],['Newfoundland and Labrador',53.0,-58.0,'state'],['New Brunswick',46.5,-66.5,'state'],['Nova Scotia',45.1,-63.2,'state'],
+      // India
+      ['Jammu and Kashmir',34.2,76.0,'state'],['Himachal Pradesh',31.8,77.2,'state'],['Punjab',31.0,75.3,'state'],['Haryana',29.2,76.0,'state'],['Rajasthan',26.8,73.8,'state'],['Uttar Pradesh',27.0,80.5,'state'],['Madhya Pradesh',23.5,78.5,'state'],['Gujarat',22.5,71.5,'state'],['Maharashtra',19.3,75.5,'state'],['Goa',15.4,74.0,'state'],['Karnataka',15.0,76.0,'state'],['Kerala',10.5,76.3,'state'],['Tamil Nadu',11.0,78.5,'state'],['Telangana',17.8,79.0,'state'],['Andhra Pradesh',16.5,80.5,'state'],['Odisha',20.5,84.5,'state'],['Chhattisgarh',21.5,82.0,'state'],['Jharkhand',23.6,85.5,'state'],['Bihar',25.8,85.5,'state'],['West Bengal',23.5,87.8,'state'],['Assam',26.2,92.8,'state'],['Sikkim',27.6,88.5,'state'],['Arunachal Pradesh',28.2,94.5,'state'],['Nagaland',26.0,94.5,'state'],['Manipur',24.7,93.9,'state'],['Mizoram',23.2,92.8,'state'],['Tripura',23.8,91.5,'state'],['Meghalaya',25.5,91.3,'state'],
+      // Australia
+      ['Western Australia',25.5,121.0,'state'],['Northern Territory',-19.5,133.5,'state'],['Queensland',-21.5,146.0,'state'],['South Australia',-30.0,135.5,'state'],['New South Wales',-32.0,147.0,'state'],['Victoria',-36.8,144.0,'state'],['Tasmania',-42.0,146.5,'state'],
+      // Major city labels
+      ['New York',40.7128,-74.006,'city'],['London',51.5072,-0.1276,'city'],['Paris',48.8566,2.3522,'city'],['Tokyo',35.6762,139.6503,'city'],['Delhi',28.6139,77.209,'city'],['Mumbai',19.076,72.8777,'city'],['Pune',18.5204,73.8567,'city'],['Sydney',-33.8688,151.2093,'city'],['Cairo',30.0444,31.2357,'city'],['Rio de Janeiro',-22.9068,-43.1729,'city'],['Los Angeles',34.0522,-118.2437,'city'],['Chicago',41.8781,-87.6298,'city'],['Toronto',43.6532,-79.3832,'city'],['Moscow',55.7558,37.6173,'city'],['Singapore',1.3521,103.8198,'city'],['Dubai',25.2048,55.2708,'city'],['Istanbul',41.0082,28.9784,'city'],['Mexico City',19.4326,-99.1332,'city'],['Cape Town',-33.9249,18.4241,'city'],['Nairobi',-1.2921,36.8219,'city']
+    ].filter(x=>Number.isFinite(x[1])&&Number.isFinite(x[2])).map(x=>({name:x[0],lat:x[1],lng:x[2],kind:x[3]}));
+    const countryLabels=[
+      {name:'Canada',lat:57,lng:-106,kind:'country'},{name:'United States of America',lat:39,lng:-98,kind:'country'},
+      {name:'Mexico',lat:23,lng:-102,kind:'country'},{name:'Brazil',lat:-10,lng:-52,kind:'country'},
+      {name:'Argentina',lat:-38,lng:-64,kind:'country'},{name:'United Kingdom',lat:54,lng:-2,kind:'country'},
+      {name:'France',lat:46.5,lng:2.5,kind:'country'},{name:'Germany',lat:51,lng:10,kind:'country'},
+      {name:'Spain',lat:40,lng:-4,kind:'country'},{name:'Italy',lat:42.5,lng:12.5,kind:'country'},
+      {name:'Norway',lat:62,lng:10,kind:'country'},{name:'Sweden',lat:61,lng:15,kind:'country'},
+      {name:'Russia',lat:61,lng:100,kind:'country'},{name:'China',lat:35,lng:103,kind:'country'},
+      {name:'India',lat:22,lng:79,kind:'country'},{name:'Japan',lat:37,lng:138,kind:'country'},
+      {name:'Australia',lat:-25,lng:134,kind:'country'},{name:'New Zealand',lat:-41,lng:174,kind:'country'},
+      {name:'South Africa',lat:-29,lng:24,kind:'country'},{name:'Egypt',lat:26,lng:30,kind:'country'},
+      {name:'Algeria',lat:28,lng:2,kind:'country'},{name:'Saudi Arabia',lat:24,lng:45,kind:'country'},
+      {name:'Indonesia',lat:-2,lng:118,kind:'country'},{name:'Kazakhstan',lat:48,lng:68,kind:'country'},
+      {name:'Mongolia',lat:46,lng:103,kind:'country'},{name:'Chile',lat:-30,lng:-71,kind:'country'},
+      {name:'Peru',lat:-10,lng:-76,kind:'country'},{name:'Greenland',lat:72,lng:-40,kind:'country'}
+    ];
+    function polygonLabel(ring){
+      let area=0,cx=0,cy=0;
+      for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+        const cross=ring[j][0]*ring[i][1]-ring[i][0]*ring[j][1];
+        area+=cross;cx+=(ring[j][0]+ring[i][0])*cross;cy+=(ring[j][1]+ring[i][1])*cross;
+      }
+      if(Math.abs(area)<1e-8)return null;
+      return {lng:cx/(3*area),lat:cy/(3*area),area:Math.abs(area/2)};
+    }
+    function addCountryLabels(geo){
+      (geo.features||[]).forEach(feature=>{
+        const props=feature.properties||{};
+        const name=props.ADMIN||props.NAME||props.name;
+        if(!name||name==='Antarctica')return;
+        const geom=feature.geometry;if(!geom)return;
+        const polygons=geom.type==='Polygon'?[geom.coordinates]:geom.type==='MultiPolygon'?geom.coordinates:[];
+        let best=null;
+        polygons.forEach(poly=>{const c=polygonLabel(poly[0]||[]);if(c&&(!best||c.area>best.area))best=c;});
+        if(best&&Number.isFinite(best.lat)&&Number.isFinite(best.lng)){const existing=countryLabels.findIndex(d=>d.name===name);const label={name,lat:best.lat,lng:best.lng,kind:'country'};if(existing>=0)countryLabels[existing]=label;else countryLabels.push(label);}
+      });
+      refreshGeographicLabels();
+    }
+    let labelAltitude=globe.pointOfView().altitude||2.5;
+    function refreshGeographicLabels(){
+      if(!globe)return;
+      const visible=labelAltitude>1.55
+        ? countryLabels.filter(d=>['United States of America','United States','Canada','Brazil','Russia','China','India','Australia','Argentina','Mexico','Kazakhstan','Algeria','Saudi Arabia','Indonesia','Greenland','Democratic Republic of the Congo'].includes(d.name))
+        : labelAltitude>0.62
+          ? countryLabels
+          : labelAltitude>0.28
+            ? countryLabels.filter(d=>d.name.length<19).concat(regionalLabels.filter(d=>d.kind==='state'))
+            : regionalLabels;
+      globe.labelsData(visible);
+    }
+    globe.onZoom(({altitude})=>{labelAltitude=altitude;refreshGeographicLabels();});
+    refreshGeographicLabels();
+    fetch('https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson')
+      .then(response=>{if(!response.ok)throw new Error('Country label data unavailable');return response.json();})
+      .then(addCountryLabels)
+      .catch(error=>console.warn('Country labels could not be loaded:',error));
+  }catch(labelError){
+    console.warn('Geographic labels unavailable; the 3D globe remains active:',labelError);
+  }
 }
 function changeGlobeZoom(direction){
   if(!globe)return;
