@@ -339,9 +339,28 @@ const globe=Globe()(globeEl)
   .pointLat(p=>p.lat)
   .pointLng(p=>p.lon)
   .pointAltitude(0.045)
-  .pointRadius(1.35)
+  .pointRadius(0.95)
   .pointResolution(24)
   .pointColor(p=>p.status==='Community lead – unverified'?'#ffb52e':'#fff06a')
+  .pointsMerge(false)
+  .pointLabel(p=>`<div style="background:#101a21;color:#edf4f5;padding:8px 10px;border:1px solid #35504d;border-radius:7px"><b>${p.name}</b><br>${p.country}<br><small>Tap to zoom and inspect</small></div>`)
+  .pointThreeObject(() => {
+    const pin = new THREE.Group();
+    const head = new THREE.Mesh(
+      new THREE.SphereGeometry(0.72, 20, 16),
+      new THREE.MeshPhongMaterial({color: 0xfff06a, shininess: 70})
+    );
+    head.position.y = 0.28;
+    const tip = new THREE.Mesh(
+      new THREE.ConeGeometry(0.43, 1.05, 20),
+      new THREE.MeshPhongMaterial({color: 0xfff06a, shininess: 70})
+    );
+    tip.rotation.x = Math.PI;
+    tip.position.y = -0.48;
+    pin.add(head, tip);
+    return pin;
+  })
+  .pointThreeObjectExtend(false)
   .pointLabel(p=>`<div style="background:#101a21;color:#edf4f5;padding:8px 10px;border:1px solid #35504d;border-radius:7px"><b>${p.name}</b><br>${p.country}<br><small>Tap to zoom and inspect</small></div>`)
   .onPointClick(p=>showDiscovery(p))
 globe.controls().autoRotate=false;
