@@ -2759,15 +2759,21 @@ function flyToLocation(lat,lng,altitude=0.62){
   if(!globe)return;
   const token=++globeFlightToken;
   if(globeFlightTimer!==null){clearTimeout(globeFlightTimer);globeFlightTimer=null;}
-  const current=globe.pointOfView();
-  const pullbackAltitude=Math.max(2.35,Number(current.altitude)||2.5);
-  // Briefly reveal the wider Earth before the camera crosses to the new location.
-  globe.pointOfView({lat:current.lat,lng:current.lng,altitude:pullbackAltitude},650);
-  globeFlightTimer=setTimeout(()=>{
+  try{
+    const current=globe.pointOfView();
+    const pullbackAltitude=Math.max(2.35,Number(current.altitude)||2.5);
+    // Briefly reveal the wider Earth before the camera crosses to the new location.
+    globe.pointOfView({lat:current.lat,lng:current.lng,altitude:pullbackAltitude},650);
+    globeFlightTimer=setTimeout(()=>{
+      globeFlightTimer=null;
+      if(token!==globeFlightToken||!globe)return;
+      try{globe.pointOfView({lat,lng,altitude},1450)}
+      catch(error){console.warn('Globe camera flight could not complete:',error)}
+    },620);
+  }catch(error){
     globeFlightTimer=null;
-    if(token!==globeFlightToken||!globe)return;
-    globe.pointOfView({lat,lng,altitude},1450);
-  },620);
+    console.warn('Globe camera navigation is unavailable:',error);
+  }
 }
 function surpriseMe(){
   if(!places.length)return;
@@ -2795,10 +2801,12 @@ function exploreRandomLocation(){
 }
 function changeGlobeZoom(direction){
   if(!globe)return;
-  const view=globe.pointOfView();
-  const currentAltitude=Number(view.altitude)||2.5;
-  const nextAltitude=direction==='in'?Math.max(0.12,currentAltitude/1.45):Math.min(4.5,currentAltitude*1.45);
-  globe.pointOfView({lat:view.lat,lng:view.lng,altitude:nextAltitude},350);
+  try{
+    const view=globe.pointOfView();
+    const currentAltitude=Number(view.altitude)||2.5;
+    const nextAltitude=direction==='in'?Math.max(0.12,currentAltitude/1.45):Math.min(4.5,currentAltitude*1.45);
+    globe.pointOfView({lat:view.lat,lng:view.lng,altitude:nextAltitude},350);
+  }catch(error){console.warn('Globe zoom is unavailable:',error)}
 }
 document.getElementById('surpriseExplore').addEventListener('click',surpriseMe);
 document.getElementById('randomExplore').addEventListener('click',exploreRandomLocation);
@@ -2816,7 +2824,7 @@ document.getElementById('resetGlobe').addEventListener('click',()=>{
   document.getElementById('globeInfo').textContent='Select a marker on the globe to inspect a discovery.';
   document.getElementById('historyCurrent').textContent='Awaiting a discovery selection';
   document.getElementById('historyTrack').innerHTML='<div class="history-empty">Choose a location on the globe or in the discovery index to load its timeline.</div>';
-  if(globe)globe.pointOfView({lat:15,lng:0,altitude:2.5},900);
+  if(globe){try{globe.pointOfView({lat:15,lng:0,altitude:2.5},900)}catch(error){console.warn('Globe view could not be reset:',error)}}
 });
 
 
