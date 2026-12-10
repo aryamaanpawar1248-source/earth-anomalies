@@ -13,14 +13,14 @@ https://earth-anomalies.vercel.app/
 - One-click Google Earth location links
 - Source links on researched records
 - Community-submitted leads are visibly labelled as unverified
-- 12 starter records (8 initial entries plus 4 additions)
+- 18 starter records, including six dark-history and abandoned-place entries
 
 ## Data and research policy
 r/GoogleEarthFinds is a useful discovery-lead source. Its posts and comments are not treated as proof. Each lead must be checked against independent sources before its description or interpretation is presented as established fact. Reddit-derived leads retain a link to the originating post.
 
 Evidence labels distinguish documented sites, accepted natural explanations, disputed interpretations, imagery uncertainty and unverified community leads. Satellite imagery is not live, may combine different capture dates, and can contain stitching or perspective artefacts.
 
-## Current source examples
+## Dark-history additions\n- Pripyat — International Atomic Energy Agency\n- Centralia Mine Fire — Pennsylvania Department of Environmental Protection\n- Poveglia Island — Visit Venice (including clarification of modern folklore)\n- Island of the Dolls — UNESCO context for Xochimilco\n- Kolmanskop — Visit Namibia\n- Oradour-sur-Glane — United States Holocaust Memorial Museum\n\n## Current source examples
 - Blythe Intaglios — US Bureau of Land Management: https://www.blm.gov/visit/blythe-intaglios
 - Mount Mabu — NASA Earth Observatory: https://science.nasa.gov/earth/earth-observatory/mount-mabu-mozambique-36501/
 - Hickman Crater — Impact Earth database: https://impact.uwo.ca/impact-craters/map/?crater_id=203
