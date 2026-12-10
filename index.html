@@ -50,7 +50,9 @@ const places=[
 // Coordinates for the Badlands Guardian are approximate.
 // Editorial lenses are separate from primary subject category and evidence status.
 const lensById={1:[],2:[],3:["Unsettling locations"],4:[],5:["Unexplained claims","Unsettling locations"],6:[],7:[],8:[],9:[],10:[],11:[],12:["Unexplained claims"],13:["Dark history","Unsettling locations","Restricted locations"],14:["Dark history","Unsettling locations","Restricted locations"],15:["Dark history","Unsettling locations"],16:["Unsettling locations"],17:["Dark history","Unsettling locations","Restricted locations"],18:["Dark history"]};
-places.forEach(p=>p.lenses=lensById[p.id]||[]);\n// Editorial research profiles. New entries must receive the same fields before being marked fully researched.\nconst researchNotes = {
+places.forEach(p=>p.lenses=lensById[p.id]||[]);
+// Editorial research profiles. New entries must receive the same fields before being marked fully researched.
+const researchNotes = {
   "1": {
     "history": "The Nasca and Palpa geoglyph landscape was created by successive pre-Hispanic communities on Peru’s arid southern coast. UNESCO dates the principal lines and figures broadly from 500 BCE to 500 CE, with earlier cultural phases also represented. The designs were made by removing the dark, weathered surface stones to expose lighter ground beneath. The landscape was inscribed on the UNESCO World Heritage List in 1994.",
     "satellite": "From above, the pampas reveal long straight lines, trapezoids, spirals and large figures of animals, plants and other beings. The dry climate and low rainfall have helped preserve the shallow surface designs for centuries.",
@@ -303,7 +305,8 @@ places.forEach(p=>p.lenses=lensById[p.id]||[]);\n// Editorial research profiles.
       ]
     ]
   }
-};\nplaces.forEach(p=>p.research=researchNotes[p.id]||null);
+};
+places.forEach(p=>p.research=researchNotes[p.id]||null);
 const globeEl=document.getElementById('globe');
 const globe=Globe()(globeEl)
   .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg')
