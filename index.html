@@ -59,6 +59,9 @@ const globe=Globe()(globeEl)
   .atmosphereColor('#72e0c0')
   .atmosphereAltitude(0.16)
   .pointsData([])
+  .pointsMerge(false)
+  .enablePointerInteraction(true)
+  .showPointerCursor(true)
   .pointLat(p=>p.lat)
   .pointLng(p=>p.lon)
   .pointAltitude(0.035)
@@ -67,8 +70,7 @@ const globe=Globe()(globeEl)
   .pointColor(p=>p.status==='Community lead – unverified'?'#ffb52e':'#fff06a')
   .pointLabel(p=>`<div style="background:#101a21;color:#edf4f5;padding:8px 10px;border:1px solid #35504d;border-radius:7px"><b>${p.name}</b><br>${p.country}</div>`)
   .onPointClick(p=>{document.getElementById('globeInfo').innerHTML=`<strong>${p.name}</strong> · ${p.country} · ${p.lat.toFixed(3)}, ${p.lon.toFixed(3)} <a href="${earth(p)}" target="_blank" rel="noopener">OPEN IN GOOGLE EARTH ↗</a>`;globe.pointOfView({lat:p.lat,lng:p.lon,altitude:1.65},900)});
-globe.controls().autoRotate=true;
-globe.controls().autoRotateSpeed=0.35;
+globe.controls().autoRotate=false;
 globe.controls().enableDamping=true;
 globe.width(globeEl.clientWidth).height(globeEl.clientHeight);
 window.addEventListener('resize',()=>globe.width(globeEl.clientWidth).height(globeEl.clientHeight));
