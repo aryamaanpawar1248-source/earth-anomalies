@@ -38,3 +38,13 @@ The repository is connected to Vercel. Commits to the default branch trigger pro
 - Add individual detail pages, images and historical imagery notes
 - Expand source citations and confidence notes
 - Add community submission and moderation workflows
+
+
+## Investigation lenses
+The homepage now has a second, independent filter row:
+- **Dark history** — places tied to documented disasters, displacement or violent history.
+- **Unsettling locations** — places whose appearance, atmosphere or associated folklore attracts attention; folklore is not presented as proof.
+- **Unexplained claims** — disputed or unresolved interpretations that require further verification.
+- **Restricted locations** — hazardous, exclusion-zone or controlled-access sites; inclusion is not an invitation to visit.
+
+Lenses are editorial groupings and do not replace the primary category or evidence-status label. Current assignments are conservative and limited to records with a clear fit.
