@@ -167,7 +167,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .main-nav{order:3;flex:1 1 100%;justify-content:flex-start;overflow-x:auto}
  .brand-group{order:1}
 }
-#archiveView:not([hidden]){display:block!important}
+#archiveView:not([hidden]){display:block}
 #archiveCards.archive-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media(max-width:900px){#archiveCards.archive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#archiveCards.archive-grid{grid-template-columns:minmax(0,1fr)}}
@@ -238,7 +238,7 @@ html[data-palette="gold"][data-theme="light"]{--accent:#8b6810;--gold:#8b6810}
 .archive-tools select{min-height:46px}
 
 .search-match-reason{margin-top:9px;color:var(--accent);font-size:10px;line-height:1.45;letter-spacing:.025em}.archive-card .search-match-reason{margin:0 0 12px;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--panel2)}
-<style>.active-filter-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:10px 0 4px;color:var(--muted);font-size:11px}.active-filter-bar button[hidden]{display:none}.toolbar select{min-width:0}@media(max-width:760px){.toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar input{grid-column:1/-1}}@media(max-width:480px){.toolbar{grid-template-columns:minmax(0,1fr)}.toolbar input{grid-column:auto}}</style>
+ .active-filter-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:10px 0 4px;color:var(--muted);font-size:11px}.active-filter-bar button[hidden]{display:none}.toolbar select{min-width:0}@media(max-width:760px){.toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar input{grid-column:1/-1}}@media(max-width:480px){.toolbar{grid-template-columns:minmax(0,1fr)}.toolbar input{grid-column:auto}}</style>
 </head>
 <body>
 <header class="top"><div class="wrap nav"><div class="brand-group"><div class="brand">EARTH <b>ANOMALIES</b></div><div class="theme-controls"><button class="theme-toggle theme-icon-only" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☼</span></button><div class="theme-studio"><button class="theme-studio-trigger" id="themeStudioToggle" type="button" aria-label="Open theme options" aria-expanded="false" aria-controls="themeStudioPanel">◉</button><div class="theme-studio-panel" id="themeStudioPanel" hidden><div class="theme-studio-title">CHOOSE A COLOUR THEME</div><button class="theme-choice" type="button" data-palette="aurora" aria-pressed="true"><span class="theme-swatch"><i style="background:#72e0c0"></i><i style="background:#e5b96b"></i><i style="background:#17252d"></i></span>Aurora <span class="theme-check">✓</span></button><button class="theme-choice" type="button" data-palette="ocean" aria-pressed="false"><span class="theme-swatch"><i style="background:#62b8f2"></i><i style="background:#e8bd72"></i><i style="background:#17252d"></i></span>Ocean <span class="theme-check"></span></button><button class="theme-choice" type="button" data-palette="ember" aria-pressed="false"><span class="theme-swatch"><i style="background:#f2a45e"></i><i style="background:#f4cf79"></i><i style="background:#17252d"></i></span>Ember <span class="theme-check"></span></button><button class="theme-choice" type="button" data-palette="violet" aria-pressed="false"><span class="theme-swatch"><i style="background:#b69aff"></i><i style="background:#e5b4f2"></i><i style="background:#17252d"></i></span>Violet <span class="theme-check"></span></button><button class="theme-choice" type="button" data-palette="crimson" aria-pressed="false"><span class="theme-swatch"><i style="background:#f07887"></i><i style="background:#f3bd79"></i><i style="background:#17252d"></i></span>Crimson <span class="theme-check"></span></button>
@@ -2497,8 +2497,9 @@ function satelliteLocationImage(p){
 }
 
 const BOOKMARK_STORAGE_KEY='earth-anomalies-bookmarks-v1';
+const validPlaceIds=new Set(places.map(p=>String(p.id)));
 let bookmarkedIds=new Set();
-try{const stored=JSON.parse(localStorage.getItem(BOOKMARK_STORAGE_KEY)||'[]');if(Array.isArray(stored))bookmarkedIds=new Set(stored.map(String))}catch(error){console.warn('Saved discoveries could not be loaded:',error)}
+try{const stored=JSON.parse(localStorage.getItem(BOOKMARK_STORAGE_KEY)||'[]');if(Array.isArray(stored))bookmarkedIds=new Set(stored.map(String).filter(id=>validPlaceIds.has(id)))}catch(error){console.warn('Saved discoveries could not be loaded:',error)}
 function isBookmarked(p){return bookmarkedIds.has(String(p.id))}
 function updateSavedCount(){const count=document.getElementById('savedCount');if(count)count.textContent=bookmarkedIds.size}
 function toggleBookmark(p){
@@ -2509,7 +2510,7 @@ function toggleBookmark(p){
  document.querySelectorAll('[data-bookmark-id="'+id+'"]').forEach(button=>{const saved=isBookmarked(p);button.classList.toggle('is-saved',saved);button.setAttribute('aria-pressed',String(saved));button.textContent=saved?'★ SAVED':'☆ SAVE'});
  const dossierButton=document.getElementById('dossierBookmark');
  if(dossierButton&&dossierButton.dataset.bookmarkId===id){const saved=isBookmarked(p);dossierButton.classList.toggle('is-saved',saved);dossierButton.setAttribute('aria-pressed',String(saved));dossierButton.textContent=saved?'★ SAVED':'☆ SAVE DISCOVERY'}
- if(typeof renderArchive==='function'&&!archiveView.hidden)renderArchive();
+ if(typeof renderArchive==='function'&&archiveView&&!archiveView.hidden)renderArchive();
 }
 function showDiscovery(p){
     if(globe) flyToLocation(p.lat,p.lon,0.62);
@@ -2592,7 +2593,7 @@ try{
     .pointLat(p=>p.lat)
     .pointLng(p=>p.lon)
     .pointAltitude(0.018)
-    .pointRadius(p=>Math.max(0.035,0.72*Math.min(1,(globe?globe.pointOfView().altitude:2.5)/2.5)))
+    .pointRadius(0.075)
     .pointColor(p=>(p.investigationStatus==="Unidentified"||p.investigationStatus==="Under investigation"||p.investigationStatus==="Disputed")?"#ffb52e":"#fff06a")
     .pointResolution(12)
     .pointsMerge(false)
@@ -3013,6 +3014,14 @@ function updateMainFilterSummary(){
  document.getElementById('mainFilterSummary').textContent=active.length?active.length+' active filter'+(active.length===1?'':'s')+' · '+active.join(' / '):'No filters active';
  document.getElementById('mainClearFilters').hidden=!active.length;
 }
+function refreshGlobePins(data){
+  if(!globe)return;
+  const visible=Array.isArray(data)?data:places;
+  try{
+    globe.pointsData(visible);
+    globe.htmlElementsData(visible.concat([...(randomLocationMarker?[randomLocationMarker]:[]),...(selectedSurpriseMarker?[selectedSurpriseMarker]:[])]));
+  }catch(error){console.error('Globe pin refresh failed:',error)}
+}
 function render(){
   const q=search.value;
   const eligible=places.filter(p=>(category==='All'||p.cat===category)&&(lens==='All'||(Array.isArray(p.lenses)&&p.lenses.includes(lens)))&&(!country.value||p.country===country.value)&&(!status.value||getInvestigationStatus(p)===status.value)&&matchesAdvancedFilters(p,mainEnvironment.value,mainEvidence.value,mainContinent.value));
@@ -3031,8 +3040,8 @@ function render(){
   document.getElementById('resultCount').textContent=filtered.length+' of '+places.length+' records';
   updateMainFilterSummary();
   if(!filtered.length)cards.innerHTML='<div class="empty">No discoveries match that search and the active filters. Clear a filter or try another clue.</div>';
-  // Keep the archive usable even if the 3D globe library fails to update.
-  try{if(globe&&typeof globe.pointsData==='function'){globe.pointsData(filtered);globe.htmlElementsData(filtered.concat([...(randomLocationMarker?[randomLocationMarker]:[]),...(selectedSurpriseMarker?[selectedSurpriseMarker]:[])]))}}catch(error){console.error('Globe marker update failed:',error)}
+  // Keep visible pins and their hit targets synchronized with the filtered results.
+  refreshGlobePins(filtered);
 }
 
 const archiveView=document.getElementById('archiveView');
@@ -3078,7 +3087,7 @@ function clearArchiveFilters(clearQuery=true){
 function switchMainView(view){
   const next=view==='saved'?'saved':view==='archive'?'archive':'globe';
   archiveSavedOnly=next==='saved';
-  if(next==='saved'){clearArchiveFilters(true);render();}
+  if(next==='saved')clearArchiveFilters(true);
   globeView.hidden=next!=='globe';
   archiveView.hidden=next==='globe';
   globeNav.classList.toggle('active',next==='globe');
@@ -3088,11 +3097,12 @@ function switchMainView(view){
   archiveNav.setAttribute('aria-pressed',String(next==='archive'));
   savedNav.setAttribute('aria-pressed',String(next==='saved'));
   document.getElementById('backToGlobe').classList.remove('visible');
-  window.scrollTo({top:0,behavior:'smooth'});
-  if(next!=='globe')renderArchive();
+  if(next==='globe')render();else renderArchive();
+  updateBackToGlobeVisibility();
+  window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 }
 function renderArchive(){
-  if(!archiveCards)return;
+  if(!archiveCards||!archiveSearch)return;
   const query=archiveSearch.value;
   const eligible=places.filter(p=>(!archiveSavedOnly||isBookmarked(p))&&(!archiveCategory.value||p.cat===archiveCategory.value)&&(!archiveCountry.value||p.country===archiveCountry.value)&&(!archiveContinent.value||continentForCountry(p.country)===archiveContinent.value)&&(!archiveHemisphere.value||(archiveHemisphere.value==='north'?Number(p.lat)>=0:archiveHemisphere.value==='south'?Number(p.lat)<0:archiveHemisphere.value==='east'?Number(p.lon)>=0:Number(p.lon)<0))&&(!archiveStatus.value||getInvestigationStatus(p)===archiveStatus.value)&&matchesAdvancedFilters(p,archiveEnvironment.value,archiveEvidence.value,''));
   const ranked=getOrderedSearchResults(eligible,query);
