@@ -16,7 +16,7 @@
 <body>
 <header class="top"><div class="wrap nav"><div class="brand">EARTH <b>ANOMALIES</b></div><small>FIELD ATLAS · SATELLITE INVESTIGATIONS</small></div></header>
 <main class="wrap">
-<section class="hero"><div><div class="eyebrow">A GLOBAL ATLAS OF THE UNUSUAL</div><h1>The Earth is<br><span style="color:var(--accent)">not always</span> what it seems.</h1><p>Explore strange formations, forgotten places, curious structures and satellite-image puzzles. Every entry separates observable facts from interpretation and speculation.</p><div class="stats"><div class="stat"><strong id="count">08</strong><span>Field notes</span></div><div class="stat"><strong>06</strong><span>Categories</span></div><div class="stat"><strong>01</strong><span>Living atlas</span></div></div></div><aside class="hero-note"><strong>INVESTIGATION PRINCIPLE</strong>Unidentified until evidence establishes otherwise. New finds start as unidentified; classifications change only when reliable evidence supports an explanation.</aside></section>
+<section class="hero"><div><div class="eyebrow">A GLOBAL ATLAS OF THE UNUSUAL</div><h1>The Earth is<br><span style="color:var(--accent)">not always</span> what it seems.</h1><p>Explore strange formations, forgotten places, curious structures and satellite-image puzzles. Every entry separates observable facts from interpretation and speculation.</p><div class="stats"><div class="stat"><strong id="count">44</strong><span>Field notes</span></div><div class="stat"><strong>06</strong><span>Categories</span></div><div class="stat"><strong>01</strong><span>Living atlas</span></div></div></div><aside class="hero-note"><strong>INVESTIGATION PRINCIPLE</strong>Unidentified until evidence establishes otherwise. New finds start as unidentified; classifications change only when reliable evidence supports an explanation.</aside></section>
 <div class="section-head"><h2>Explore the atlas</h2><span>Search, filter and investigate</span></div>
 
 <div class="toolbar"><input id="search" type="search" placeholder="Search a place, country, clue or coordinate…"><select id="country"><option value="">All countries</option></select><select id="status" aria-label="Filter by investigation status"><option value="">All investigation statuses</option><option>Unidentified</option><option>Under investigation</option><option>Partially identified</option><option>Explained</option><option>Identified</option><option>Disputed</option><option>Imagery artefact</option></select></div>
@@ -88,6 +88,9 @@ const places=[
 
 
 ];
+// Update the archive total before initializing the optional 3D globe. This keeps the statistic correct even if the globe CDN is slow or unavailable.
+const fieldNotesCount=document.getElementById("count");
+if(fieldNotesCount) fieldNotesCount.textContent=String(places.length).padStart(2,"0");
 // Corrected coordinates are kept explicit to avoid relying on image interpretation.
 // Coordinates for the Badlands Guardian are approximate.
 // Editorial lenses are separate from primary subject category and evidence status.
