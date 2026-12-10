@@ -237,6 +237,7 @@ html[data-palette="gold"][data-theme="light"]{--accent:#8b6810;--gold:#8b6810}
 .archive-filter-heading span{font-size:11px;color:var(--muted)}
 .archive-tools select{min-height:46px}
 
+.search-match-reason{margin-top:9px;color:var(--accent);font-size:10px;line-height:1.45;letter-spacing:.025em}.archive-card .search-match-reason{margin:0 0 12px;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--panel2)}
 </style>
 </head>
 <body>
@@ -251,7 +252,7 @@ html[data-palette="gold"][data-theme="light"]{--accent:#8b6810;--gold:#8b6810}
 <section class="hero"><div><div class="eyebrow">A GLOBAL ATLAS OF THE UNUSUAL</div><h1>The Earth is<br><span id="heroQuote" class="hero-quote" style="color:var(--accent)">not always what it seems.</span></h1><p>Explore an interactive global atlas of unusual discoveries: mysterious aircraft, abandoned sites, strange structures, underwater anomalies, unexplained objects and extraordinary satellite imagery. Investigate each location through photographs, coordinates, historical records, evidence dossiers and competing explanations.</p></div><aside class="hero-note"><strong>INVESTIGATION PRINCIPLE</strong>Every discovery begins with a question, not an assumption. We distinguish verified facts, plausible explanations and unresolved claims, updating each investigation as stronger evidence emerges.</aside></section>
 <div class="section-head"><h2>Explore the atlas</h2><span>Search, filter and investigate</span></div>
 
-<div class="toolbar"><input id="search" type="search" list="anomalySearchSuggestions" placeholder="Search names, places, clues, evidence or coordinates…" aria-label="Search all anomaly records" autocomplete="off"><select id="country"><option value="">All countries</option></select><select id="status" aria-label="Filter by investigation status"><option value="">All investigation statuses</option><option>Unidentified</option><option>Under investigation</option><option>Partially identified</option><option>Explained</option><option>Identified</option><option>Disputed</option><option>Imagery artefact</option></select></div>
+<div class="toolbar"><input id="search" type="search" list="anomalySearchSuggestions" placeholder="Search clues or paste coordinates (lat, lon)…" aria-label="Search all anomaly records" autocomplete="off"><select id="country"><option value="">All countries</option></select><select id="status" aria-label="Filter by investigation status"><option value="">All investigation statuses</option><option>Unidentified</option><option>Under investigation</option><option>Partially identified</option><option>Explained</option><option>Identified</option><option>Disputed</option><option>Imagery artefact</option></select></div>
 <datalist id="anomalySearchSuggestions"></datalist>
 <div class="filters" id="filters"><button class="chip active" data-cat="All">All discoveries</button><button class="chip" data-cat="Geographical formations">Geographical formations</button><button class="chip" data-cat="Abandoned places">Abandoned places</button><button class="chip" data-cat="Man-made structures">Man-made structures</button><button class="chip" data-cat="Ocean & underwater">Ocean & underwater</button><button class="chip" data-cat="Optical illusions">Optical illusions</button><button class="chip" data-cat="Unusual objects">Unusual objects</button><button class="chip" data-cat="Mysteries">Mysteries</button><button class="chip" data-cat="Dark history & abandoned places">Dark history & abandoned places</button></div>
 <div class="section-head lens-section-head"><h2>Investigation lenses</h2><span>Choose a lens to filter discoveries by theme, atmosphere or the questions surrounding them.</span></div><div class="filters" id="lenses"><button class="chip active" data-lens="All">All lenses</button><button class="chip" data-lens="Dark history">Dark history</button><button class="chip" data-lens="Unsettling locations">Unsettling locations</button><button class="chip" data-lens="Unexplained claims">Unexplained claims</button><button class="chip" data-lens="Restricted locations">Restricted locations</button></div>
@@ -261,7 +262,7 @@ html[data-palette="gold"][data-theme="light"]{--accent:#8b6810;--gold:#8b6810}
 <div class="section-head" id="discoveryHeading"><h2>Discovery index</h2><span id="resultCount">103 records</span></div><p class="index-intro">Browse the archive, search coordinates and locations, and narrow discoveries by category, country or investigation status.</p><div class="grid" id="cards"></div>
 <div class="disclaimer"><strong>Evidence protocol:</strong> Every new find starts as <strong>Unidentified</strong>. It remains that way until reliable evidence supports a change. “Under investigation” means the lead is being checked; “Partially identified” means a plausible explanation exists but is not conclusive; “Explained” and “Identified” require credible supporting evidence; “Disputed” means credible interpretations conflict; “Imagery artefact” is used only when an imaging or processing effect is established. We do not infer paranormal, extraterrestrial or artificial origins from appearance alone. Community posts and videos are leads, not proof. Coordinates are approximate map pins.</div>
 </div>
-<section id="archiveView" class="archive-view" hidden aria-labelledby="archiveTitle"><div class="archive-heading"><div><div class="eyebrow">THE DISCOVERY REGISTER</div><h1 id="archiveTitle">Discovery <span>Archive</span></h1><p>Search and investigate every documented location in the atlas. Each record links to its existing investigation dossier and globe position.</p></div><div class="archive-total"><strong id="archiveTotal">0</strong><span>DOCUMENTED RECORDS</span></div></div><div class="archive-filter-heading"><strong>REFINE YOUR SEARCH</strong><span>Use the dropdowns to narrow discoveries by type, location and investigation status.</span></div><div class="archive-tools"><input id="archiveSearch" type="search" list="anomalySearchSuggestions" placeholder="Search names, places, clues, evidence or coordinates…" aria-label="Search all anomaly records" autocomplete="off"><select id="archiveCategory" aria-label="Filter by category"><option value="">All categories</option></select><select id="archiveCountry" aria-label="Filter by country"><option value="">All countries</option></select><select id="archiveContinent" aria-label="Filter by continent"><option value="">All continents</option><option>Africa</option><option>Asia</option><option>Europe</option><option>North America</option><option>South America</option><option>Oceania</option></select><select id="archiveHemisphere" aria-label="Filter by coordinate hemisphere"><option value="">All coordinate regions</option><option value="north">Northern hemisphere</option><option value="south">Southern hemisphere</option><option value="east">Eastern hemisphere</option><option value="west">Western hemisphere</option></select><select id="archiveStatus" aria-label="Filter by investigation status"><option value="">All statuses</option></select><p class="archive-filter-note">Combine filters to narrow results. Coordinate-region filters use each record’s stored latitude and longitude.</p></div><div class="archive-results-line"><span id="archiveResultCount">Showing all discoveries</span><button type="button" id="archiveClear" class="archive-clear">CLEAR FILTERS</button></div><div class="archive-grid" id="archiveCards"></div><p class="archive-note">Assigned photographs are shown where available. Entries without a verified photograph now use coordinate-based satellite imagery, clearly labelled as a satellite view rather than a ground photograph.</p></section>
+<section id="archiveView" class="archive-view" hidden aria-labelledby="archiveTitle"><div class="archive-heading"><div><div class="eyebrow">THE DISCOVERY REGISTER</div><h1 id="archiveTitle">Discovery <span>Archive</span></h1><p>Search and investigate every documented location in the atlas. Each record links to its existing investigation dossier and globe position.</p></div><div class="archive-total"><strong id="archiveTotal">0</strong><span>DOCUMENTED RECORDS</span></div></div><div class="archive-filter-heading"><strong>REFINE YOUR SEARCH</strong><span>Use the dropdowns to narrow discoveries by type, location and investigation status.</span></div><div class="archive-tools"><input id="archiveSearch" type="search" list="anomalySearchSuggestions" placeholder="Search clues or paste coordinates (lat, lon)…" aria-label="Search all anomaly records" autocomplete="off"><select id="archiveCategory" aria-label="Filter by category"><option value="">All categories</option></select><select id="archiveCountry" aria-label="Filter by country"><option value="">All countries</option></select><select id="archiveContinent" aria-label="Filter by continent"><option value="">All continents</option><option>Africa</option><option>Asia</option><option>Europe</option><option>North America</option><option>South America</option><option>Oceania</option></select><select id="archiveHemisphere" aria-label="Filter by coordinate hemisphere"><option value="">All coordinate regions</option><option value="north">Northern hemisphere</option><option value="south">Southern hemisphere</option><option value="east">Eastern hemisphere</option><option value="west">Western hemisphere</option></select><select id="archiveStatus" aria-label="Filter by investigation status"><option value="">All statuses</option></select><p class="archive-filter-note">Combine filters to narrow results. Coordinate-region filters use each record’s stored latitude and longitude.</p></div><div class="archive-results-line"><span id="archiveResultCount">Showing all discoveries</span><button type="button" id="archiveClear" class="archive-clear">CLEAR FILTERS</button></div><div class="archive-grid" id="archiveCards"></div><p class="archive-note">Assigned photographs are shown where available. Entries without a verified photograph now use coordinate-based satellite imagery, clearly labelled as a satellite view rather than a ground photograph.</p></section>
 </main>
 <button type="button" class="back-to-globe" id="backToGlobe" aria-label="Jump back to the interactive globe"><span class="back-arrow" aria-hidden="true">↑</span> BACK TO GLOBE</button>
 <footer class="about"><div class="wrap"><strong>EARTH ANOMALIES</strong> · An independent, evidence-led global atlas<br>Earth Anomalies documents unusual locations, structures, objects and satellite-image discoveries around the world. Each investigation distinguishes documented facts from speculation, and classifications are updated as reliable evidence emerges. Community discoveries are treated as research leads rather than proof. Satellite imagery may be outdated or affected by perspective, stitching and processing. Explore individual coordinates through Google Earth.</div></footer>
@@ -2931,30 +2932,70 @@ function buildSearchText(p){
   const historyText=Array.isArray(history)?history.flat(Infinity).join(' '):'';
   return normalizeSearch([p.name,p.country,p.cat,p.status,p.investigationStatus,statusValue,p.desc,p.fact,p.sourceLabel,p.lat,p.lon,p.source,...(Array.isArray(lenses)?lenses:[]),noteText,historyText].join(' '));
 }
-function searchTerms(query){
-  const terms=normalizeSearch(query).split(/\s+/).filter(Boolean);
-  const expanded=new Set(terms);
-  terms.forEach(term=>{
-    const match=Object.entries(searchSynonyms).find(([key,values])=>key===term||values.some(value=>normalizeSearch(value)===term));
-    if(match)match[1].forEach(value=>normalizeSearch(value).split(/\s+/).forEach(word=>expanded.add(word)));
-  });
-  return [...expanded];
+function parseCoordinateSearch(query){
+  const text=String(query||'');
+  const match=text.match(/(?:near(?:by)?\\s*)?(-?\\d{1,2}(?:\\.\\d+)?)\\s*[,;]\\s*(-?\\d{1,3}(?:\\.\\d+)?)(?:\\s*(?:within|radius)\\s*(\\d+(?:\\.\\d+)?)\\s*(km|kilometers?|mi|miles?)?)?/i);
+  if(!match)return null;
+  const lat=Number(match[1]),lon=Number(match[2]);
+  if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)return null;
+  const unit=String(match[4]||'km').toLowerCase();
+  let radius=match[3]?Number(match[3]):100;
+  if(unit.startsWith('mi'))radius*=1.609344;
+  if(!Number.isFinite(radius)||radius<=0)radius=100;
+  return {lat,lon,radiusKm:Math.min(radius,20000),explicitRadius:!!match[3]};
 }
-function matchesSearch(p,query){
-  if(!query)return true;
+function distanceKm(lat1,lon1,lat2,lon2){
+  const rad=value=>value*Math.PI/180;
+  const dLat=rad(lat2-lat1),dLon=rad(lon2-lon1);
+  const a=Math.sin(dLat/2)**2+Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLon/2)**2;
+  return 6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+function synonymGroup(term){
+  const normalized=normalizeSearch(term);
+  return Object.entries(searchSynonyms).find(([key,values])=>key===normalized||values.some(value=>normalizeSearch(value)===normalized));
+}
+function getSearchMatch(p,query){
+  if(!query.trim())return {matched:true,score:0,reason:''};
+  const coordinates=parseCoordinateSearch(query);
+  if(coordinates){
+    const distance=distanceKm(coordinates.lat,coordinates.lon,Number(p.lat),Number(p.lon));
+    return {matched:distance<=coordinates.radiusKm,score:distance, distanceKm:distance, reason:'Within '+Math.round(coordinates.radiusKm)+' km · '+Math.round(distance)+' km away',coordinates};
+  }
   const haystack=searchIndex.get(String(p.id))||buildSearchText(p);
-  const terms=searchTerms(query);
-  // Keep multi-word phrase matching flexible: all meaningful query terms must be present.
-  return terms.every(term=>haystack.includes(term));
+  const terms=normalizeSearch(query).split(/\\s+/).filter(Boolean);
+  let score=0;const matched=[];
+  const phrase=normalizeSearch(query);
+  if(phrase&&haystack.includes(phrase))score+=8;
+  for(const term of terms){
+    if(haystack.includes(term)){score+=term.length>=5?4:2;matched.push(term);continue}
+    const group=synonymGroup(term);
+    const alternatives=group?group[1].map(normalizeSearch):[];
+    const hit=alternatives.find(value=>value&&haystack.includes(value));
+    if(hit){score+=3;matched.push(term)}
+    else return {matched:false,score:0,reason:''};
+  }
+  const name=normalizeSearch(p.name);
+  if(terms.some(term=>name.includes(term)))score+=6;
+  return {matched:true,score,reason:matched.length?'Matched: '+matched.join(', '):'Relevant record'};
+}
+function matchesSearch(p,query){return getSearchMatch(p,query).matched}
+function getOrderedSearchResults(records,query){
+  const coordinate=parseCoordinateSearch(query);
+  return records.map(p=>({place:p,match:getSearchMatch(p,query)}))
+    .filter(item=>item.match.matched)
+    .sort((a,b)=>coordinate?a.match.distanceKm-b.match.distanceKm:b.match.score-a.match.score||a.place.name.localeCompare(b.place.name));
 }
 function render(){
   const q=search.value;
-  const filtered=places.filter(p=>(category==='All'||p.cat===category)&&(lens==='All'||(Array.isArray(p.lenses)&&p.lenses.includes(lens)))&&(!country.value||p.country===country.value)&&(!status.value||getInvestigationStatus(p)===status.value)&&matchesSearch(p,q));
+  const eligible=places.filter(p=>(category==='All'||p.cat===category)&&(lens==='All'||(Array.isArray(p.lenses)&&p.lenses.includes(lens)))&&(!country.value||p.country===country.value)&&(!status.value||getInvestigationStatus(p)===status.value));
+  const ranked=getOrderedSearchResults(eligible,q);
+  const filtered=ranked.map(item=>item.place);
   cards.innerHTML='';
-  filtered.forEach(p=>{
+  ranked.forEach(({place:p,match})=>{
     const el=document.createElement('article');el.className='card';
     el.innerHTML='<div class="card-top"><span class="category"></span><span class="status"></span></div><h3></h3><div class="place"></div><p></p><div class="coords"></div><p style="min-height:0;margin:10px 0 0"><a class="source-link" target="_blank" rel="noopener"></a></p><p style="min-height:0;margin:6px 0 0"><a class="earth-link" target="_blank" rel="noopener">OPEN IN GOOGLE EARTH ↗</a></p>';
     const recordStatus=getInvestigationStatus(p);el.querySelector('.category').textContent=p.cat;el.querySelector('.status').textContent=recordStatus;el.querySelector('.status').dataset.state=recordStatus;el.querySelector('h3').textContent=p.name;el.querySelector('.place').textContent=p.country;el.querySelectorAll('p')[0].textContent=p.desc;el.querySelector('.coords').textContent=p.lat.toFixed(5)+', '+p.lon.toFixed(5);
+    if(q.trim()){const relevance=document.createElement('div');relevance.className='search-match-reason';relevance.textContent=match.reason;el.append(relevance)}
     const sourceLink=el.querySelector('.source-link');if(p.source){sourceLink.href=p.source;sourceLink.textContent=(p.community?'COMMUNITY LEAD · ':'SOURCE · ')+(p.sourceLabel||'Reference')+' ↗'}else sourceLink.hidden=true;
     el.querySelector('.earth-link').href=earth(p);el.setAttribute('role','button');el.setAttribute('tabindex','0');el.setAttribute('aria-label','Show '+p.name+' on the globe');
     const openOnGlobe=()=>showDiscovery(p);el.addEventListener('click',e=>{if(e.target.closest('a'))return;openOnGlobe()});el.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===el){e.preventDefault();openOnGlobe()}});cards.append(el);
@@ -3007,9 +3048,11 @@ function switchMainView(view){
 function renderArchive(){
   if(!archiveCards)return;
   const query=archiveSearch.value;
-  const filtered=places.filter(p=>(!archiveSavedOnly||isBookmarked(p))&&(!archiveCategory.value||p.cat===archiveCategory.value)&&(!archiveCountry.value||p.country===archiveCountry.value)&&(!archiveContinent.value||continentForCountry(p.country)===archiveContinent.value)&&(!archiveHemisphere.value||(archiveHemisphere.value==='north'?Number(p.lat)>=0:archiveHemisphere.value==='south'?Number(p.lat)<0:archiveHemisphere.value==='east'?Number(p.lon)>=0:Number(p.lon)<0))&&(!archiveStatus.value||getInvestigationStatus(p)===archiveStatus.value)&&matchesSearch(p,query));
+  const eligible=places.filter(p=>(!archiveSavedOnly||isBookmarked(p))&&(!archiveCategory.value||p.cat===archiveCategory.value)&&(!archiveCountry.value||p.country===archiveCountry.value)&&(!archiveContinent.value||continentForCountry(p.country)===archiveContinent.value)&&(!archiveHemisphere.value||(archiveHemisphere.value==='north'?Number(p.lat)>=0:archiveHemisphere.value==='south'?Number(p.lat)<0:archiveHemisphere.value==='east'?Number(p.lon)>=0:Number(p.lon)<0))&&(!archiveStatus.value||getInvestigationStatus(p)===archiveStatus.value));
+  const ranked=getOrderedSearchResults(eligible,query);
+  const filtered=ranked.map(item=>item.place);
   archiveCards.innerHTML='';
-  filtered.forEach(p=>{
+  ranked.forEach(({place:p,match})=>{
     const card=document.createElement('article');card.className='archive-card';
     const imageWrap=document.createElement('div');imageWrap.className='archive-image-wrap';
     const img=document.createElement('img');img.className='archive-card-image';img.src=p.photo||satelliteLocationImage(p);img.alt=p.photo?(p.name+' location photograph'):('Satellite imagery of '+p.name);img.loading='lazy';img.referrerPolicy='no-referrer';
@@ -3039,9 +3082,10 @@ function renderArchive(){
     const bookmark=document.createElement('button');bookmark.type='button';bookmark.className='bookmark-button'+(isBookmarked(p)?' is-saved':'');bookmark.dataset.bookmarkId=String(p.id);bookmark.setAttribute('aria-pressed',String(isBookmarked(p)));bookmark.textContent=isBookmarked(p)?'★ SAVED':'☆ SAVE';bookmark.addEventListener('click',()=>toggleBookmark(p));
     const locate=document.createElement('button');locate.type='button';locate.textContent='LOCATE ON GLOBE';
     locate.addEventListener('click',()=>{switchMainView('globe');if(globe)flyToLocation(p.lat,p.lon,0.62);document.getElementById('globe').scrollIntoView({behavior:'smooth',block:'center'})});
-    actions.append(dossier,locate,bookmark);body.append(meta,title,place,desc,coords,actions);card.append(body);archiveCards.append(card);
+    actions.append(dossier,locate,bookmark);if(query.trim()){const relevance=document.createElement('div');relevance.className='search-match-reason';relevance.textContent=match.reason;body.append(meta,title,place,desc,coords,relevance,actions)}else body.append(meta,title,place,desc,coords,actions);card.append(body);archiveCards.append(card);
   });
-  document.getElementById('archiveResultCount').textContent=(archiveSavedOnly?'Showing saved discoveries: ':'Showing ')+filtered.length+' of '+places.length+' discoveries';
+  const coordinateQuery=parseCoordinateSearch(query);
+  document.getElementById('archiveResultCount').textContent=(coordinateQuery?'Within '+Math.round(coordinateQuery.radiusKm)+' km of '+coordinateQuery.lat.toFixed(4)+', '+coordinateQuery.lon.toFixed(4)+' · ':'')+(archiveSavedOnly?'Showing saved discoveries: ':'Showing ')+filtered.length+' of '+places.length+' discoveries';
   if(!filtered.length){const empty=document.createElement('div');empty.className='archive-empty';empty.textContent=archiveSavedOnly?'You have not saved any discoveries yet. Use the star button on a dossier or archive card to save one.':'No discoveries match these filters. Try another search or clear the filters.';archiveCards.append(empty)}
 }
 globeNav.addEventListener('click',()=>switchMainView('globe'));
