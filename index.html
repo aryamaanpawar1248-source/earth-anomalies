@@ -225,6 +225,12 @@ html[data-palette="gold"][data-theme="light"]{--accent:#8b6810;--gold:#8b6810}
  .theme-toggle.theme-icon-only,.theme-studio-trigger{width:34px;height:34px;min-width:34px;min-height:34px;flex-basis:34px;padding:0}
 }
 
+
+.archive-tools{grid-template-columns:minmax(220px,2fr) repeat(3,minmax(135px,1fr))}
+@media(max-width:900px){.archive-tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.archive-tools{grid-template-columns:minmax(0,1fr)}}
+.archive-filter-note{grid-column:1/-1;margin:-2px 2px 0;color:var(--muted);font-size:11px;line-height:1.5}
+
 </style>
 </head>
 <body>
@@ -247,7 +253,7 @@ html[data-palette="gold"][data-theme="light"]{--accent:#8b6810;--gold:#8b6810}
 
 <div class="section-head" id="discoveryHeading"><h2>Discovery index</h2><span id="resultCount">57 records</span></div><p class="index-intro">Browse the archive, search coordinates and locations, and narrow discoveries by category, country or investigation status.</p><div class="grid" id="cards"></div>
 <div class="disclaimer"><strong>Evidence protocol:</strong> Every new find starts as <strong>Unidentified</strong>. It remains that way until reliable evidence supports a change. “Under investigation” means the lead is being checked; “Partially identified” means a plausible explanation exists but is not conclusive; “Explained” and “Identified” require credible supporting evidence; “Disputed” means credible interpretations conflict; “Imagery artefact” is used only when an imaging or processing effect is established. We do not infer paranormal, extraterrestrial or artificial origins from appearance alone. Community posts and videos are leads, not proof. Coordinates are approximate map pins.</div>
-<section id="archiveView" class="archive-view" hidden aria-labelledby="archiveTitle"><div class="archive-heading"><div><div class="eyebrow">THE DISCOVERY REGISTER</div><h1 id="archiveTitle">Discovery <span>Archive</span></h1><p>Search and investigate every documented location in the atlas. Each record links to its existing investigation dossier and globe position.</p></div><div class="archive-total"><strong id="archiveTotal">0</strong><span>DOCUMENTED RECORDS</span></div></div><div class="archive-tools"><input id="archiveSearch" type="search" placeholder="Search name, country, category, clue or coordinates…" aria-label="Search archive"><select id="archiveCategory" aria-label="Filter by category"><option value="">All categories</option></select><select id="archiveCountry" aria-label="Filter by country"><option value="">All countries</option></select><select id="archiveStatus" aria-label="Filter by investigation status"><option value="">All statuses</option><option>Unidentified</option><option>Under investigation</option><option>Partially identified</option><option>Explained</option><option>Identified</option><option>Disputed</option><option>Imagery artefact</option></select></div><div class="archive-results-line"><span id="archiveResultCount">Showing all discoveries</span><button type="button" id="archiveClear" class="archive-clear">CLEAR FILTERS</button></div><div class="archive-grid" id="archiveCards"></div><p class="archive-note">Photographs are shown only where an entry has an assigned image. Image age, source and attribution remain part of each investigation record; a missing image is not replaced with unrelated imagery.</p></section>
+<section id="archiveView" class="archive-view" hidden aria-labelledby="archiveTitle"><div class="archive-heading"><div><div class="eyebrow">THE DISCOVERY REGISTER</div><h1 id="archiveTitle">Discovery <span>Archive</span></h1><p>Search and investigate every documented location in the atlas. Each record links to its existing investigation dossier and globe position.</p></div><div class="archive-total"><strong id="archiveTotal">0</strong><span>DOCUMENTED RECORDS</span></div></div><div class="archive-tools"><input id="archiveSearch" type="search" placeholder="Search name, country, category, clue or coordinates…" aria-label="Search archive"><select id="archiveCategory" aria-label="Filter by category"><option value="">All categories</option></select><select id="archiveCountry" aria-label="Filter by country"><option value="">All countries</option></select><select id="archiveContinent" aria-label="Filter by continent"><option value="">All continents</option><option>Africa</option><option>Asia</option><option>Europe</option><option>North America</option><option>South America</option><option>Oceania</option></select><select id="archiveHemisphere" aria-label="Filter by coordinate hemisphere"><option value="">All coordinate regions</option><option value="north">Northern hemisphere</option><option value="south">Southern hemisphere</option><option value="east">Eastern hemisphere</option><option value="west">Western hemisphere</option></select><select id="archiveStatus" aria-label="Filter by investigation status"><option value="">All statuses</option><option>Unidentified</option><option>Under investigation</option><option>Partially identified</option><option>Explained</option><option>Identified</option><option>Disputed</option><option>Imagery artefact</option></select><p class="archive-filter-note">Combine filters to narrow results. Coordinate-region filters use each record’s stored latitude and longitude.</p></div><div class="archive-results-line><span id="archiveResultCount">Showing all discoveries</span><button type="button" id="archiveClear" class="archive-clear">CLEAR FILTERS</button></div><div class="archive-grid" id="archiveCards"></div><p class="archive-note">Photographs are shown only where an entry has an assigned image. Image age, source and attribution remain part of each investigation record; a missing image is not replaced with unrelated imagery.</p></section>
 </main>
 <button type="button" class="back-to-globe" id="backToGlobe" aria-label="Jump back to the interactive globe"><span class="back-arrow" aria-hidden="true">↑</span> BACK TO GLOBE</button>
 <footer class="about"><div class="wrap"><strong>EARTH ANOMALIES</strong> · An independent, evidence-led global atlas<br>Earth Anomalies documents unusual locations, structures, objects and satellite-image discoveries around the world. Each investigation distinguishes documented facts from speculation, and classifications are updated as reliable evidence emerges. Community discoveries are treated as research leads rather than proof. Satellite imagery may be outdated or affected by perspective, stitching and processing. Explore individual coordinates through Google Earth.</div></footer>
@@ -1266,8 +1272,20 @@ let archiveSavedOnly=false;
 const archiveSearch=document.getElementById('archiveSearch');
 const archiveCategory=document.getElementById('archiveCategory');
 const archiveCountry=document.getElementById('archiveCountry');
+const archiveContinent=document.getElementById('archiveContinent');
+const archiveHemisphere=document.getElementById('archiveHemisphere');
 const archiveStatus=document.getElementById('archiveStatus');
 const archiveCards=document.getElementById('archiveCards');
+function continentForCountry(country){
+ const map={
+ "Argentina":"South America","Bolivia":"South America","Belize":"North America","Canada":"North America","Mexico":"North America","The Bahamas":"North America","United States":"North America",
+ "Australia":"Oceania","Papua New Guinea":"Oceania",
+ "Bulgaria":"Europe","France":"Europe","Italy":"Europe","Russia":"Europe","Spain":"Europe","Ukraine":"Europe","United Kingdom":"Europe",
+ "Egypt":"Africa","Mauritania":"Africa","Mozambique":"Africa","Namibia":"Africa","Niger":"Africa","Sudan":"Africa","Tanzania":"Africa",
+ "India":"Asia","Japan":"Asia","Jordan":"Asia","Kazakhstan":"Asia","Maldives":"Asia","Turkmenistan":"Asia"
+ };
+ return map[country]||"";
+}
 function populateArchiveFilters(){
   [...new Set(places.map(p=>p.cat).filter(Boolean))].sort().forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;archiveCategory.append(option)});
   [...new Set(places.map(p=>p.country).filter(Boolean))].sort().forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;archiveCountry.append(option)});
@@ -1288,7 +1306,7 @@ function renderArchive(){
   if(!archiveCards)return;
   const query=normalizeSearch(archiveSearch.value);
   const terms=query.split(/\s+/).filter(Boolean);
-  const filtered=places.filter(p=>(!archiveSavedOnly||isBookmarked(p))&&(!archiveCategory.value||p.cat===archiveCategory.value)&&(!archiveCountry.value||p.country===archiveCountry.value)&&(!archiveStatus.value||p.investigationStatus===archiveStatus.value)&&matchesSearch(p,terms.join(' ')));
+  const filtered=places.filter(p=>(!archiveSavedOnly||isBookmarked(p))&&(!archiveCategory.value||p.cat===archiveCategory.value)&&(!archiveCountry.value||p.country===archiveCountry.value)&&(!archiveContinent.value||continentForCountry(p.country)===archiveContinent.value)&&(!archiveHemisphere.value||(archiveHemisphere.value==='north'?Number(p.lat)>=0:archiveHemisphere.value==='south'?Number(p.lat)<0:archiveHemisphere.value==='east'?Number(p.lon)>=0:Number(p.lon)<0))&&(!archiveStatus.value||p.status===archiveStatus.value)&&matchesSearch(p,terms.join(' ')));
   archiveCards.innerHTML='';
   filtered.forEach(p=>{
     const card=document.createElement('article');card.className='archive-card';
@@ -1316,8 +1334,8 @@ function renderArchive(){
 globeNav.addEventListener('click',()=>switchMainView('globe'));
 archiveNav.addEventListener('click',()=>switchMainView('archive'));
 savedNav.addEventListener('click',()=>switchMainView('saved'));
-[archiveSearch,archiveCategory,archiveCountry,archiveStatus].forEach(control=>control.addEventListener(control===archiveSearch?'input':'change',renderArchive));
-document.getElementById('archiveClear').addEventListener('click',()=>{archiveSearch.value='';archiveCategory.value='';archiveCountry.value='';archiveStatus.value='';renderArchive()});
+[archiveSearch,archiveCategory,archiveCountry,archiveContinent,archiveHemisphere,archiveStatus].forEach(control=>control.addEventListener(control===archiveSearch?'input':'change',renderArchive));
+document.getElementById('archiveClear').addEventListener('click',()=>{archiveSearch.value='';archiveCategory.value='';archiveCountry.value='';archiveContinent.value='';archiveHemisphere.value='';archiveStatus.value='';renderArchive()});
 populateArchiveFilters();
 renderArchive();
 updateSavedCount();
