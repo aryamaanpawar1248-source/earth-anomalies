@@ -1360,7 +1360,15 @@ function renderArchive(){
     const card=document.createElement('article');card.className='archive-card';
     const imageWrap=document.createElement('div');imageWrap.className='archive-image-wrap';
     const img=document.createElement('img');img.className='archive-card-image';img.src=p.photo||satelliteLocationImage(p);img.alt=p.photo?(p.name+' location photograph'):('Satellite imagery of '+p.name);img.loading='lazy';img.referrerPolicy='no-referrer';
-    img.addEventListener('error',()=>{const placeholder=document.createElement('div');placeholder.className='archive-no-image';placeholder.textContent='LOCATION IMAGE UNAVAILABLE';imageWrap.replaceChildren(placeholder)},{once:true});
+    img.dataset.satelliteFallback=satelliteLocationImage(p);
+    img.addEventListener('error',()=>{
+      if(p.photo&&img.dataset.fallbackTried!=='1'){
+        img.dataset.fallbackTried='1';img.src=img.dataset.satelliteFallback;img.alt='Satellite imagery of '+p.name;
+        let label=imageWrap.querySelector('.archive-image-label');if(!label){label=document.createElement('span');label.className='archive-image-label';label.textContent='SATELLITE VIEW';imageWrap.append(label)}
+      }else{
+        const placeholder=document.createElement('div');placeholder.className='archive-no-image';placeholder.textContent='LOCATION IMAGE UNAVAILABLE';imageWrap.replaceChildren(placeholder);
+      }
+    });
     imageWrap.append(img);
     if(!p.photo){const label=document.createElement('span');label.className='archive-image-label';label.textContent='SATELLITE VIEW';imageWrap.append(label)}
     card.append(imageWrap);
