@@ -2538,7 +2538,7 @@ const sourceVerification='<section class="source-verification"><div class="visua
 
     panel.innerHTML=`<div class="info-kicker">${p.cat} · ${assessmentStatus}</div><h3>${p.name}</h3><div class="info-place">${p.country}</div><div class="dossier-bookmark-row"><button type="button" class="bookmark-button" id="dossierBookmark" data-bookmark-id="${p.id}" aria-pressed="${isBookmarked(p)}">${isBookmarked(p)?"★ SAVED":"☆ SAVE DISCOVERY"}</button></div>${'<figure class="info-photo"><img src="' + (p.photo||satelliteLocationImage(p)) + '" data-satellite-fallback="' + satelliteLocationImage(p) + '" alt="Location image of ' + p.name + '" loading="lazy" referrerpolicy="no-referrer"><figcaption><span class="photo-credit">' + (p.photoCredit||(p.photo?"Location photograph":"Satellite view · Esri World Imagery")) + '</span> · <a class="photo-source" href="' + (p.photoSource||"https://www.esri.com/en-us/arcgis/products/arcgis-world-imagery/overview") + '" target="_blank" rel="noopener">IMAGE SOURCE ↗</a></figcaption></figure>'}<div class="dossier"><div class="dossier-head"><span class="dossier-kicker">INVESTIGATION DOSSIER</span><span class="dossier-id">CASE FILE · ${String(p.id??"UNNUMBERED").padStart(2,"0")}</span></div><div class="dossier-grid"><div class="dossier-cell"><strong>Current assessment · ${assessmentStatus}</strong><p>${dossierStatus}</p></div><div class="dossier-cell"><strong>Evidence on record</strong><p>${dossierEvidence}</p></div><div class="dossier-cell"><strong>Alternative explanations & uncertainty</strong><p>${dossierAlternatives}</p></div><div class="dossier-cell"><strong>Source audit · ${sourceCount} reference${sourceCount===1?"":"s"}</strong><p>${dossierAssessment}</p></div></div>${visualEvidence}${sourceVerification}</div><div class="info-desc">${p.desc}</div><div class="info-fact"><strong>At a glance</strong><br>${p.fact||missing}</div><h4>History & background</h4><p>${research.history||missing}</p><h4>What the imagery reveals</h4><p>${research.satellite||missing}</p><h4>What explains it?</h4><p>${research.explanation||missing}</p><h4>Claims, mysteries & uncertainty</h4><p>${research.claims||missing}</p><div class="info-coords">COORDINATES · ${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}</div><div class="info-links"><a href="${earth(p)}" target="_blank" rel="noopener">OPEN IN GOOGLE EARTH ↗</a>${p.source?`<a href="${p.source}" target="_blank" rel="noopener">${p.sourceLabel||'EXISTING SOURCE'} ↗</a>`:''}${sources}</div>${!p.research?'<p class="info-pending">This discovery is awaiting its full research profile.</p>':''}`;
     const dossierBookmark=document.getElementById("dossierBookmark");if(dossierBookmark){dossierBookmark.classList.toggle("is-saved",isBookmarked(p));dossierBookmark.addEventListener("click",()=>toggleBookmark(p))}
-    renderHistoryTimeline(p);
+    try{renderHistoryTimeline(p)}catch(error){console.warn('Discovery timeline could not render; the dossier remains available:',error)}
     const photoImage=panel.querySelector('.info-photo img');
     if(photoImage)photoImage.addEventListener('error',()=>{
       if(photoImage.getAttribute('src')!==photoImage.dataset.satelliteFallback&&photoImage.dataset.fallbackTried!=='1'){
@@ -2856,46 +2856,55 @@ function applyPalette(palette){
 let savedPalette='aurora';
 try{savedPalette=localStorage.getItem('earth-anomalies-palette')||'aurora'}catch(error){}
 applyPalette(savedPalette);
-themeStudioToggle.addEventListener('click',()=>{
- const opening=themeStudioPanel.hidden;
- themeStudioPanel.hidden=!opening;
- themeStudioToggle.setAttribute('aria-expanded',String(opening));
-});
-themeChoices.forEach(button=>button.addEventListener('click',()=>{
- const palette=button.dataset.palette;
- applyPalette(palette);
- try{localStorage.setItem('earth-anomalies-palette',palette)}catch(error){}
- themeStudioPanel.hidden=true;
- themeStudioToggle.setAttribute('aria-expanded','false');
-}));
-document.addEventListener('click',event=>{
- if(!event.target.closest('.theme-studio')){
-  themeStudioPanel.hidden=true;
-  themeStudioToggle.setAttribute('aria-expanded','false');
+// Appearance controls are optional enhancements; failures must not stop atlas startup.
+try{
+ if(themeStudioToggle&&themeStudioPanel){
+  themeStudioToggle.addEventListener('click',()=>{
+   const opening=themeStudioPanel.hidden;
+   themeStudioPanel.hidden=!opening;
+   themeStudioToggle.setAttribute('aria-expanded',String(opening));
+  });
+  themeChoices.forEach(button=>button.addEventListener('click',()=>{
+   const palette=button.dataset.palette;
+   applyPalette(palette);
+   try{localStorage.setItem('earth-anomalies-palette',palette)}catch(error){}
+   themeStudioPanel.hidden=true;
+   themeStudioToggle.setAttribute('aria-expanded','false');
+  }));
+  document.addEventListener('click',event=>{
+   if(!event.target.closest('.theme-studio')){
+    themeStudioPanel.hidden=true;
+    themeStudioToggle.setAttribute('aria-expanded','false');
+   }
+  });
+  document.addEventListener('keydown',event=>{
+   if(event.key==='Escape'&&!themeStudioPanel.hidden){
+    themeStudioPanel.hidden=true;
+    themeStudioToggle.setAttribute('aria-expanded','false');
+    themeStudioToggle.focus();
+   }
+  });
  }
-});
-document.addEventListener('keydown',event=>{
- if(event.key==='Escape'){
-  themeStudioPanel.hidden=true;
-  themeStudioToggle.setAttribute('aria-expanded','false');
-  themeStudioToggle.focus();
- }
-});
+}catch(error){console.warn('Theme studio could not initialise; the default appearance remains available:',error)}
 
 const themeToggle=document.getElementById('themeToggle');
 function applyTheme(theme){
   const light=theme==='light';
   document.documentElement.dataset.theme=light?'light':'dark';
-  themeToggle.setAttribute('aria-pressed',String(light));
-  themeToggle.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');
-  themeToggle.querySelector('.theme-icon').textContent=light?'☾':'☼';
-  document.querySelector('meta[name="theme-color"]').content=light?'#f2f5f3':'#080d12';
-  if(globe)globe.backgroundColor(light?'#dce8e3':'#080d12');
+  if(themeToggle){
+   themeToggle.setAttribute('aria-pressed',String(light));
+   themeToggle.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');
+   const icon=themeToggle.querySelector('.theme-icon');
+   if(icon)icon.textContent=light?'☾':'☼';
+  }
+  const themeColor=document.querySelector('meta[name="theme-color"]');
+  if(themeColor)themeColor.content=light?'#f2f5f3':'#080d12';
+  if(globe){try{globe.backgroundColor(light?'#dce8e3':'#080d12')}catch(error){console.warn('Globe background could not follow the theme:',error)}}
 }
 let savedTheme='dark';
 try{savedTheme=localStorage.getItem('earth-anomalies-theme')==='light'?'light':'dark'}catch(error){}
-applyTheme(savedTheme);
-themeToggle.addEventListener('click',()=>{
+try{applyTheme(savedTheme)}catch(error){console.warn('Saved theme could not be applied; using the default appearance:',error)}
+if(themeToggle)themeToggle.addEventListener('click',()=>{
   const next=document.documentElement.dataset.theme==='light'?'dark':'light';
   applyTheme(next);
   try{localStorage.setItem('earth-anomalies-theme',next)}catch(error){}
@@ -2915,7 +2924,7 @@ function populateSearchSuggestions(){
   list.replaceChildren(...[...suggestions].sort((a,b)=>a.localeCompare(b)).map(value=>{const option=document.createElement('option');option.value=value;return option}));
 }
 populateSearchSuggestions();
-[...new Set(places.map(p=>p.country))].sort().forEach(c=>{let o=document.createElement('option');o.value=c;o.textContent=c;country.append(o)});
+if(country)[...new Set(places.map(p=>p.country))].sort().forEach(c=>{let o=document.createElement('option');o.value=c;o.textContent=c;country.append(o)});
 function earth(p){return 'https://earth.google.com/web/search/'+encodeURIComponent(p.lat+','+p.lon)}
 function normalizeSearch(value){return String(value??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9.+-]+/g,' ').trim()}
 function getInvestigationStatus(p){
