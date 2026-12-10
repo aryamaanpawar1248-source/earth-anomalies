@@ -3078,7 +3078,7 @@ function clearArchiveFilters(clearQuery=true){
 function switchMainView(view){
   const next=view==='saved'?'saved':view==='archive'?'archive':'globe';
   archiveSavedOnly=next==='saved';
-  if(next==='saved')clearArchiveFilters(true);
+  if(next==='saved'){clearArchiveFilters(true);render();}
   globeView.hidden=next!=='globe';
   archiveView.hidden=next==='globe';
   globeNav.classList.toggle('active',next==='globe');
