@@ -6,7 +6,7 @@
 <title>Earth Anomalies — The Unusual Earth Atlas</title>
 <link rel="preconnect" href="https://unpkg.com">
 <style>
-:root{color-scheme:dark;--bg:#080d12;--panel:#101820;--panel2:#14212a;--line:#263640;--muted:#9aabb5;--text:#edf4f5;--accent:#72e0c0;--gold:#e5b96b}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -20%,#17343b 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,Segoe UI,sans-serif}a{color:var(--accent)}button,input,select{font:inherit}.wrap{max-width:1440px;margin:auto;padding:0 24px}.top{border-bottom:1px solid var(--line);background:#080d12d9;position:sticky;top:0;z-index:1000;backdrop-filter:blur(14px)}.nav{height:68px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:850;letter-spacing:.13em;font-size:14px}.brand b{color:var(--accent)}.nav small{color:var(--muted);letter-spacing:.12em}.hero{padding:62px 0 34px;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:end}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:.22em;font-weight:800}.hero h1{font-size:clamp(38px,6vw,76px);line-height:.98;letter-spacing:-.055em;margin:15px 0}.hero p{color:#b6c5ca;max-width:680px;font-size:17px}.hero-note{border:1px solid var(--line);background:linear-gradient(145deg,#15252b,#0d141b);padding:22px;border-radius:12px}.hero-note strong{color:var(--gold);display:block;margin-bottom:7px}.stats{display:flex;gap:28px;margin-top:25px}.stat strong{display:block;font-size:24px}.stat span{font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.toolbar input,.toolbar select{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:12px 14px;border-radius:8px;min-width:150px}.toolbar input{flex:1;min-width:220px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.chip{background:#111b22;border:1px solid var(--line);color:#b7c5c9;padding:8px 12px;border-radius:99px;cursor:pointer;font-size:12px}.chip.active,.chip:hover{border-color:var(--accent);color:var(--accent);background:#122a29}.section-head{display:flex;justify-content:space-between;align-items:end;margin:28px 0 12px}.section-head h2{margin:0;font-size:21px}.section-head span{color:var(--muted);font-size:12px}#globe{height:520px;width:100%;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at center,#12232b 0,#080d12 72%)}#globe canvas{display:block}#globeInfo{margin-top:12px;padding:18px;background:linear-gradient(145deg,#14232b,#0d151c);border:1px solid #35504d;border-radius:12px;color:#b7c5c9;font-size:14px;min-height:74px;box-shadow:0 12px 30px #0003}#globeInfo .info-kicker{color:var(--accent);font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}#globeInfo h3{font-size:22px;line-height:1.2;color:var(--text);margin:7px 0 2px}#globeInfo .info-place{color:var(--muted);font-size:12px;margin-bottom:12px}#globeInfo .info-desc{line-height:1.6;margin:10px 0}#globeInfo .info-fact{padding:11px 13px;margin:12px 0;background:#0a1218;border-left:2px solid var(--gold);border-radius:5px}#globeInfo .info-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}#globeInfo a{color:var(--accent);text-decoration:none;font-size:12px;font-weight:750}#globeInfo .info-coords{font:11px ui-monospace,monospace;color:#81949d;margin-top:8px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 55px}.card{background:linear-gradient(145deg,#121e26,#0d141b);border:1px solid var(--line);border-radius:12px;padding:18px;transition:.2s}.card:hover{border-color:#548b7d;transform:translateY(-2px)}.card-top{display:flex;justify-content:space-between;gap:10px}.category{color:var(--accent);font-size:10px;text-transform:uppercase;letter-spacing:.13em;font-weight:800}.status{font-size:10px;color:var(--gold);border:1px solid #6a5636;padding:3px 7px;border-radius:99px;white-space:nowrap}.card h3{margin:11px 0 2px;font-size:19px}.place{color:var(--muted);font-size:12px}.card p{color:#b7c4c9;font-size:13px;min-height:60px}.coords{font:11px ui-monospace,monospace;color:#81949d}.card a{font-size:12px;text-decoration:none}.empty{padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.about{border-top:1px solid var(--line);padding:32px 0 50px;color:var(--muted);font-size:12px}.about strong{color:var(--text)}.disclaimer{border-left:2px solid var(--gold);padding:10px 14px;background:#191911;margin:18px 0;color:#c9c0a9}.hidden{display:none}@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:42px}.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.wrap{padding:0 15px}.nav{height:58px}.nav small{display:none}.hero{padding-top:32px}.stats{gap:18px}.grid{grid-template-columns:1fr}#globe{height:390px}.toolbar input,.toolbar select{width:100%}}
+:root{color-scheme:dark;--bg:#080d12;--panel:#101820;--panel2:#14212a;--line:#263640;--muted:#9aabb5;--text:#edf4f5;--accent:#72e0c0;--gold:#e5b96b}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -20%,#17343b 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,Segoe UI,sans-serif}a{color:var(--accent)}button,input,select{font:inherit}.wrap{max-width:1440px;margin:auto;padding:0 24px}.top{border-bottom:1px solid var(--line);background:#080d12d9;position:sticky;top:0;z-index:1000;backdrop-filter:blur(14px)}.nav{height:68px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:850;letter-spacing:.13em;font-size:14px}.brand b{color:var(--accent)}.nav small{color:var(--muted);letter-spacing:.12em}.hero{padding:62px 0 34px;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:end}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:.22em;font-weight:800}.hero h1{font-size:clamp(38px,6vw,76px);line-height:.98;letter-spacing:-.055em;margin:15px 0}.hero p{color:#b6c5ca;max-width:680px;font-size:17px}.hero-note{border:1px solid var(--line);background:linear-gradient(145deg,#15252b,#0d141b);padding:22px;border-radius:12px}.hero-note strong{color:var(--gold);display:block;margin-bottom:7px}.stats{display:flex;gap:28px;margin-top:25px}.stat strong{display:block;font-size:24px}.stat span{font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.toolbar input,.toolbar select{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:12px 14px;border-radius:8px;min-width:150px}.toolbar input{flex:1;min-width:220px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.chip{background:#111b22;border:1px solid var(--line);color:#b7c5c9;padding:8px 12px;border-radius:99px;cursor:pointer;font-size:12px}.chip.active,.chip:hover{border-color:var(--accent);color:var(--accent);background:#122a29}.section-head{display:flex;justify-content:space-between;align-items:end;margin:28px 0 12px}.section-head h2{margin:0;font-size:21px}.section-head span{color:var(--muted);font-size:12px}#globe{height:520px;width:100%;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at center,#12232b 0,#080d12 72%)}#globe canvas{display:block}#globeInfo{margin-top:12px;padding:18px;background:linear-gradient(145deg,#14232b,#0d151c);border:1px solid #35504d;border-radius:12px;color:#b7c5c9;font-size:14px;min-height:74px;box-shadow:0 12px 30px #0003}#globeInfo .info-kicker{color:var(--accent);font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}#globeInfo h3{font-size:22px;line-height:1.2;color:var(--text);margin:7px 0 2px}#globeInfo .info-place{color:var(--muted);font-size:12px;margin-bottom:12px}#globeInfo .info-desc{line-height:1.6;margin:10px 0}#globeInfo .info-fact{padding:11px 13px;margin:12px 0;background:#0a1218;border-left:2px solid var(--gold);border-radius:5px}#globeInfo .info-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}#globeInfo a{color:var(--accent);text-decoration:none;font-size:12px;font-weight:750}#globeInfo .info-coords{font:11px ui-monospace,monospace;color:#81949d;margin-top:8px}#globeInfo h4{font-size:14px;color:var(--accent);margin:20px 0 5px}#globeInfo p{line-height:1.7;margin:6px 0 12px}#globeInfo .info-pending{color:var(--gold);font-size:12px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 55px}.card{background:linear-gradient(145deg,#121e26,#0d141b);border:1px solid var(--line);border-radius:12px;padding:18px;transition:.2s}.card:hover{border-color:#548b7d;transform:translateY(-2px)}.card-top{display:flex;justify-content:space-between;gap:10px}.category{color:var(--accent);font-size:10px;text-transform:uppercase;letter-spacing:.13em;font-weight:800}.status{font-size:10px;color:var(--gold);border:1px solid #6a5636;padding:3px 7px;border-radius:99px;white-space:nowrap}.card h3{margin:11px 0 2px;font-size:19px}.place{color:var(--muted);font-size:12px}.card p{color:#b7c4c9;font-size:13px;min-height:60px}.coords{font:11px ui-monospace,monospace;color:#81949d}.card a{font-size:12px;text-decoration:none}.empty{padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.about{border-top:1px solid var(--line);padding:32px 0 50px;color:var(--muted);font-size:12px}.about strong{color:var(--text)}.disclaimer{border-left:2px solid var(--gold);padding:10px 14px;background:#191911;margin:18px 0;color:#c9c0a9}.hidden{display:none}@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:42px}.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.wrap{padding:0 15px}.nav{height:58px}.nav small{display:none}.hero{padding-top:32px}.stats{gap:18px}.grid{grid-template-columns:1fr}#globe{height:390px}.toolbar input,.toolbar select{width:100%}}
 </style>
 </head>
 <body>
@@ -50,7 +50,260 @@ const places=[
 // Coordinates for the Badlands Guardian are approximate.
 // Editorial lenses are separate from primary subject category and evidence status.
 const lensById={1:[],2:[],3:["Unsettling locations"],4:[],5:["Unexplained claims","Unsettling locations"],6:[],7:[],8:[],9:[],10:[],11:[],12:["Unexplained claims"],13:["Dark history","Unsettling locations","Restricted locations"],14:["Dark history","Unsettling locations","Restricted locations"],15:["Dark history","Unsettling locations"],16:["Unsettling locations"],17:["Dark history","Unsettling locations","Restricted locations"],18:["Dark history"]};
-places.forEach(p=>p.lenses=lensById[p.id]||[]);
+places.forEach(p=>p.lenses=lensById[p.id]||[]);\n// Editorial research profiles. New entries must receive the same fields before being marked fully researched.\nconst researchNotes = {
+  "1": {
+    "history": "The Nasca and Palpa geoglyph landscape was created by successive pre-Hispanic communities on Peru’s arid southern coast. UNESCO dates the principal lines and figures broadly from 500 BCE to 500 CE, with earlier cultural phases also represented. The designs were made by removing the dark, weathered surface stones to expose lighter ground beneath. The landscape was inscribed on the UNESCO World Heritage List in 1994.",
+    "satellite": "From above, the pampas reveal long straight lines, trapezoids, spirals and large figures of animals, plants and other beings. The dry climate and low rainfall have helped preserve the shallow surface designs for centuries.",
+    "explanation": "The geoglyphs are deliberate archaeological works, not natural markings. Their exact meanings are not fully settled; UNESCO describes them as part of a symbolic, ritual and social cultural landscape, and ritual interpretations are more defensible than claims that they were runways or messages for extraterrestrials.",
+    "claims": "Popular theories connect the lines to alien visitors or landing strips. There is no credible archaeological evidence for those claims. Their scale is impressive, but the construction technique is understood.",
+    "sources": [
+      [
+        "UNESCO World Heritage Centre",
+        "https://whc.unesco.org/en/list/700"
+      ]
+    ]
+  },
+  "2": {
+    "history": "The Richat Structure lies in the Adrar region of Mauritania. It became a landmark for astronauts because its concentric pattern is unusually clear from orbit. Geologists have studied it as an exposed geological structure rather than a human construction.",
+    "satellite": "The feature is roughly 45 kilometres across. Its nested rings form a bull’s-eye pattern in the Sahara, with contrasting rock bands and an eroded central area.",
+    "explanation": "NASA describes it as an uplifted dome, or domed anticline, whose originally flatter rock layers were raised and then eroded. Erosion exposes older rocks toward the centre and younger layers around the outside. The structure includes igneous and sedimentary rocks.",
+    "claims": "The circular geometry has inspired Atlantis and lost-city claims. No archaeological evidence establishes a buried city or engineered origin here; the geological explanation is well supported.",
+    "sources": [
+      [
+        "NASA Earth Observatory",
+        "https://science.nasa.gov/earth/earth-observatory/richat-structure-92071/"
+      ]
+    ]
+  },
+  "3": {
+    "history": "Hashima, officially part of Nagasaki, developed as an offshore coal-mining settlement after Mitsubishi acquired the island in 1890. The mine extracted coal from beneath the seabed and supported a compact community with housing, schools, shops, a hospital and religious buildings. The mine closed in 1974, after which the island was abandoned. It became part of the UNESCO-listed Sites of Japan’s Meiji Industrial Revolution in 2015.",
+    "satellite": "Its seawall and dense concrete blocks give the island a battleship-like outline, which led to the nickname Gunkanjima, or Battleship Island. At only about 480 metres long and 160 metres wide, the built-up island is exceptionally compact.",
+    "explanation": "The ruins are the remains of a real industrial town, not a mysterious military installation. The island’s rapid abandonment followed the closure of its coal mine as Japan’s energy system shifted away from coal.",
+    "claims": "Online stories sometimes focus only on its eerie appearance. The industrial history is documented, but accounts of forced labour and wartime conditions also form part of the site’s contested heritage and should not be omitted from a full historical account.",
+    "sources": [
+      [
+        "Japan National Tourism Organization",
+        "https://www.japan.travel/en/spot/752/"
+      ],
+      [
+        "UNESCO World Heritage Centre",
+        "https://whc.unesco.org/en/list/1484/"
+      ]
+    ]
+  },
+  "4": {
+    "history": "Desert Breath is a large land-art installation near El Gouna on Egypt’s Red Sea coast. D.A.ST. Arteam—Danae Stratou, Alexandra Stratou and Stella Constantinides—designed it, and construction was completed in March 1997 with Orascom Development. The artists conceived it as an intervention in the desert landscape and as an artwork experienced both from the air and on foot.",
+    "satellite": "The work covers about 100,000 square metres and uses approximately 8,000 cubic metres of displaced sand to create two interlocking spirals of positive and negative cones around a central circular basin.",
+    "explanation": "The pattern is intentional land art. Wind and weather gradually alter the sand forms; the artists describe this slow disintegration as part of the work’s relationship with time.",
+    "claims": "It is sometimes mistaken for an ancient symbol or unexplained desert formation. The artists’ own project documentation identifies its creators, design and construction dates.",
+    "sources": [
+      [
+        "D.A.ST. Arteam / Danae Stratou — project record",
+        "https://danaestratou.com/works_projects/desert-breath/"
+      ]
+    ]
+  },
+  "5": {
+    "history": "The Bimini Road is a submerged formation off North Bimini in The Bahamas. It entered popular mystery culture after divers reported the unusual rows of large, rounded limestone blocks in the 1960s. The site later became associated with claims that it was a remnant of Atlantis.",
+    "satellite": "The feature consists of roughly aligned, tabular limestone slabs in shallow water. Its long, curved arrangement and relatively straight joints can resemble a constructed road or wall when viewed underwater or in aerial imagery.",
+    "explanation": "Geological investigations, including USGS coring work, identify the material as beachrock: beach sand and shell fragments naturally cemented into limestone, then exposed and fractured by shoreline erosion. The internal layering and regional beachrock examples support a natural origin.",
+    "claims": "The Atlantis interpretation remains popular, but no accepted archaeological artefacts or evidence of a constructed road have established human engineering. The age of shell material within beachrock does not date a human construction.",
+    "sources": [
+      [
+        "Bimini reference — geological evidence and literature",
+        "https://visitbimini.org/resources/bimini-road/"
+      ]
+    ]
+  },
+  "6": {
+    "history": "The Badlands Guardian is a natural landscape feature near Medicine Hat, Alberta, Canada. It became widely known after people noticed that aerial imagery makes the terrain resemble a human head wearing a feathered headdress. The apparent earbud is a road and nearby infrastructure, not part of a sculpture.",
+    "satellite": "The resemblance is strongest from a particular overhead angle. The face-like outline is created by eroded slopes, drainage features, vegetation and the geometry of a road.",
+    "explanation": "This is a classic example of pareidolia: the human tendency to perceive familiar faces and objects in ambiguous patterns. The underlying landform is shaped by ordinary erosion of soft sedimentary terrain.",
+    "claims": "There is no evidence that the face was carved or built by an ancient culture. The apparent facial features depend on viewing angle, lighting and image resolution.",
+    "sources": [
+      [
+        "U.S. National Park Service — background on badlands erosion",
+        "https://www.nps.gov/articles/000/badl-geologic-formations.htm"
+      ]
+    ]
+  },
+  "7": {
+    "history": "The Manicouagan structure in Quebec is the eroded remnant of a major meteorite impact from about 214 million years ago, in the Late Triassic. Much later, construction of the Daniel-Johnson Dam, completed in 1968, joined water bodies and created the modern ring-shaped Manicouagan Reservoir.",
+    "satellite": "The reservoir forms a conspicuous ring around a central elevated area. Older imagery shows the impact structure’s outline as separate crescent-shaped lakes before the modern reservoir filled the ring.",
+    "explanation": "The impact origin is geological and ancient; the present lake outline is comparatively recent and reflects dam construction and flooding. NASA and USGS imagery document both the crater topography and the change in the water body.",
+    "claims": "The circular lake is sometimes described as if it were the untouched crater itself. The underlying impact structure is ancient, but the present reservoir is a modern human-altered landscape.",
+    "sources": [
+      [
+        "NASA Earth Observatory — crater topography",
+        "https://science.nasa.gov/earth/earth-observatory/topography-of-the-manicouagan-crater-quebec-canada/"
+      ],
+      [
+        "USGS — 1964 and 2024 comparison",
+        "https://www.usgs.gov/media/before-after/eye-quebec-19642024"
+      ]
+    ]
+  },
+  "8": {
+    "history": "Salar de Uyuni lies on Bolivia’s Altiplano, a high plateau formed during the uplift of the Andes. It is the world’s largest salt flat and occupies a closed basin where water and dissolved minerals have accumulated and evaporated over long periods.",
+    "satellite": "The white salt crust creates an enormous, nearly featureless surface. During the wet season, a shallow film of water can create mirror-like reflections; satellite views can also reveal polygonal salt patterns and old shorelines. Mount Tunupa rises along the northern margin.",
+    "explanation": "NASA describes the salar as a mineral-crusted basin containing mainly halite and gypsum. The surrounding plateau has no external drainage outlet, allowing salts to concentrate as water evaporates. The reflective surface is a seasonal physical effect, not an optical anomaly.",
+    "claims": "The mirror effect is real but not permanent. Claims that the flat is perfectly uniform year-round overlook seasonal flooding, salt crust patterns and local variations in water depth.",
+    "sources": [
+      [
+        "NASA Earth Observatory",
+        "https://science.nasa.gov/earth/earth-observatory/salar-de-uyuni-bolivia-6096/"
+      ]
+    ]
+  },
+  "9": {
+    "history": "The Blythe Intaglios are large ground figures in the Lower Colorado River region of California, made by removing dark desert pavement to expose lighter soil. The Bureau of Land Management records six figures at three locations. Their precise makers and dates are not definitively established; estimates place them broadly between about 450 and 2,000 years old.",
+    "satellite": "The human and animal figures are so large that they are difficult to appreciate from ground level and are best seen from above. The largest human figure measures about 171 feet from head to toe.",
+    "explanation": "These are cultural geoglyphs rather than natural formations. The BLM records Mohave and Quechan interpretations in which the human figures represent Mastamho, the Creator, and animal figures relate to creation traditions. These Indigenous interpretations are essential context, not optional folklore.",
+    "claims": "The figures are sometimes assigned to an unknown lost civilization. The evidence supports Indigenous cultural heritage in the region; claims of extraterrestrial or pre-human authorship have no credible basis.",
+    "sources": [
+      [
+        "U.S. Bureau of Land Management",
+        "https://www.blm.gov/visit/blythe-intaglios"
+      ],
+      [
+        "SAH Archipedia — archaeological context",
+        "https://sah-archipedia.org/buildings/CA-01-065-9999"
+      ]
+    ]
+  },
+  "10": {
+    "history": "Mount Mabu is a forested mountain massif in Zambézia Province, northern Mozambique. In 2005, conservation scientist Julian Bayliss used satellite imagery and Google Earth while searching for potential conservation areas and identified a large, relatively undisturbed forest. Local communities already knew the forest; the discovery was its recognition by outside researchers and subsequent scientific expeditions. A major expedition followed in 2008.",
+    "satellite": "The forest appears as a dense green patch on a high, rugged massif surrounded by more modified landscapes. The mountain’s elevation and rainfall help sustain a distinct forest habitat.",
+    "explanation": "The forest’s isolation helped preserve biodiversity. Scientific expeditions documented many species, including species new to science. Calling it the Google Forest describes how researchers located it, not who discovered the place in the first instance.",
+    "claims": "The phrase ‘lost forest’ can wrongly erase local knowledge. The forest was known to nearby villagers before the research team’s satellite-assisted identification.",
+    "sources": [
+      [
+        "NASA Earth Observatory",
+        "https://science.nasa.gov/earth/earth-observatory/mount-mabu-mozambique-36501/"
+      ],
+      [
+        "Royal Botanic Gardens, Kew — biodiversity report",
+        "https://www.kew.org/sites/default/files/Mabu%20report_Final%202012_0.pdf"
+      ]
+    ]
+  },
+  "11": {
+    "history": "Hickman Crater is in the Pilbara region of Western Australia, about 36 kilometres north of Newman. Geological Survey of Western Australia geologist Arthur Hickman noticed the circular feature while using Google Earth in July 2007. Field and laboratory investigations subsequently identified evidence consistent with a meteorite impact.",
+    "satellite": "The feature has a circular outline, a relatively flat interior and a raised rim. Those visible characteristics prompted the initial hypothesis, but satellite appearance alone was not sufficient to confirm an impact.",
+    "explanation": "Field studies reported fractured and shattered rocks, slickensides, radiating fractures and microfractures in quartz. These observations support an impact origin; geological interpretation should rely on the field evidence rather than the circular shape alone.",
+    "claims": "A round feature in satellite imagery is not automatically an impact crater. Hickman is a good example of a satellite observation leading to a testable scientific hypothesis and subsequent fieldwork.",
+    "sources": [
+      [
+        "Western Australian Museum — geological field guide",
+        "https://museum.wa.gov.au/sites/default/files/Met-FT-2012.pdf"
+      ]
+    ]
+  },
+  "12": {
+    "history": "This circular lake on New Britain Island, Papua New Guinea, was submitted to r/GoogleEarthFinds in December 2026. The post gives coordinates of approximately 5°53′35.26″S, 149°40′39.14″E and estimates a diameter of about 180 metres. At present, the available record is a community observation rather than a published geological survey.",
+    "satellite": "The shared satellite view shows a small, near-circular water feature surrounded by dense tropical vegetation. The canopy makes it difficult to infer the underlying landform from optical imagery alone.",
+    "explanation": "Commenters suggested a karst or cenote-like feature because limestone occurs in parts of the region, but that remains unverified. Confirmation would require geological mapping, elevation data or field investigation.",
+    "claims": "The word ‘crater’ in the original post title is a visual description, not proof of volcanic origin. Do not label it a volcanic crater, cenote or sinkhole as fact until independent evidence is available.",
+    "sources": [
+      [
+        "Original r/GoogleEarthFinds submission — community lead only",
+        "https://www.reddit.com/r/GoogleEarthFinds/comments/1ybshjl/found_this_little_crater_lake_in_the_middle_of/"
+      ]
+    ]
+  },
+  "13": {
+    "history": "Pripyat was established in 1970 as a planned city for workers and families connected to the Chornobyl Nuclear Power Plant and related industries. It grew into a modern Soviet town with apartment blocks, schools, shops and public facilities. Following the 26 April 1986 reactor accident, the entire population—about 49,360 people—was evacuated. The city has remained uninhabited.",
+    "satellite": "The urban grid, apartment blocks, industrial zone and overgrown public spaces remain visible. Over decades, vegetation has spread through streets and around buildings, while roofs and structures have deteriorated.",
+    "explanation": "Pripyat is not an abandoned city because of a mysterious event. Its evacuation followed radioactive contamination after the Chornobyl disaster. The exclusion zone remains subject to access controls and changing security conditions.",
+    "claims": "Stories of paranormal activity and sudden disappearance are not evidence-based. The documented history of evacuation, contamination and long-term abandonment is already significant without embellishment.",
+    "sources": [
+      [
+        "International Atomic Energy Agency — Pripyat town profile",
+        "https://www-ns.iaea.org/downloads/rw/projects/emras/final-reports/urban-report.pdf"
+      ],
+      [
+        "Chornobyl Exclusion Zone — official regional information",
+        "https://kyivregiontours.gov.ua/en/directions/chernobyl-exclusion-zone"
+      ]
+    ]
+  },
+  "14": {
+    "history": "Centralia, Pennsylvania, developed as a coal-mining town in the nineteenth century. An underground mine fire began in May 1962 in abandoned mine workings. The fire spread through coal seams beneath the town, and attempts to control it were unsuccessful. Government acquisition and relocation programmes moved most residents during the following decades.",
+    "satellite": "Aerial imagery shows a greatly reduced settlement, cleared properties, woodland regrowth and altered road patterns. The underground fire itself is not reliably visible from ordinary satellite imagery; smoke, subsidence or surface effects can be intermittent.",
+    "explanation": "Pennsylvania’s Department of Environmental Protection describes the fire as burning in abandoned deep-mine workings. Dangerous gases and ground collapse remain serious hazards in the affected area.",
+    "claims": "The popular story that Centralia instantly became a ghost town is inaccurate: relocation took place over many years and some residents remained. The site should not be visited casually; the state strongly discourages entry into the immediate fire area.",
+    "sources": [
+      [
+        "Pennsylvania Department of Environmental Protection — fire history and warning",
+        "https://www.pa.gov/agencies/dep/programs-and-services/mining/abandoned-mine-reclamation/aml-program-information/centralia-mine-fire-resources"
+      ],
+      [
+        "Pennsylvania DEP — chronology",
+        "https://www.pa.gov/agencies/dep/programs-and-services/mining/abandoned-mine-reclamation/aml-program-information/centralia-mine-fire-resources/chronology"
+      ]
+    ]
+  },
+  "15": {
+    "history": "Poveglia is an island in the southern Venetian Lagoon. It had a settled community in the medieval period, was evacuated in 1379 during the War of Chioggia and later served different maritime and health-related functions. It was used as a quarantine station in the nineteenth century and its buildings became a sanatorium for elderly long-term patients in 1922. The hospital closed in 1968, after which the island fell into disuse.",
+    "satellite": "The island is small, divided by a canal and marked by ruined buildings, vegetation and a prominent bell tower. Its position in the lagoon makes the layout and surrounding waterways easy to identify from above.",
+    "explanation": "Poveglia’s documented history is already layered: settlement, military use, quarantine and later medical use. Access is restricted and should not be assumed to be open to visitors.",
+    "claims": "The notorious stories of mass plague burials on Poveglia, sadistic asylum doctors and a haunted bell tower are not supported by the historical record described by the Venice source. Some images circulated as Poveglia mass graves actually depict excavations on another lagoon island, Lazzaretto Vecchio.",
+    "sources": [
+      [
+        "Visit Venice — historical record and folklore fact-check",
+        "https://visit.venice.it/things-to-do/venice-abandoned-islands"
+      ]
+    ]
+  },
+  "16": {
+    "history": "The Island of the Dolls is a chinampa—a human-made agricultural island—in the canals of Xochimilco, Mexico City. It became associated with Julián Santana Barrera, who collected discarded dolls and hung them from trees and structures. Accounts of why he began collecting them vary, and the best-known story about a drowned girl is not independently established. Santana died in 2001.",
+    "satellite": "The island is a small patch within Xochimilco’s network of canals and chinampas. Individual dolls are generally too small to identify in ordinary satellite imagery; the location is more recognisable in ground-level photographs and boat-route maps.",
+    "explanation": "The dolls are a real installation created by a caretaker, but the supernatural interpretation is folklore. Xochimilco’s chinampa landscape has deep pre-Hispanic agricultural history and is part of a UNESCO World Heritage property.",
+    "claims": "Stories that the dolls move, whisper or are possessed are unverified. Even the origin story varies between tellings, so it should be presented as local legend rather than established biography.",
+    "sources": [
+      [
+        "UNESCO World Heritage Centre — Xochimilco chinampa landscape",
+        "https://whc.unesco.org/en/list/412/"
+      ],
+      [
+        "IOPAR — review of competing origin stories and evidence",
+        "https://www.iopar.org/reports/island-of-the-dolls-xochimilco"
+      ]
+    ]
+  },
+  "17": {
+    "history": "Kolmanskop grew after diamonds were discovered near Lüderitz in 1908. The settlement developed into a wealthy mining town with housing, public services and industrial facilities in an exceptionally arid desert environment. As nearby diamond deposits declined and mining shifted elsewhere, the town emptied; the last residents left in 1956.",
+    "satellite": "The settlement sits within the Namib Desert. From above, its street grid and building footprints are visible among dunes. Sand has gradually entered and filled many interiors, although the iconic rooms full of sand are best appreciated in ground-level photographs.",
+    "explanation": "Kolmanskop is a mining boomtown abandoned as its economic purpose disappeared. The encroaching sand is a natural consequence of wind-blown desert sediment and the loss of regular maintenance.",
+    "claims": "The town was not abandoned overnight. Its decline followed changing mining economics over decades, and the wider Sperrgebiet has a colonial and environmental history that should be included in fuller accounts.",
+    "sources": [
+      [
+        "Namibian Ministry of Mines and Energy — Diamond Coast history",
+        "https://mme.gov.na/files/publications/6d3_A4_Diamondcoast_en.pdf"
+      ],
+      [
+        "National Geographic — Kolmanskop history",
+        "https://www.nationalgeographic.com/travel/article/eerie-fascinating-pictures-kolmanskop-desert-diamond-ghost-town"
+      ]
+    ]
+  },
+  "18": {
+    "history": "Oradour-sur-Glane was a French village destroyed by Waffen-SS troops on 10 June 1944 during the German occupation of France. The massacre killed hundreds of civilians, including women and children, and the village was burned. The ruins were preserved after the war as a memorial; a new village was built nearby.",
+    "satellite": "The preserved street plan, ruined masonry and remains of buildings distinguish the old village from the modern settlement. The aerial view shows a deliberately retained memorial landscape, not an abandoned town left to decay naturally.",
+    "explanation": "The site is a memorial to a documented Nazi massacre. The preserved ruins are protected heritage and a place of remembrance; interpretation should centre victims, historical context and the preservation of evidence.",
+    "claims": "It should not be presented as a paranormal mystery or an ordinary ghost town. The historical record is extensively documented by the United States Holocaust Memorial Museum and French heritage authorities.",
+    "sources": [
+      [
+        "United States Holocaust Memorial Museum — Oradour-sur-Glane",
+        "https://encyclopedia.ushmm.org/content/en/article/oradour-sur-glane"
+      ],
+      [
+        "French Ministry of Culture — preservation and remembrance",
+        "https://www.culture.gouv.fr/actualites/80-ans-de-memoire-a-preserver-a-oradour-sur-glane"
+      ]
+    ]
+  }
+};\nplaces.forEach(p=>p.research=researchNotes[p.id]||null);
 const globeEl=document.getElementById('globe');
 const globe=Globe()(globeEl)
   .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg')
@@ -72,7 +325,10 @@ const globe=Globe()(globeEl)
   .onPointClick(p=>{
     globe.pointOfView({lat:p.lat,lng:p.lon,altitude:0.62},1500);
     const panel=document.getElementById('globeInfo');
-    panel.innerHTML=`<div class="info-kicker">${p.cat} · ${p.status}</div><h3>${p.name}</h3><div class="info-place">${p.country}</div><div class="info-desc">${p.desc}</div><div class="info-fact"><strong>Field note</strong><br>${p.fact||'No additional field note has been recorded yet.'}</div><div class="info-coords">${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}</div><div class="info-links"><a href="${earth(p)}" target="_blank" rel="noopener">OPEN IN GOOGLE EARTH ↗</a>${p.source?`<a href="${p.source}" target="_blank" rel="noopener">VIEW REFERENCE ↗</a>`:''}</div>`;
+    const research=p.research||{};
+    const missing='Research pending — this section must be completed and checked before the entry is treated as fully researched.';
+    const sources=(research.sources||[]).map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]} ↗</a>`).join('');
+    panel.innerHTML=`<div class="info-kicker">${p.cat} · ${p.status}</div><h3>${p.name}</h3><div class="info-place">${p.country}</div><div class="info-desc">${p.desc}</div><div class="info-fact"><strong>At a glance</strong><br>${p.fact||missing}</div><h4>History & background</h4><p>${research.history||missing}</p><h4>What the imagery reveals</h4><p>${research.satellite||missing}</p><h4>What explains it?</h4><p>${research.explanation||missing}</p><h4>Claims, mysteries & uncertainty</h4><p>${research.claims||missing}</p><div class="info-coords">COORDINATES · ${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}</div><div class="info-links"><a href="${earth(p)}" target="_blank" rel="noopener">OPEN IN GOOGLE EARTH ↗</a>${p.source?`<a href="${p.source}" target="_blank" rel="noopener">${p.sourceLabel||'EXISTING SOURCE'} ↗</a>`:''}${sources}</div>${!p.research?'<p class="info-pending">This discovery is awaiting its full research profile.</p>':''}`;
     if(window.matchMedia('(max-width: 700px)').matches) panel.scrollIntoView({behavior:'smooth',block:'nearest'});
   });
 globe.controls().autoRotate=false;
