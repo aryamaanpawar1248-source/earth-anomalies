@@ -2650,7 +2650,9 @@ try{
   globe.controls().maxDistance=650;
   globe.width(globeEl.clientWidth).height(globeEl.clientHeight);
   window.addEventListener('resize',()=>{
-    if(globe) globe.width(globeEl.clientWidth).height(globeEl.clientHeight);
+    if(!globe)return;
+    try{globe.width(globeEl.clientWidth).height(globeEl.clientHeight)}
+    catch(error){console.warn('Globe resize could not complete; the discovery archive remains available:',error)}
   });
 }catch(error){
   console.error('3D globe unavailable; keeping the discovery archive usable:',error);
@@ -2732,16 +2734,25 @@ if(globe){
       globe.labelsData(visible);
     }
     globe.onZoom(({altitude})=>{
-      labelAltitude=altitude;
-      if(labelUpdateTimer!==null)clearTimeout(labelUpdateTimer);
-      labelUpdateTimer=setTimeout(()=>{labelUpdateTimer=null;refreshGeographicLabels();},120);
-      // Scale anomaly markers down as the camera approaches the ground site.
-      if(markerUpdateTimer!==null)clearTimeout(markerUpdateTimer);
-      markerUpdateTimer=setTimeout(()=>{
-        markerUpdateTimer=null;
-        const scale=Math.max(0.035,0.72*Math.min(1,labelAltitude/2.5));
-        globe.pointRadius(scale);
-      },90);
+      try{
+        labelAltitude=Number(altitude)||2.5;
+        if(labelUpdateTimer!==null)clearTimeout(labelUpdateTimer);
+        labelUpdateTimer=setTimeout(()=>{
+          labelUpdateTimer=null;
+          try{refreshGeographicLabels()}
+          catch(error){console.warn('Geographic labels could not refresh after zoom:',error)}
+        },120);
+        // Scale anomaly markers down as the camera approaches the ground site.
+        if(markerUpdateTimer!==null)clearTimeout(markerUpdateTimer);
+        markerUpdateTimer=setTimeout(()=>{
+          markerUpdateTimer=null;
+          try{
+            if(!globe)return;
+            const scale=Math.max(0.035,0.72*Math.min(1,labelAltitude/2.5));
+            globe.pointRadius(scale);
+          }catch(error){console.warn('Globe marker scaling could not update:',error)}
+        },90);
+      }catch(error){console.warn('Globe zoom callback could not complete:',error)}
     });
     refreshGeographicLabels(true);
     fetch('https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson')
