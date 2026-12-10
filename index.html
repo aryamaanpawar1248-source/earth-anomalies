@@ -680,7 +680,22 @@ try{
     // Major city labels
     ['New York',40.7128,-74.006,'city'],['London',51.5072,-0.1276,'city'],['Paris',48.8566,2.3522,'city'],['Tokyo',35.6762,139.6503,'city'],['Delhi',28.6139,77.209,'city'],['Mumbai',19.076,72.8777,'city'],['Pune',18.5204,73.8567,'city'],['Sydney',-33.8688,151.2093,'city'],['Cairo',30.0444,31.2357,'city'],['Rio de Janeiro',-22.9068,-43.1729,'city'],['Los Angeles',34.0522,-118.2437,'city'],['Chicago',41.8781,-87.6298,'city'],['Toronto',43.6532,-79.3832,'city'],['Moscow',55.7558,37.6173,'city'],['Singapore',1.3521,103.8198,'city'],['Dubai',25.2048,55.2708,'city'],['Istanbul',41.0082,28.9784,'city'],['Mexico City',19.4326,-99.1332,'city'],['Cape Town',-33.9249,18.4241,'city'],['Nairobi',-1.2921,36.8219,'city']
   ].filter(x=>Number.isFinite(x[1])&&Number.isFinite(x[2])).map(x=>({name:x[0],lat:x[1],lng:x[2],kind:x[3]}));
-  const countryLabels=[];
+  const countryLabels=[
+    {name:'Canada',lat:57,lng:-106,kind:'country'},{name:'United States of America',lat:39,lng:-98,kind:'country'},
+    {name:'Mexico',lat:23,lng:-102,kind:'country'},{name:'Brazil',lat:-10,lng:-52,kind:'country'},
+    {name:'Argentina',lat:-38,lng:-64,kind:'country'},{name:'United Kingdom',lat:54,lng:-2,kind:'country'},
+    {name:'France',lat:46.5,lng:2.5,kind:'country'},{name:'Germany',lat:51,lng:10,kind:'country'},
+    {name:'Spain',lat:40,lng:-4,kind:'country'},{name:'Italy',lat:42.5,lng:12.5,kind:'country'},
+    {name:'Norway',lat:62,lng:10,kind:'country'},{name:'Sweden',lat:61,lng:15,kind:'country'},
+    {name:'Russia',lat:61,lng:100,kind:'country'},{name:'China',lat:35,lng:103,kind:'country'},
+    {name:'India',lat:22,lng:79,kind:'country'},{name:'Japan',lat:37,lng:138,kind:'country'},
+    {name:'Australia',lat:-25,lng:134,kind:'country'},{name:'New Zealand',lat:-41,lng:174,kind:'country'},
+    {name:'South Africa',lat:-29,lng:24,kind:'country'},{name:'Egypt',lat:26,lng:30,kind:'country'},
+    {name:'Algeria',lat:28,lng:2,kind:'country'},{name:'Saudi Arabia',lat:24,lng:45,kind:'country'},
+    {name:'Indonesia',lat:-2,lng:118,kind:'country'},{name:'Kazakhstan',lat:48,lng:68,kind:'country'},
+    {name:'Mongolia',lat:46,lng:103,kind:'country'},{name:'Chile',lat:-30,lng:-71,kind:'country'},
+    {name:'Peru',lat:-10,lng:-76,kind:'country'},{name:'Greenland',lat:72,lng:-40,kind:'country'}
+  ];
   function polygonLabel(ring){
     let area=0,cx=0,cy=0;
     for(let i=0,j=ring.length-1;i<ring.length;j=i++){
@@ -699,7 +714,7 @@ try{
       const polygons=geom.type==='Polygon'?[geom.coordinates]:geom.type==='MultiPolygon'?geom.coordinates:[];
       let best=null;
       polygons.forEach(poly=>{const c=polygonLabel(poly[0]||[]);if(c&&(!best||c.area>best.area))best=c;});
-      if(best&&Number.isFinite(best.lat)&&Number.isFinite(best.lng))countryLabels.push({name,lat:best.lat,lng:best.lng,kind:'country'});
+      if(best&&Number.isFinite(best.lat)&&Number.isFinite(best.lng)){const existing=countryLabels.findIndex(d=>d.name===name);const label={name,lat:best.lat,lng:best.lng,kind:'country'};if(existing>=0)countryLabels[existing]=label;else countryLabels.push(label);}
     });
     refreshGeographicLabels();
   }
