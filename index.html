@@ -2593,7 +2593,7 @@ try{
     .pointLat(p=>p.lat)
     .pointLng(p=>p.lon)
     .pointAltitude(0.018)
-    .pointRadius(0.075)
+    .pointRadius(0.72)
     .pointColor(p=>(p.investigationStatus==="Unidentified"||p.investigationStatus==="Under investigation"||p.investigationStatus==="Disputed")?"#ffb52e":"#fff06a")
     .pointResolution(12)
     .pointsMerge(false)
@@ -3018,6 +3018,8 @@ function refreshGlobePins(data){
   if(!globe)return;
   const visible=Array.isArray(data)?data:places;
   try{
+    const altitude=Number(globe.pointOfView()?.altitude)||2.5;
+    globe.pointRadius(Math.max(0.035,0.72*Math.min(1,altitude/2.5)));
     globe.pointsData(visible);
     globe.htmlElementsData(visible.concat([...(randomLocationMarker?[randomLocationMarker]:[]),...(selectedSurpriseMarker?[selectedSurpriseMarker]:[])]));
   }catch(error){console.error('Globe pin refresh failed:',error)}
@@ -3148,7 +3150,6 @@ globeNav.addEventListener('click',()=>switchMainView('globe'));
 archiveNav.addEventListener('click',()=>switchMainView('archive'));
 savedNav.addEventListener('click',()=>switchMainView('saved'));
 [archiveSearch,archiveCategory,archiveCountry,archiveContinent,archiveHemisphere,archiveStatus,archiveEnvironment,archiveEvidence].forEach(control=>control.addEventListener(control===archiveSearch?'input':'change',renderArchive));
-search.addEventListener('input',()=>{if(archiveSearch.value!==search.value)archiveSearch.value=search.value;});
 archiveSearch.addEventListener('input',()=>{if(search.value!==archiveSearch.value){search.value=archiveSearch.value;render();}renderArchive();});
 document.getElementById('archiveClear').addEventListener('click',()=>{clearArchiveFilters(true);render();renderArchive()});
 populateArchiveFilters();
@@ -3158,8 +3159,8 @@ document.querySelectorAll('#filters .chip').forEach(b=>b.addEventListener('click
 document.querySelectorAll('#lenses .chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#lenses .chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');lens=b.dataset.lens;render()}));
 [mainContinent,mainEnvironment,mainEvidence].forEach(control=>control.addEventListener('change',()=>{render();renderArchive()}));
 document.getElementById('mainClearFilters').addEventListener('click',()=>{category='All';lens='All';country.value='';status.value='';mainContinent.value='';mainEnvironment.value='';mainEvidence.value='';document.querySelectorAll('#filters .chip').forEach(x=>x.classList.toggle('active',x.dataset.cat==='All'));document.querySelectorAll('#lenses .chip').forEach(x=>x.classList.toggle('active',x.dataset.lens==='All'));render();renderArchive()});
-search.addEventListener('input',()=>{render();renderArchive();});
-search.addEventListener('search',()=>{render();renderArchive();});
+search.addEventListener('input',()=>{if(archiveSearch.value!==search.value)archiveSearch.value=search.value;render();renderArchive();});
+search.addEventListener('search',()=>{if(archiveSearch.value!==search.value)archiveSearch.value=search.value;render();renderArchive();});
 let countryFilterUsed=false,statusFilterUsed=false;
 function handleFilterChange(which){
   if(which==='country')countryFilterUsed=true;
