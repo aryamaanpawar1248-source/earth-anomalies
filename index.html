@@ -335,6 +335,8 @@ const globe=Globe()(globeEl)
   .enablePointerInteraction(true)
   .showPointerCursor(true)
   .htmlElementsData([])
+  .htmlLat(p=>p.lat)
+  .htmlLng(p=>p.lon)
   .htmlElement(p=>{
     const pin=document.createElement('div');
     const color=p.status==='Community lead – unverified'?'#ffb52e':'#fff06a';
@@ -346,7 +348,8 @@ const globe=Globe()(globeEl)
     pin.addEventListener('click',event=>{event.stopPropagation();showDiscovery(p)});
     return pin;
   })
-  .htmlElementAltitude(0.025)
+  .htmlAltitude(0.025)
+  .htmlTransitionDuration(0)
 globe.controls().autoRotate=false;
 globe.controls().enableDamping=true;
 globe.controls().dampingFactor=0.08;
