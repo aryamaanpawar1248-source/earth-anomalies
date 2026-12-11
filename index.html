@@ -5099,9 +5099,11 @@ if(themeToggle)themeToggle.addEventListener('click',()=>{
   if(event.target&&event.target.closest&&event.target.closest('#musicToggle,#musicTrack,#musicVolume'))return;
   start();
  };
- // Prefer end-of-gesture events: mobile browsers are more likely to treat
- // these as a deliberate user activation for audible media playback.
- ['pointerup','touchend','click','keydown','wheel'].forEach(type=>document.addEventListener(type,attemptFromGesture,{capture:true,passive:true}));
+ // Try at the beginning of a touch as well as its completion. Calling
+ // play() directly in the trusted touch handler preserves the browser's
+ // transient user activation; if that attempt is rejected, the end handler
+ // gets a second chance. There is deliberately no in-flight lock.
+ ['pointerdown','touchstart','pointerup','touchend','click','keydown','wheel'].forEach(type=>document.addEventListener(type,attemptFromGesture,{capture:true,passive:true}));
  // Capture scrolling from the page and nested scrollable panels.
  document.addEventListener('scroll',attemptFromGesture,{capture:true,passive:true});
  window.addEventListener('scroll',attemptFromGesture,{capture:true,passive:true});
