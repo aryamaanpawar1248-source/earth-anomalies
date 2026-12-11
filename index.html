@@ -4608,10 +4608,10 @@ function renderLandingOverview(){
   });
  }
 }
-function distanceKm(a,b){
+function discoveryDistanceKm(a,b){
  const rad=v=>Number(v)*Math.PI/180,lat1=rad(a.lat),lat2=rad(b.lat),dl=lat2-lat1,dn=rad(Number(b.lon)-Number(a.lon)),h=Math.sin(dl/2)**2+Math.cos(lat1)*Math.cos(lat2)*Math.sin(dn/2)**2;return 6371*2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h));
 }
-function nearbyInvestigations(place){return places.filter(p=>String(p.id)!==String(place.id)).map(p=>({place:p,distance:distanceKm(place,p)})).filter(x=>x.distance<=1800).sort((a,b)=>a.distance-b.distance).slice(0,4)}
+function nearbyInvestigations(place){return places.filter(p=>String(p.id)!==String(place.id)).map(p=>({place:p,distance:discoveryDistanceKm(place,p)})).filter(x=>Number.isFinite(x.distance)&&x.distance<=1800).sort((a,b)=>a.distance-b.distance).slice(0,4)}
 function relatedInvestigations(place){const same=places.filter(p=>String(p.id)!==String(place.id)&&p.cat===place.cat);const local=same.filter(p=>p.country===place.country);return (local.length?local:same).slice(0,4)}
 function dossierConnectionsMarkup(place){
  const nearby=nearbyInvestigations(place),related=relatedInvestigations(place);
