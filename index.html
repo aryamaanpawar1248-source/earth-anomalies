@@ -694,6 +694,44 @@ html[data-theme="light"] .globe-shell{background-image:radial-gradient(ellipse a
 .archive-card{transition:transform .18s ease,border-color .18s ease}.archive-card:hover{transform:translateY(-3px);border-color:#52716d}
 @media(max-width:650px){.evidence-viewer{padding:7px}.evidence-viewer-dialog{max-height:97vh}.evidence-viewer-stage img{max-height:60vh}.evidence-viewer-stage.compare{grid-template-columns:1fr}.evidence-viewer-stage.compare img{max-height:38vh}}
 @media(prefers-reduced-motion:reduce){.archive-card{transition:none}.archive-card:hover{transform:none}}
+
+/* Cross-device hardening: dynamic mobile viewports, safe areas and touch-sized controls. */
+@media(max-width:650px){
+ .evidence-viewer{
+  padding:max(7px,env(safe-area-inset-top)) max(7px,env(safe-area-inset-right))
+          max(7px,env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left));
+ }
+ .evidence-viewer-dialog{
+  width:100%;min-width:0;min-height:0;max-height:calc(100vh - 14px);
+  max-height:calc(100dvh - 14px);border-radius:10px;
+ }
+ .evidence-viewer-head,.evidence-viewer-foot{flex-wrap:wrap;align-items:center;padding:10px;min-width:0}
+ .evidence-viewer-head>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+ .evidence-viewer-stage{flex:1 1 auto;min-width:0;min-height:0;overscroll-behavior:contain}
+ .evidence-viewer-stage img{max-width:100%;height:auto}
+ .evidence-viewer-tools{width:100%;justify-content:center}
+ .evidence-viewer button{min-width:42px;min-height:42px}
+ .archive-collection,.archive-sort,.archive-card-actions button{min-height:42px}
+ .case-related-card{min-height:64px}
+}
+@media(max-width:600px){
+ /* Prevent iOS Safari from auto-zooming when a form/search field receives focus. */
+ .submit-form input,.submit-form select,.submit-form textarea,
+ .archive-tools input,.archive-tools select,.toolbar input,.toolbar select{font-size:16px}
+ .submit-form label{line-height:1.4}
+ .archive-results-line{align-items:flex-start;gap:8px;flex-wrap:wrap}
+}
+@media(max-width:360px){
+ .evidence-viewer-head,.evidence-viewer-foot{gap:6px;padding:8px;font-size:11px}
+ .evidence-viewer button{padding:7px 8px;font-size:11px}
+ .globe-controls button{min-width:38px;min-height:42px}
+ .brand{letter-spacing:.1em}
+}
+@media(orientation:landscape) and (max-height:500px) and (pointer:coarse){
+ .evidence-viewer-dialog{max-height:calc(100vh - 12px);max-height:calc(100dvh - 12px)}
+ .evidence-viewer-stage img{max-height:48vh}
+ .evidence-viewer-stage.compare img{max-height:42vh}
+}
 </style>
 </head>
 <body>
