@@ -4434,7 +4434,7 @@ try{
   if(typeof Globe!=='function') throw new Error('Globe library did not load');
   globe=Globe()(globeEl)
     .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg')
-    .backgroundColor('rgba(0,0,0,0)')
+    .backgroundColor('#080d12')
     .showAtmosphere(true)
     .atmosphereColor('#83cfff')
     .atmosphereAltitude(0.19)
@@ -4500,6 +4500,9 @@ try{
   globe.controls().minDistance=115;
   globe.controls().maxDistance=650;
   globe.width(globeEl.clientWidth).height(globeEl.clientHeight);
+  // Keep the WebGL canvas transparent so the CSS starfield remains visible behind the globe.
+  const globeRenderer=globe.renderer();
+  if(globeRenderer&&typeof globeRenderer.setClearColor==='function')globeRenderer.setClearColor(0x000000,0);
   window.addEventListener('resize',()=>{
     if(!globe)return;
     try{globe.width(globeEl.clientWidth).height(globeEl.clientHeight)}
