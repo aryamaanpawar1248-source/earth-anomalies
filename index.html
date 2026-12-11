@@ -565,6 +565,69 @@ html[data-theme="light"] .globe-shell{
 .globe-shell:before,.globe-scene-label,.globe-help{pointer-events:none!important}
 .globe-explore-actions,.globe-controls{touch-action:manipulation}
 @media(max-width:700px){.globe-shell{height:420px;overscroll-behavior:contain}}
+
+/* Phase 6 — investigative case-file dossier */
+.casefile-hero{position:relative;margin:0 0 16px;padding:18px 18px 14px;border:1px solid #3b586c;border-radius:11px;background:linear-gradient(145deg,#142b3b 0%,#0b1722 72%);box-shadow:0 16px 36px #0003,inset 0 1px #ffffff0b;overflow:hidden}
+.casefile-hero:after{content:"";position:absolute;right:-65px;top:-105px;width:250px;height:250px;border:1px solid #78c9e81c;border-radius:50%;box-shadow:0 0 0 22px #78c9e808,0 0 0 48px #78c9e805;pointer-events:none}
+.casefile-overline{display:flex;justify-content:space-between;gap:12px;color:#8ea8b8;font:800 9px/1.4 ui-monospace,monospace;letter-spacing:.15em}
+.casefile-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-top:15px}
+.casefile-heading h3{margin:5px 0 4px;font-size:clamp(24px,4vw,34px);line-height:1.08;letter-spacing:-.045em;color:#f0f7fb}
+.casefile-heading .info-place{margin-top:6px}
+.casefile-status{flex:none;max-width:170px;padding:6px 9px;border:1px solid #657d8c;border-radius:5px;color:#c8d8e1;background:#152735;font-size:9px;font-weight:850;letter-spacing:.07em;text-align:center;text-transform:uppercase}
+.casefile-status[data-state="Unidentified"],.casefile-status[data-state="Under investigation"]{border-color:#8a6330;color:#ffcf79;background:#342516}
+.casefile-status[data-state="Disputed"]{border-color:#70528b;color:#d7b7ff;background:#241b32}
+.casefile-status[data-state="Explained"],.casefile-status[data-state="Identified"]{border-color:#356e5c;color:#83dfc0;background:#102820}
+.casefile-summary{position:relative;z-index:1;max-width:850px;margin:15px 0 16px;color:#c0d0d9;font-size:13px;line-height:1.7}
+.casefile-index{position:relative;z-index:1;display:flex;gap:7px;flex-wrap:wrap;padding-top:12px;border-top:1px solid #ffffff18}
+.casefile-index a{padding:6px 9px;border:1px solid #354d5d;border-radius:5px;background:#0b1924;color:#a9d8e9;font-size:9px;font-weight:800;letter-spacing:.06em;text-decoration:none}
+.casefile-index a:hover{border-color:var(--accent);color:#fff;background:#173346}
+.casefile-fact{margin:15px 0;padding:13px 15px;border:1px solid #6a5735;border-left:3px solid var(--gold);border-radius:7px;background:linear-gradient(100deg,#211d15,#111a20)}
+.casefile-fact span{color:var(--gold);font-size:9px;font-weight:900;letter-spacing:.17em}
+.casefile-fact p{margin:5px 0 0;color:#d4d0c3;font-size:12px;line-height:1.65}
+.casefile-section{scroll-margin-top:88px;margin:20px 0 0;padding:17px 17px 6px;border:1px solid #2c4353;border-radius:9px;background:linear-gradient(145deg,#101f2b,#0b151e)}
+.casefile-section-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:9px}
+.casefile-section-head span{color:var(--accent);font:800 9px ui-monospace,monospace;letter-spacing:.14em}
+#globeInfo .casefile-section h4{margin:0;color:#e5f1f7;font-size:16px;letter-spacing:-.02em}
+#globeInfo .casefile-section p{margin:0 0 12px;color:#b9c9d2;font-size:13px;line-height:1.75;white-space:pre-line}
+#case-assessment,#case-sources{scroll-margin-top:88px}
+#case-sources{margin-top:16px}
+#globeInfo .dossier{padding:16px;background:linear-gradient(145deg,#0d1a24,#0a131b);border-color:#30495b}
+#globeInfo .dossier-grid{gap:9px}
+#globeInfo .dossier-cell{padding:13px;background:#122330;border-color:#2c4555}
+#globeInfo .dossier-cell strong{font-size:10px;letter-spacing:.09em}
+#globeInfo .dossier-cell p{font-size:12px;line-height:1.65}
+#globeInfo .source-verification{padding-top:16px}
+#globeInfo .evidence-source-item{transition:border-color .15s ease,background .15s ease}
+#globeInfo .evidence-source-item:hover{border-color:#66869a;background:#172b38}
+#globeInfo .evidence-source-item a{min-width:0;overflow-wrap:anywhere}
+#globeInfo .info-coords{display:none}
+@media(max-width:560px){
+ .casefile-hero{padding:15px 13px 12px}
+ .casefile-heading{display:block}
+ .casefile-status{display:inline-block;margin-top:11px;max-width:100%}
+ .casefile-index{gap:6px}
+ .casefile-index a{padding:7px 8px;font-size:8px}
+ .casefile-section{padding:14px 13px 5px;margin-top:14px}
+ .casefile-section-head{gap:8px}
+ #globeInfo .casefile-section h4{font-size:15px}
+ #globeInfo .casefile-section p{font-size:12px}
+ .casefile-fact{padding:12px}
+}
+html[data-theme="light"] .casefile-hero{background:linear-gradient(145deg,#f1f7fa,#e6eff4);border-color:#c7dbe5}
+html[data-theme="light"] .casefile-heading h3{color:#1c3442}
+html[data-theme="light"] .casefile-overline{color:#597585}
+html[data-theme="light"] .casefile-summary{color:#536b78}
+html[data-theme="light"] .casefile-index a{background:#fff;color:#245d78;border-color:#cbdde6}
+html[data-theme="light"] .casefile-status{background:#edf3f6;color:#3b5665;border-color:#c2d2dc}
+html[data-theme="light"] .casefile-fact{background:linear-gradient(100deg,#fff8e9,#f3f6f5);border-color:#e1d2b3}
+html[data-theme="light"] .casefile-fact p{color:#53645e}
+html[data-theme="light"] .casefile-section{background:linear-gradient(145deg,#fff,#f2f7f9);border-color:#d2dfe6}
+html[data-theme="light"] #globeInfo .casefile-section h4{color:#1c3442}
+html[data-theme="light"] #globeInfo .casefile-section p{color:#526873}
+html[data-theme="light"] #globeInfo .dossier{background:linear-gradient(145deg,#f8fbfc,#edf4f7);border-color:#cbdce5}
+html[data-theme="light"] #globeInfo .dossier-cell{background:#fff;border-color:#d2dfe6}
+html[data-theme="light"] #globeInfo .dossier-cell p{color:#53645e}
+@media(prefers-reduced-motion:reduce){#globeInfo .evidence-source-item{transition:none}}
 </style>
 </head>
 <body>
@@ -4473,9 +4536,9 @@ const evidenceSources=allEvidenceSources.map(source=>{
 }).join('');
 const supportingVisuals=(Array.isArray(p.supportingPhotos)?p.supportingPhotos:[]).filter(item=>item&&typeof item==='object'&&typeof item.image==='string'&&item.image).map(item=>'<figure class="visual-support-item"><a href="'+item.source+'" target="_blank" rel="noopener"><img src="'+item.image+'" alt="'+(item.caption||p.name+' supporting image')+'" loading="lazy" referrerpolicy="no-referrer"></a><figcaption><strong>'+(item.caption||'SUPPORTING IMAGE')+'</strong>'+(item.credit||'')+(item.source?' · <a href="'+item.source+'" target="_blank" rel="noopener">IMAGE SOURCE ↗</a>':'')+'</figcaption></figure>').join('');
 const visualEvidence=supportingVisuals?'<section class="visual-evidence"><div class="visual-evidence-title">SUPPORTING VISUAL EVIDENCE</div><p class="visual-evidence-note">Additional imagery is shown only when it contributes useful context to this investigation.</p><div class="visual-support-grid">'+supportingVisuals+'</div></section>':'';
-const sourceVerification='<section class="source-verification"><div class="visual-evidence-title">SOURCE VERIFICATION · '+allEvidenceSources.length+' REFERENCE'+(allEvidenceSources.length===1?'':'S')+'</div><div class="evidence-source-list">'+(evidenceSources||'<div class="evidence-empty">No external references have been attached to this case yet. Source verification is pending.</div>')+'</div><p class="source-type-note">Labels describe the type of source, not a reliability score. Each reference should be assessed on its own evidence.</p></section>';
+const sourceVerification='<section class="source-verification" id="case-sources"><div class="visual-evidence-title">SOURCE REGISTER · '+allEvidenceSources.length+' REFERENCE'+(allEvidenceSources.length===1?'':'S')+'</div><div class="evidence-source-list">'+(evidenceSources||'<div class="evidence-empty">No external references have been attached to this case yet. Source verification is pending.</div>')+'</div><p class="source-type-note">Labels describe the type of source, not a reliability score. Each reference should be assessed on its own evidence.</p></section>';
 
-    panel.innerHTML=`<div class="info-kicker">${p.cat} · ${assessmentStatus}</div><h3>${p.name}</h3><div class="info-place">${p.country}</div><div class="dossier-bookmark-row"><button type="button" class="bookmark-button" id="dossierBookmark" data-bookmark-id="${p.id}" aria-pressed="${isBookmarked(p)}">${isBookmarked(p)?"★ SAVED":"☆ SAVE DISCOVERY"}</button></div>${'<figure class="info-photo"><img src="' + (p.photo||satelliteLocationImage(p)) + '" data-satellite-fallback="' + satelliteLocationImage(p) + '" alt="Location image of ' + p.name + '" loading="lazy" referrerpolicy="no-referrer"><figcaption><span class="photo-credit">' + (p.photoCredit||(p.photo?"Location photograph":"Satellite view · Esri World Imagery")) + '</span> · <a class="photo-source" href="' + (p.photoSource||"https://www.esri.com/en-us/arcgis/products/arcgis-world-imagery/overview") + '" target="_blank" rel="noopener">IMAGE SOURCE ↗</a></figcaption></figure>'}<div class="dossier"><div class="dossier-head"><span class="dossier-kicker">INVESTIGATION DOSSIER</span><span class="dossier-id">CASE FILE · ${String(p.id??"UNNUMBERED").padStart(2,"0")}</span></div><div class="dossier-grid"><div class="dossier-cell"><strong>Current assessment · ${assessmentStatus}</strong><p>${dossierStatus}</p></div><div class="dossier-cell"><strong>Evidence on record</strong><p>${dossierEvidence}</p></div><div class="dossier-cell"><strong>Alternative explanations & uncertainty</strong><p>${dossierAlternatives}</p></div><div class="dossier-cell"><strong>Source audit · ${sourceCount} reference${sourceCount===1?"":"s"}</strong><p>${dossierAssessment}</p></div></div>${visualEvidence}${sourceVerification}</div><div class="info-desc">${p.desc}</div><div class="info-fact"><strong>At a glance</strong><br>${p.fact||missing}</div><h4>History & background</h4><p>${research.history||missing}</p><h4>What the imagery reveals</h4><p>${research.satellite||missing}</p><h4>What explains it?</h4><p>${research.explanation||missing}</p><h4>Claims, mysteries & uncertainty</h4><p>${research.claims||missing}</p><div class="info-coords">COORDINATES · ${Number(p.lat).toFixed(5)}, ${Number(p.lon).toFixed(5)}</div><div class="info-links"><a href="${earth(p)}" target="_blank" rel="noopener">OPEN IN GOOGLE EARTH ↗</a>${p.source?`<a href="${p.source}" target="_blank" rel="noopener">${p.sourceLabel||'EXISTING SOURCE'} ↗</a>`:''}${sources}</div>${!p.research?'<p class="info-pending">This discovery is awaiting its full research profile.</p>':''}`;
+    panel.innerHTML=`<div class="casefile-hero"><div class="casefile-overline"><span>EARTH ANOMALIES · FIELD RECORD</span><span>CASE ${String(p.id??"—").padStart(3,"0")}</span></div><div class="casefile-heading"><div><div class="info-kicker">${p.cat||"Uncategorised"}</div><h3>${p.name}</h3><div class="info-place">${p.country} · ${Number(p.lat).toFixed(5)}, ${Number(p.lon).toFixed(5)}</div></div><span class="casefile-status" data-state="${assessmentStatus}">${assessmentStatus}</span></div><p class="casefile-summary">${p.desc||"No summary has been recorded for this discovery."}</p><nav class="casefile-index" aria-label="Dossier sections"><a href="#case-assessment">Assessment</a><a href="#case-history">History</a><a href="#case-imagery">Imagery</a><a href="#case-explanation">Explanation</a><a href="#case-claims">Uncertainty</a><a href="#case-sources">Sources</a></nav></div><div class="dossier-bookmark-row"><button type="button" class="bookmark-button" id="dossierBookmark" data-bookmark-id="${p.id}" aria-pressed="${isBookmarked(p)}">${isBookmarked(p)?"★ SAVED":"☆ SAVE DISCOVERY"}</button></div>${'<figure class="info-photo"><img src="' + (p.photo||satelliteLocationImage(p)) + '" data-satellite-fallback="' + satelliteLocationImage(p) + '" alt="Location image of ' + p.name + '" loading="lazy" referrerpolicy="no-referrer"><figcaption><span class="photo-credit">' + (p.photoCredit||(p.photo?"Location photograph":"Satellite view · Esri World Imagery")) + '</span> · <a class="photo-source" href="' + (p.photoSource||"https://www.esri.com/en-us/arcgis/products/arcgis-world-imagery/overview") + '" target="_blank" rel="noopener">IMAGE SOURCE ↗</a></figcaption></figure>'}<div class="dossier" id="case-assessment"><div class="dossier-head"><span class="dossier-kicker">INVESTIGATION ASSESSMENT</span><span class="dossier-id">${sourceCount} REFERENCE${sourceCount===1?"":"S"} ON RECORD</span></div><div class="dossier-grid"><div class="dossier-cell"><strong>Current assessment · ${assessmentStatus}</strong><p>${dossierStatus}</p></div><div class="dossier-cell"><strong>Evidence on record</strong><p>${dossierEvidence}</p></div><div class="dossier-cell"><strong>Alternative explanations & uncertainty</strong><p>${dossierAlternatives}</p></div><div class="dossier-cell"><strong>Source audit · ${sourceCount} reference${sourceCount===1?"":"s"}</strong><p>${dossierAssessment}</p></div></div>${visualEvidence}${sourceVerification}</div><div class="casefile-fact"><span>FIELD NOTE</span><p>${p.fact||missing}</p></div><section class="casefile-section" id="case-history"><div class="casefile-section-head"><span>01 / CONTEXT</span><h4>History & background</h4></div><p>${research.history||missing}</p></section><section class="casefile-section" id="case-imagery"><div class="casefile-section-head"><span>02 / REMOTE SENSING</span><h4>What the imagery reveals</h4></div><p>${research.satellite||research.evidence||missing}</p></section><section class="casefile-section" id="case-explanation"><div class="casefile-section-head"><span>03 / INTERPRETATION</span><h4>What explains it?</h4></div><p>${research.explanation||research.alternatives||missing}</p></section><section class="casefile-section" id="case-claims"><div class="casefile-section-head"><span>04 / OPEN QUESTIONS</span><h4>Claims, mysteries & uncertainty</h4></div><p>${research.claims||research.alternatives||missing}</p></section><div class="info-links"><a href="${earth(p)}" target="_blank" rel="noopener">OPEN IN GOOGLE EARTH ↗</a>${p.source?`<a href="${p.source}" target="_blank" rel="noopener">${p.sourceLabel||'EXISTING SOURCE'} ↗</a>`:''}${sources}</div>${!p.research?'<p class="info-pending">This discovery is awaiting its full research profile.</p>':''}`;
     const dossierBookmark=document.getElementById("dossierBookmark");if(dossierBookmark){dossierBookmark.classList.toggle("is-saved",isBookmarked(p));dossierBookmark.addEventListener("click",()=>toggleBookmark(p))}
     try{renderHistoryTimeline(p)}catch(error){console.warn('Discovery timeline could not render; the dossier remains available:',error)}
     try{recordRecentlyOpened(p)}catch(error){console.warn('Recent discovery list could not update:',error)}
