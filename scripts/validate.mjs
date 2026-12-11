@@ -118,6 +118,18 @@ assert.match(html, /globeControls\.touches\.ONE=0;globeControls\.touches\.TWO=2/
 assert.match(html, /\.htmlElementsData\(\[\]\)/, 'Ordinary discovery pins should not use overlay hit targets');
 assert.match(html, /globe-shell::after/, 'Orbital starfield layer is missing');
 assert.match(html, /prefers-reduced-motion/, 'Reduced-motion support is missing');
+// Responsive compatibility safeguards for narrow phones, tablets and landscape touch screens.
+assert.match(html, /name="viewport" content="width=device-width,initial-scale=1"/, 'Responsive viewport metadata is missing');
+for (const breakpoint of ['max-width:390px', 'max-width:560px', 'max-width:600px', 'max-width:650px', 'max-width:900px', 'max-width:1100px']) {
+  assert.ok(html.includes('@media(' + breakpoint + ')'), 'Responsive breakpoint is missing: ' + breakpoint);
+}
+assert.match(html, /max-height:calc\(100dvh - 14px\)/, 'Evidence viewer does not account for dynamic mobile viewport height');
+assert.match(html, /env\(safe-area-inset-top\)/, 'Evidence viewer does not account for device safe areas');
+assert.match(html, /evidence-viewer-stage\.compare\{grid-template-columns:1fr\}/, 'Evidence comparison does not collapse to one column on phones');
+assert.match(html, /submit-form input[^}]*font-size:16px|submit-form input[^}]*font-size:\s*16px/, 'Mobile form fields may trigger iOS focus zoom');
+assert.match(html, /pointer:coarse/, 'Touch-device control sizing is missing');
+assert.match(html, /orientation:landscape\) and \(max-height:500px\) and \(pointer:coarse\)/, 'Short landscape touch-screen layout is missing');
+pass('Responsive viewport, breakpoints, safe areas, touch targets and mobile viewer safeguards are present');
 assert.match(html, /archiveView\.hidden=!\(next==='archive'\|\|next==='saved'\)/, 'Archive view visibility guard is missing');
 pass('Globe, navigation, history, submission and accessibility safeguards are present');
 
