@@ -5092,19 +5092,19 @@ if(themeToggle)themeToggle.addEventListener('click',()=>{
  trackSelect.value=savedTrack;volume.value=String(savedVolume);audio.volume=savedVolume/100;volumeValue.textContent=savedVolume+'%';audio.preload='auto';audio.autoplay=true;audio.src=tracks[savedTrack];
  const updateState=()=>{const playing=!audio.paused;playButton.innerHTML=playing?'<span aria-hidden="true">Ⅱ</span><span>PAUSE MUSIC</span>':'<span aria-hidden="true">▶</span><span>PLAY MUSIC</span>';playButton.setAttribute('aria-label',playing?'Pause background music':'Play background music');trigger.classList.toggle('is-playing',playing);trigger.title=playing?'Background music playing':'Background music';};
  const start=async()=>{try{await audio.play();status.textContent='Now playing: '+trackSelect.options[trackSelect.selectedIndex].text;updateState();return true}catch(error){updateState();status.textContent='Autoplay was blocked. Playback will retry on your next interaction, or tap Play Music.';return false}};
- let playAttemptInFlight=false;
  const attemptFromGesture=event=>{
-  if(!event.isTrusted||!audio.paused||playAttemptInFlight)return;
-  // Any genuine page interaction may unlock autoplay, including scrolling.
-  // Do not consume the gesture on the dedicated controls; their own handlers
-  // should remain responsible for play, track selection and volume.
+  if(!event.isTrusted||!audio.paused)return;
+  // Use the completed gesture (touchend/pointerup) as well as scroll. A
+  // rejected touchstart attempt must never lock out the later touchend attempt.
   if(event.target&&event.target.closest&&event.target.closest('#musicToggle,#musicTrack,#musicVolume'))return;
-  playAttemptInFlight=true;
-  start().finally(()=>{playAttemptInFlight=false});
+  start();
  };
- ['pointerdown','pointerup','touchstart','touchend','click','keydown','wheel'].forEach(type=>document.addEventListener(type,attemptFromGesture,{capture:true,passive:true}));
- // A scroll can happen without a wheel event (for example, a touch drag or trackpad).
+ // Prefer end-of-gesture events: mobile browsers are more likely to treat
+ // these as a deliberate user activation for audible media playback.
+ ['pointerup','touchend','click','keydown','wheel'].forEach(type=>document.addEventListener(type,attemptFromGesture,{capture:true,passive:true}));
+ // Capture scrolling from the page and nested scrollable panels.
  document.addEventListener('scroll',attemptFromGesture,{capture:true,passive:true});
+ window.addEventListener('scroll',attemptFromGesture,{capture:true,passive:true});
  // Retry if the browser initially blocks playback but later reports that the
  // document is active and media can be played.
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&audio.paused)start()});
