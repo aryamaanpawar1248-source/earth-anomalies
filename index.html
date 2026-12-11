@@ -4918,7 +4918,7 @@ if(globe){
           markerUpdateTimer=null;
           try{
             if(!globe)return;
-            const scale=Math.min(1.7,Math.max(1.1,1.25*Math.max(1,labelAltitude/2.5)));
+            const scale=Math.min(2.0,Math.max(1.35,1.5*Math.max(1,labelAltitude/2.5)));
             globe.pointRadius(scale);
           }catch(error){console.warn('Globe marker scaling could not update:',error)}
         },90);
@@ -5095,11 +5095,20 @@ if(themeToggle)themeToggle.addEventListener('click',()=>{
  let playAttemptInFlight=false;
  const attemptFromGesture=event=>{
   if(!event.isTrusted||!audio.paused||playAttemptInFlight)return;
+  // Any genuine page interaction may unlock autoplay, including scrolling.
+  // Do not consume the gesture on the dedicated controls; their own handlers
+  // should remain responsible for play, track selection and volume.
   if(event.target&&event.target.closest&&event.target.closest('#musicToggle,#musicTrack,#musicVolume'))return;
   playAttemptInFlight=true;
   start().finally(()=>{playAttemptInFlight=false});
  };
- ['pointerup','touchend','click','keydown'].forEach(type=>document.addEventListener(type,attemptFromGesture,{capture:true,passive:true}));
+ ['pointerdown','pointerup','touchstart','touchend','click','keydown','wheel'].forEach(type=>document.addEventListener(type,attemptFromGesture,{capture:true,passive:true}));
+ // A scroll can happen without a wheel event (for example, a touch drag or trackpad).
+ document.addEventListener('scroll',attemptFromGesture,{capture:true,passive:true});
+ // Retry if the browser initially blocks playback but later reports that the
+ // document is active and media can be played.
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&audio.paused)start()});
+ audio.addEventListener('canplay',()=>{if(audio.paused&&document.visibilityState==='visible')start()},{once:true});
  const openPanel=()=>{panel.hidden=false;trigger.setAttribute('aria-expanded','true')};
  const closePanel=()=>{panel.hidden=true;trigger.setAttribute('aria-expanded','false')};
  trigger.addEventListener('click',()=>{if(panel.hidden)openPanel();else closePanel()});
@@ -5264,7 +5273,7 @@ function refreshGlobePins(data){
   const visible=Array.isArray(data)?data:places;
   try{
     const altitude=Number(globe.pointOfView()?.altitude)||2.5;
-    globe.pointRadius(Math.min(1.7,Math.max(1.1,1.25*Math.max(1,altitude/2.5))));
+    globe.pointRadius(Math.min(2.0,Math.max(1.35,1.5*Math.max(1,altitude/2.5))));
     globe.pointsData(visible);
     // Discovery pins are rendered and picked by WebGL; only temporary callouts
     // use HTML overlays, keeping the canvas unobstructed for touch input.
