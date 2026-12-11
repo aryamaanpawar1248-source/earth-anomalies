@@ -1,0 +1,62 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+
+const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const fail = (message) => { throw new Error(message); };
+const pass = (message) => console.log('PASS', message);
+
+// Document structure and script syntax.
+assert.equal((html.match(/<style\\b/gi) || []).length, (html.match(/<\\/style>/gi) || []).length, 'Unbalanced style tags');
+assert.equal((html.match(/<script\\b/gi) || []).length, (html.match(/<\\/script>/gi) || []).length, 'Unbalanced script tags');
+const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(match => match[1]).filter(source => source.trim());
+assert.ok(scripts.length, 'No inline application script found');
+for (const [index, source] of scripts.entries()) {
+  try { new Function(source); } catch (error) { fail('Inline script ' + (index + 1) + ' has a syntax error: ' + error.message); }
+}
+pass('HTML style/script tags are balanced and inline JavaScript parses');
+
+// IDs and direct DOM references.
+const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map(match => match[1]);
+const duplicates = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
+assert.deepEqual(duplicates, [], 'Duplicate HTML IDs: ' + duplicates.join(', '));
+const idSet = new Set(ids);
+const domReferences = [...html.matchAll(/getElementById\\(['"]([^'"]+)['"]\\)/g)].map(match => match[1]);
+const missing = [...new Set(domReferences.filter(id => !idSet.has(id)))];
+assert.deepEqual(missing, [], 'getElementById references without matching HTML IDs: ' + missing.join(', '));
+pass('HTML IDs are unique and direct DOM references resolve');
+
+// Parse the static discovery catalogue without executing the application.
+const declaration = html.indexOf('const places=');
+assert.ok(declaration >= 0, 'Discovery catalogue declaration is missing');
+const arrayStart = html.indexOf('[', declaration);
+const arrayEnd = html.indexOf('];', arrayStart);
+assert.ok(arrayStart >= 0 && arrayEnd > arrayStart, 'Could not locate the end of the discovery catalogue');
+let places;
+try { places = new Function('return (' + html.slice(arrayStart, arrayEnd + 1) + ')')(); }
+catch (error) { fail('Discovery catalogue cannot be parsed: ' + error.message); }
+assert.ok(Array.isArray(places) && places.length > 0, 'Discovery catalogue is empty or invalid');
+const placeIds = places.map(place => String(place.id));
+assert.equal(new Set(placeIds).size, placeIds.length, 'Discovery IDs must be unique');
+for (const place of places) {
+  assert.ok(place.name && place.country && place.cat && place.desc, 'Discovery ' + place.id + ' is missing a required field');
+  assert.ok(Number.isFinite(place.lat) && Math.abs(place.lat) <= 90, 'Discovery ' + place.id + ' has invalid latitude');
+  assert.ok(Number.isFinite(place.lon) && Math.abs(place.lon) <= 180, 'Discovery ' + place.id + ' has invalid longitude');
+  for (const key of ['photo', 'photoSource', 'source']) {
+    if (place[key]) assert.match(place[key], /^https?:\\/\\//i, 'Discovery ' + place.id + ' has an invalid ' + key + ' URL');
+  }
+}
+pass('All ' + places.length + ' discoveries have unique IDs, required fields and valid coordinates/URLs');
+
+// Critical user journeys and resilience safeguards.
+for (const id of ['globeNav', 'archiveNav', 'savedNav', 'submitNav', 'globe', 'archiveView', 'submitView', 'communitySubmissionForm', 'historyTrack', 'globeInfo']) {
+  assert.ok(idSet.has(id), 'Required interface element is missing: ' + id);
+}
+assert.match(html, /\\.onPointClick\\(p=>showDiscovery\\(p\\)\\)/, 'Native globe point selection handler is missing');
+assert.match(html, /globeControls\\.touches\\.ONE=0;globeControls\\.touches\\.TWO=2/, 'Touch gesture mapping is missing');
+assert.match(html, /\\.htmlElementsData\\(\\[\\]\\)/, 'Ordinary discovery pins should not use overlay hit targets');
+assert.match(html, /globe-shell::after/, 'Orbital starfield layer is missing');
+assert.match(html, /prefers-reduced-motion/, 'Reduced-motion support is missing');
+assert.match(html, /archiveView\\.hidden=!\\(next==='archive'\\|\\|next==='saved'\\)/, 'Archive view visibility guard is missing');
+pass('Globe, navigation, history, submission and accessibility safeguards are present');
+
+console.log('\\nAll stability checks passed.');
