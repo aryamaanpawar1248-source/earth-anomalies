@@ -5314,7 +5314,13 @@ function showDiscoveryCluster(cluster){
 function refreshGlobePins(data){
  if(!globe)return;const visible=Array.isArray(data)?data:places;currentGlobePlaces=visible;
  try{const altitude=Number(globe.pointOfView()?.altitude)||2.5,clustered=clusterDiscoveries(visible,altitude);
- globe.pointRadius(p=>p&&p.isCluster?Math.min(2.8,1.45+Math.log2(p.members.length+1)*.35):Math.min(2,Math.max(1.35,1.5*Math.max(1,altitude/2.5))));
+ // Marker angular size contracts as the camera approaches the surface.
+ // Keep a small non-zero hit target at close range, while retaining readable
+ // markers in the global view. Cluster badges follow the same zoom scale.
+ const zoomScale=Math.max(0.12,Math.min(1,altitude/2.5));
+ globe.pointRadius(p=>p&&p.isCluster
+   ?Math.min(1.9,(1.55+Math.log2(p.members.length+1)*.2)*zoomScale)
+   :Math.max(0.12,1.25*zoomScale));
  globe.pointColor(p=>{if(p&&p.isCluster)return '#f2d17a';const status=String(p.investigationStatus||"");if(status==="Unidentified"||status==="Under investigation"||status==="Disputed")return "#ffb45c";const c=String(p.cat||"").toLowerCase();if(c.includes("ufo")||c.includes("extraterrestrial")||c.includes("uap"))return "#b69cff";if(c.includes("military")||c.includes("restricted")||c.includes("nuclear"))return "#ff806f";if(c.includes("natural")||c.includes("geological")||c.includes("geography"))return "#70d6a5";if(c.includes("structure")||c.includes("archaeolog")||c.includes("historical"))return "#f0c66e";if(c.includes("satellite")||c.includes("imagery")||c.includes("optical"))return "#70c9f0";return "#83e3d0"});globe.pointsData(clustered);
  // Native WebGL picking is retained; no transparent HTML overlays intercept touch.
  globe.htmlElementsData([...(randomLocationMarker?[randomLocationMarker]:[]),...(selectedSurpriseMarker?[selectedSurpriseMarker]:[])]);
