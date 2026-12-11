@@ -95,6 +95,13 @@ assert.match(html, /function discoveryDistanceKm\(a,b\)/, 'Nearby discovery dist
 assert.match(html, /distance:discoveryDistanceKm\(place,p\)/, 'Nearby investigations use the wrong distance helper');
 assert.equal((html.match(/function distanceKm\s*\(/g) || []).length, 1, 'Ambiguous duplicate distanceKm declarations remain');
 pass('Nearby discovery distance calculations use the correct helper');
+const distanceFunctionSource = html.match(/function discoveryDistanceKm\\(a,b\\)\\s*\\{[\\s\\S]*?\\n\\}/);
+assert.ok(distanceFunctionSource, 'Could not extract nearby distance helper for a runtime test');
+const calculateDiscoveryDistance = new Function(distanceFunctionSource[0] + '; return discoveryDistanceKm;')();
+assert.equal(calculateDiscoveryDistance({lat: 48.8566, lon: 2.3522}, {lat: 48.8566, lon: 2.3522}), 0, 'Same-location distance should be zero');
+const parisToLondon = calculateDiscoveryDistance({lat: 48.8566, lon: 2.3522}, {lat: 51.5074, lon: -0.1278});
+assert.ok(Math.abs(parisToLondon - 344) < 3, 'Paris–London distance should be approximately 344 km; got ' + parisToLondon);
+pass('Nearby distance helper passes same-point and known-distance runtime tests');
 
 // Critical user journeys and resilience safeguards.
 for (const id of ['globeNav', 'archiveNav', 'savedNav', 'submitNav', 'globe', 'archiveView', 'submitView', 'communitySubmissionForm', 'historyTrack', 'globeInfo']) {
