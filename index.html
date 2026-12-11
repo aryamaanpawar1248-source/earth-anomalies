@@ -421,6 +421,61 @@ html[data-theme="light"] .theme-studio-panel{background:#fff;border-color:#d2dfe
  .section-head{margin-top:26px}
 }
 
+
+
+/* Phase 2 — homepage overview, featured case and session history */
+.landing-overview{margin:30px 0 38px;padding:22px;border:1px solid #30495b;border-radius:11px;background:linear-gradient(145deg,rgba(16,31,44,.96),rgba(8,17,27,.96));box-shadow:0 18px 42px #0003,inset 0 1px #ffffff08}
+.overview-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.overview-heading h2{margin:5px 0 0;font-size:20px;letter-spacing:-.035em}
+.overview-live{display:inline-flex;align-items:center;gap:8px;color:#9eb2c0;font-size:9px;font-weight:800;letter-spacing:.15em}
+.overview-live i,.recent-indicator:before{width:7px;height:7px;border-radius:50%;background:#78c9e8;box-shadow:0 0 12px #78c9e899;display:inline-block}
+.overview-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.overview-stat{min-width:0;padding:15px;border:1px solid #2b4050;border-radius:8px;background:linear-gradient(145deg,#142635,#0d1924)}
+.overview-stat-label{display:block;color:#9aafbd;font-size:9px;font-weight:800;letter-spacing:.12em;line-height:1.5}
+.overview-stat strong{display:block;margin:7px 0 1px;color:#eaf6fb;font-size:clamp(25px,3vw,34px);font-weight:750;letter-spacing:-.055em;line-height:1.1;font-variant-numeric:tabular-nums}
+.overview-stat small{color:#91a5b3;font-size:10px}
+.landing-feature-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(230px,.8fr);gap:12px;margin-top:12px}
+.featured-discovery{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(180px,.9fr);min-height:225px;overflow:hidden;border:1px solid #365267;border-radius:9px;background:linear-gradient(120deg,#142a3b,#0c1824)}
+.feature-copy{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;padding:20px}
+.feature-kicker{color:#8fcfe6;font-size:9px;font-weight:850;letter-spacing:.17em}
+#featuredCaseNumber{margin-left:8px;color:#8298a7;font-weight:700}
+.feature-copy h3{margin:12px 0 7px;color:#f0f6fa;font-size:clamp(20px,2.5vw,28px);line-height:1.12;letter-spacing:-.04em}
+.feature-copy p{margin:0;color:#afc0ca;font-size:12px;line-height:1.65}
+.feature-meta{margin-top:12px;color:#9bb0bd;font-size:10px;letter-spacing:.035em}
+.feature-open{margin-top:auto;padding:10px 13px;border:1px solid #52758a;border-radius:6px;background:#1b3a4e;color:#c9effb;font-size:9px;font-weight:850;letter-spacing:.12em;cursor:pointer}
+.feature-open:hover{border-color:#8fdcf3;background:#20465c}
+.feature-visual{position:relative;min-height:225px;overflow:hidden;background:#0a1621}
+.feature-visual:after{position:absolute;inset:0;content:"";background:linear-gradient(90deg,#102437 0,transparent 48%),linear-gradient(0deg,#07111bb8,transparent 45%);pointer-events:none}
+.feature-visual img{width:100%;height:100%;min-height:225px;display:block;object-fit:cover;opacity:.82}
+.feature-visual span{position:absolute;right:12px;bottom:12px;z-index:1;padding:6px 8px;border:1px solid #ffffff42;border-radius:4px;background:#07111bc9;color:#d4e7f0;font-size:8px;font-weight:850;letter-spacing:.15em}
+.recent-discoveries{padding:17px;border:1px solid #2d4353;border-radius:9px;background:linear-gradient(145deg,#122331,#0b1721)}
+.recent-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
+.recent-heading h3{margin:5px 0 0;color:#eaf2f7;font-size:17px;letter-spacing:-.025em}
+.recent-indicator{display:inline-flex;align-items:center;gap:6px;color:#8fa5b4;font-size:8px;font-weight:800;letter-spacing:.12em}
+.recent-indicator:before{width:6px;height:6px}
+.recent-list{display:grid;gap:7px}
+.recent-item{width:100%;display:flex;align-items:center;gap:10px;padding:9px;border:1px solid #293f4e;border-radius:7px;background:#0e1c28;color:#e6f0f5;text-align:left;cursor:pointer}
+.recent-item:hover{border-color:#638ba0;background:#142b3a}
+.recent-item-number{flex:0 0 27px;width:27px;height:27px;display:grid;place-items:center;border:1px solid #3a5669;border-radius:5px;color:#a7d8e9;font-size:9px;font-weight:850}
+.recent-item-copy{min-width:0;display:grid;gap:2px}
+.recent-item-copy strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+.recent-item-copy small{color:#91a6b4;font-size:9px}
+.recent-empty{margin:0;padding:12px 4px;color:#91a6b4;font-size:11px;line-height:1.6}
+html[data-theme="light"] .landing-overview{background:linear-gradient(145deg,#fff,#edf4f7);border-color:#cfdee6}
+html[data-theme="light"] .overview-stat{background:linear-gradient(145deg,#f5f9fb,#eaf2f6);border-color:#d4e0e6}
+html[data-theme="light"] .overview-stat strong{color:#1c3442}
+html[data-theme="light"] .overview-stat-label,html[data-theme="light"] .overview-stat small{color:#5d7481}
+html[data-theme="light"] .featured-discovery{background:linear-gradient(120deg,#eaf3f7,#dceaf1);border-color:#c4d8e3}
+html[data-theme="light"] .feature-copy h3{color:#183342}
+html[data-theme="light"] .feature-copy p,html[data-theme="light"] .feature-meta{color:#526d7b}
+html[data-theme="light"] .recent-discoveries{background:linear-gradient(145deg,#f7fafb,#eaf2f6);border-color:#d1dfe6}
+html[data-theme="light"] .recent-heading h3{color:#1d3542}
+html[data-theme="light"] .recent-item{background:#fff;border-color:#d6e2e8;color:#203b49}
+html[data-theme="light"] .recent-item-copy small,html[data-theme="light"] .recent-empty{color:#627986}
+@media(max-width:850px){.landing-feature-grid{grid-template-columns:minmax(0,1fr)}.recent-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.landing-overview{margin:22px 0 30px;padding:14px}.overview-heading h2{font-size:18px}.overview-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.overview-stat{padding:12px}.overview-stat-label{font-size:8px}.overview-stat small{font-size:9px}.featured-discovery{grid-template-columns:minmax(0,1fr);min-height:0}.feature-copy{min-height:220px;padding:17px}.feature-visual{position:absolute;inset:0 0 0 38%;opacity:.24;min-height:0}.feature-visual img{min-height:100%;height:100%}.feature-visual:after{background:linear-gradient(90deg,#102437 0,transparent 100%),linear-gradient(0deg,#07111b88,transparent)}.feature-copy h3{max-width:75%}.feature-copy p{max-width:78%}.recent-list{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.recent-item,.feature-open{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -433,6 +488,22 @@ html[data-theme="light"] .theme-studio-panel{background:#fff;border-color:#d2dfe
 <main class="wrap">
 <div id="globeView">
 <section class="hero"><div><div class="eyebrow">A GLOBAL ATLAS OF THE UNUSUAL</div><h1>The Earth is<br><span id="heroQuote" class="hero-quote" style="color:var(--accent)">not always what it seems.</span></h1><p>Explore an interactive global atlas of unusual discoveries: mysterious aircraft, abandoned sites, strange structures, underwater anomalies, unexplained objects and extraordinary satellite imagery. Investigate each location through photographs, coordinates, historical records, evidence dossiers and competing explanations.</p></div><aside class="hero-note"><strong>INVESTIGATION PRINCIPLE</strong>Every discovery begins with a question, not an assumption. We distinguish verified facts, plausible explanations and unresolved claims, updating each investigation as stronger evidence emerges.</aside></section>
+<section class="landing-overview" aria-label="Atlas overview">
+ <div class="overview-heading"><div><div class="eyebrow">AT A GLANCE</div><h2>The global discovery register</h2></div><span class="overview-live"><i></i> RESEARCH ATLAS</span></div>
+ <div class="overview-stats" id="overviewStats" aria-live="polite">
+  <div class="overview-stat"><span class="overview-stat-label">CATALOGUED DISCOVERIES</span><strong id="overviewDiscoveryCount">—</strong><small>Across the global atlas</small></div>
+  <div class="overview-stat"><span class="overview-stat-label">COUNTRIES & REGIONS</span><strong id="overviewCountryCount">—</strong><small>Represented in the register</small></div>
+  <div class="overview-stat"><span class="overview-stat-label">DISCOVERY CATEGORIES</span><strong id="overviewCategoryCount">—</strong><small>Distinct anomaly themes</small></div>
+  <div class="overview-stat"><span class="overview-stat-label">OPEN / DISPUTED CASES</span><strong id="overviewOpenCount">—</strong><small>Require careful interpretation</small></div>
+ </div>
+ <div class="landing-feature-grid">
+  <article class="featured-discovery" aria-labelledby="featuredDiscoveryTitle">
+   <div class="feature-copy"><div class="feature-kicker">FEATURED INVESTIGATION <span id="featuredCaseNumber">CASE FILE</span></div><h3 id="featuredDiscoveryTitle">Loading a discovery…</h3><p id="featuredDiscoveryDescription">A selected entry from the atlas.</p><div class="feature-meta" id="featuredDiscoveryMeta"></div><button type="button" class="feature-open" id="featuredDiscoveryOpen">OPEN INVESTIGATION <span aria-hidden="true">↗</span></button></div>
+   <div class="feature-visual"><img id="featuredDiscoveryImage" alt="" loading="lazy" referrerpolicy="no-referrer"><span>ATLAS FEATURE</span></div>
+  </article>
+  <aside class="recent-discoveries" aria-labelledby="recentDiscoveriesTitle"><div class="recent-heading"><div><div class="feature-kicker">YOUR SESSION</div><h3 id="recentDiscoveriesTitle">Recently opened</h3></div><span class="recent-indicator">RECENT</span></div><div id="recentDiscoveriesList" class="recent-list"><p class="recent-empty">Discoveries you open during this visit will appear here.</p></div></aside>
+ </div>
+</section>
 <div class="section-head"><h2>Explore the atlas</h2><span>Search, filter and investigate</span></div>
 
 <div class="toolbar"><input id="search" type="search" list="anomalySearchSuggestions" placeholder="Search clues or paste coordinates (lat, lon)…" aria-label="Search all anomaly records" autocomplete="off"><select id="country"><option value="">All countries</option></select><select id="status" aria-label="Filter by investigation status"><option value="">All investigation statuses</option><option>Unidentified</option><option>Under investigation</option><option>Partially identified</option><option>Explained</option><option>Identified</option><option>Disputed</option><option>Imagery artefact</option></select><select id="mainContinent" aria-label="Filter by continent"><option value="">All continents</option><option>Africa</option><option>Asia</option><option>Europe</option><option>North America</option><option>South America</option><option>Oceania</option><option>Antarctica</option></select><select id="mainEnvironment" aria-label="Filter by environment"><option value="">All environments</option><option value="land">Land</option><option value="coastal">Coastal / surface water</option><option value="underwater">Underwater</option><option value="unknown">Unclassified</option></select><select id="mainEvidence" aria-label="Filter by evidence availability"><option value="">Any evidence availability</option><option value="documented">Documented source / evidence</option><option value="imagery">Location imagery</option><option value="both">Both documentation and imagery</option><option value="neither">Neither recorded</option></select></div><div class="active-filter-bar" id="mainActiveFilters" aria-live="polite"><span id="mainFilterSummary">No filters active</span><button type="button" id="mainClearFilters" class="archive-clear" hidden>CLEAR FILTERS</button></div>
@@ -4124,6 +4195,72 @@ function toggleBookmark(p){
  if(dossierButton&&dossierButton.dataset.bookmarkId===id){const saved=isBookmarked(p);dossierButton.classList.toggle('is-saved',saved);dossierButton.setAttribute('aria-pressed',String(saved));dossierButton.textContent=saved?'★ SAVED':'☆ SAVE DISCOVERY'}
  if(typeof renderArchive==='function'&&archiveView&&!archiveView.hidden)renderArchive();
 }
+const recentlyOpenedDiscoveries=[];
+function renderRecentlyOpened(){
+ const list=document.getElementById('recentDiscoveriesList');
+ if(!list)return;
+ list.replaceChildren();
+ if(!recentlyOpenedDiscoveries.length){
+  const empty=document.createElement('p');empty.className='recent-empty';empty.textContent='Discoveries you open during this visit will appear here.';list.append(empty);return;
+ }
+ recentlyOpenedDiscoveries.slice(0,4).forEach((place,index)=>{
+  const button=document.createElement('button');button.type='button';button.className='recent-item';button.dataset.discoveryId=String(place.id);
+  const number=document.createElement('span');number.className='recent-item-number';number.textContent=String(index+1).padStart(2,'0');
+  const copy=document.createElement('span');copy.className='recent-item-copy';
+  const name=document.createElement('strong');name.textContent=place.name;
+  const meta=document.createElement('small');meta.textContent=place.country+' · '+getInvestigationStatus(place);
+  copy.append(name,meta);button.append(number,copy);list.append(button);
+ });
+}
+function recordRecentlyOpened(place){
+ if(!place||!Number.isFinite(Number(place.id)))return;
+ const existing=recentlyOpenedDiscoveries.findIndex(item=>String(item.id)===String(place.id));
+ if(existing>=0)recentlyOpenedDiscoveries.splice(existing,1);
+ recentlyOpenedDiscoveries.unshift(place);
+ recentlyOpenedDiscoveries.splice(4);
+ renderRecentlyOpened();
+}
+function renderLandingOverview(){
+ const set=(id,value)=>{const node=document.getElementById(id);if(node)node.textContent=String(value)};
+ if(!Array.isArray(places)||!places.length)return;
+ const countries=new Set(places.map(place=>String(place.country||'').trim()).filter(Boolean));
+ const categories=new Set(places.map(place=>String(place.cat||'').trim()).filter(Boolean));
+ const openCases=places.filter(place=>['Unidentified','Under investigation','Disputed'].includes(getInvestigationStatus(place)));
+ set('overviewDiscoveryCount',places.length);
+ set('overviewCountryCount',countries.size);
+ set('overviewCategoryCount',categories.size);
+ set('overviewOpenCount',openCases.length);
+ const day=Math.floor(Date.now()/86400000);
+ const featured=places[((day%places.length)+places.length)%places.length];
+ if(!featured)return;
+ set('featuredDiscoveryTitle',featured.name);
+ set('featuredCaseNumber','CASE FILE · '+String(featured.id).padStart(3,'0'));
+ set('featuredDiscoveryDescription',featured.desc||'Explore the evidence and research recorded for this location.');
+ set('featuredDiscoveryMeta',featured.country+' · '+featured.cat+' · '+getInvestigationStatus(featured));
+ const image=document.getElementById('featuredDiscoveryImage');
+ if(image){
+  image.src=featured.photo||satelliteLocationImage(featured);
+  image.alt='Location imagery for '+featured.name;
+  image.onerror=function(){
+   const fallback=satelliteLocationImage(featured);
+   if(this.dataset.fallbackTried!=='1'&&this.src!==fallback){this.dataset.fallbackTried='1';this.src=fallback}
+   else{this.removeAttribute('src');this.alt='Location imagery unavailable for '+featured.name}
+  };
+ }
+ const open=document.getElementById('featuredDiscoveryOpen');
+ if(open){open.onclick=()=>{showDiscovery(featured);document.getElementById('globeInfo')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};}
+ renderRecentlyOpened();
+ const recentList=document.getElementById('recentDiscoveriesList');
+ if(recentList&&!recentList.dataset.bound){
+  recentList.dataset.bound='1';
+  recentList.addEventListener('click',event=>{
+   const button=event.target.closest('[data-discovery-id]');
+   if(!button)return;
+   const place=places.find(item=>String(item.id)===button.dataset.discoveryId);
+   if(place)showDiscovery(place);
+  });
+ }
+}
 function showDiscovery(p){
   const panel=document.getElementById('globeInfo');
   try{
@@ -4156,6 +4293,7 @@ const sourceVerification='<section class="source-verification"><div class="visua
     panel.innerHTML=`<div class="info-kicker">${p.cat} · ${assessmentStatus}</div><h3>${p.name}</h3><div class="info-place">${p.country}</div><div class="dossier-bookmark-row"><button type="button" class="bookmark-button" id="dossierBookmark" data-bookmark-id="${p.id}" aria-pressed="${isBookmarked(p)}">${isBookmarked(p)?"★ SAVED":"☆ SAVE DISCOVERY"}</button></div>${'<figure class="info-photo"><img src="' + (p.photo||satelliteLocationImage(p)) + '" data-satellite-fallback="' + satelliteLocationImage(p) + '" alt="Location image of ' + p.name + '" loading="lazy" referrerpolicy="no-referrer"><figcaption><span class="photo-credit">' + (p.photoCredit||(p.photo?"Location photograph":"Satellite view · Esri World Imagery")) + '</span> · <a class="photo-source" href="' + (p.photoSource||"https://www.esri.com/en-us/arcgis/products/arcgis-world-imagery/overview") + '" target="_blank" rel="noopener">IMAGE SOURCE ↗</a></figcaption></figure>'}<div class="dossier"><div class="dossier-head"><span class="dossier-kicker">INVESTIGATION DOSSIER</span><span class="dossier-id">CASE FILE · ${String(p.id??"UNNUMBERED").padStart(2,"0")}</span></div><div class="dossier-grid"><div class="dossier-cell"><strong>Current assessment · ${assessmentStatus}</strong><p>${dossierStatus}</p></div><div class="dossier-cell"><strong>Evidence on record</strong><p>${dossierEvidence}</p></div><div class="dossier-cell"><strong>Alternative explanations & uncertainty</strong><p>${dossierAlternatives}</p></div><div class="dossier-cell"><strong>Source audit · ${sourceCount} reference${sourceCount===1?"":"s"}</strong><p>${dossierAssessment}</p></div></div>${visualEvidence}${sourceVerification}</div><div class="info-desc">${p.desc}</div><div class="info-fact"><strong>At a glance</strong><br>${p.fact||missing}</div><h4>History & background</h4><p>${research.history||missing}</p><h4>What the imagery reveals</h4><p>${research.satellite||missing}</p><h4>What explains it?</h4><p>${research.explanation||missing}</p><h4>Claims, mysteries & uncertainty</h4><p>${research.claims||missing}</p><div class="info-coords">COORDINATES · ${Number(p.lat).toFixed(5)}, ${Number(p.lon).toFixed(5)}</div><div class="info-links"><a href="${earth(p)}" target="_blank" rel="noopener">OPEN IN GOOGLE EARTH ↗</a>${p.source?`<a href="${p.source}" target="_blank" rel="noopener">${p.sourceLabel||'EXISTING SOURCE'} ↗</a>`:''}${sources}</div>${!p.research?'<p class="info-pending">This discovery is awaiting its full research profile.</p>':''}`;
     const dossierBookmark=document.getElementById("dossierBookmark");if(dossierBookmark){dossierBookmark.classList.toggle("is-saved",isBookmarked(p));dossierBookmark.addEventListener("click",()=>toggleBookmark(p))}
     try{renderHistoryTimeline(p)}catch(error){console.warn('Discovery timeline could not render; the dossier remains available:',error)}
+    try{recordRecentlyOpened(p)}catch(error){console.warn('Recent discovery list could not update:',error)}
     const photoImage=panel.querySelector('.info-photo img');
     if(photoImage)photoImage.addEventListener('error',()=>{
       if(photoImage.getAttribute('src')!==photoImage.dataset.satelliteFallback&&photoImage.dataset.fallbackTried!=='1'){
@@ -4855,5 +4993,6 @@ window.addEventListener('storage',event=>{
   if(event.key==='earth-anomalies-theme'||event.key===null)applyTheme(event.key===null?'dark':event.newValue==='light'?'light':'dark');
 });
 render();
+try{renderLandingOverview()}catch(error){console.warn('Homepage overview could not initialise; the atlas remains available:',error)}
 </script>
 </body></html>
