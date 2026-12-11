@@ -4594,7 +4594,7 @@ function renderLandingOverview(){
   });
  }
 }
-function showDiscovery(p){
+function showDiscovery(p,options={}){
   const panel=document.getElementById('globeInfo');
   try{
     if(!p||typeof p!=='object')throw new Error('Invalid discovery record');
@@ -4676,10 +4676,12 @@ const sourceVerification='<section class="source-verification" id="case-sources"
         if(history&&history.replaceState)history.replaceState(null,'',link.getAttribute('href'));
       });
     }
-    const mobileLayout=window.matchMedia('(max-width: 700px)').matches;
-    const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const scrollTarget=mobileLayout?panel:document.getElementById('globe');
-    if(scrollTarget)scrollTarget.scrollIntoView({behavior:reducedMotion?'auto':'smooth',block:mobileLayout?'start':'center'});
+    if(options.scroll!==false){
+      const mobileLayout=window.matchMedia('(max-width: 700px)').matches;
+      const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const scrollTarget=mobileLayout?panel:document.getElementById('globe');
+      if(scrollTarget)scrollTarget.scrollIntoView({behavior:reducedMotion?'auto':'smooth',block:mobileLayout?'start':'center'});
+    }
   }catch(error){
     console.error('Discovery dossier could not be displayed:',error);
     if(panel)panel.innerHTML='<div class="info-pending" role="status"><strong>This discovery could not be fully displayed.</strong><p>The rest of the atlas remains available. Try another discovery or return to the Archive.</p></div>';
@@ -4951,7 +4953,8 @@ function surpriseMe(){
   window.lastSurpriseDiscoveryId=discovery.id;
   selectedSurpriseMarker={...discovery,isSurpriseHighlight:true};
   render();
-  showDiscovery(discovery);
+  // Keep the dossier updated, but let the globe's camera flight remain the visual focus.
+  showDiscovery(discovery,{scroll:false});
 }
 function exploreRandomLocation(){
   // Uniformly sample the sphere rather than clustering random points near the equator.
@@ -5092,6 +5095,16 @@ if(themeToggle)themeToggle.addEventListener('click',()=>{
  trackSelect.addEventListener('change',()=>{const wasPlaying=!audio.paused;audio.src=tracks[trackSelect.value];audio.load();try{localStorage.setItem('earth-anomalies-music-track',trackSelect.value)}catch(error){}status.textContent='Selected: '+trackSelect.options[trackSelect.selectedIndex].text;if(wasPlaying)start();else updateState()});
  volume.addEventListener('input',()=>{const n=Number(volume.value);audio.volume=n/100;volumeValue.textContent=n+'%';try{localStorage.setItem('earth-anomalies-music-volume',String(n))}catch(error){}});
  audio.addEventListener('play',updateState);audio.addEventListener('pause',updateState);audio.addEventListener('error',()=>{status.textContent='This audio file could not be loaded. Check your connection and refresh.';updateState()});
+ const stopWhenPageHidden=()=>{
+  if(document.visibilityState==='hidden'&&!audio.paused){
+   audio.pause();
+   status.textContent='Music paused because you left the website.';
+   updateState();
+  }
+ };
+ document.addEventListener('visibilitychange',stopWhenPageHidden);
+ window.addEventListener('pagehide',()=>{if(!audio.paused){audio.pause();updateState()}});
+ window.addEventListener('freeze',()=>{if(!audio.paused){audio.pause();updateState()}});
  document.addEventListener('click',event=>{if(!event.target.closest('.music-control'))closePanel()});
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.hidden){closePanel();trigger.focus()}});
  updateState();start();
