@@ -540,7 +540,32 @@ html[data-theme="light"] .globe-shell{
   radial-gradient(1px 1px at 86% 24%,rgba(255,255,255,.9) 99%,transparent 100%),
   radial-gradient(1px 1px at 94% 83%,rgba(187,218,255,.78) 99%,transparent 100%),
   radial-gradient(ellipse at 50% 48%,rgba(24,48,72,.78) 0%,rgba(9,19,33,.9) 47%,#02050b 100%);
-}</style>
+}
+/* Interaction and orbital-background hotfix: keep decorative layers out of the input path. */
+.globe-shell{position:relative;isolation:isolate;touch-action:pan-y}
+.globe-shell::after{
+ content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+ background:
+  radial-gradient(1.4px 1.4px at 6% 17%,rgba(255,255,255,.95) 99%,transparent 100%),
+  radial-gradient(1px 1px at 16% 68%,rgba(192,220,255,.9) 99%,transparent 100%),
+  radial-gradient(1.6px 1.6px at 28% 31%,rgba(255,255,255,.86) 99%,transparent 100%),
+  radial-gradient(1px 1px at 42% 83%,rgba(180,215,255,.85) 99%,transparent 100%),
+  radial-gradient(1.3px 1.3px at 59% 14%,rgba(255,255,255,.9) 99%,transparent 100%),
+  radial-gradient(1.5px 1.5px at 73% 63%,rgba(208,231,255,.9) 99%,transparent 100%),
+  radial-gradient(1px 1px at 87% 26%,rgba(255,255,255,.9) 99%,transparent 100%),
+  radial-gradient(1px 1px at 95% 85%,rgba(185,220,255,.85) 99%,transparent 100%);
+ background-size:181px 167px,223px 197px,263px 227px,293px 257px,337px 281px,373px 313px,409px 337px,443px 367px;
+ -webkit-mask-image:radial-gradient(ellipse at 50% 49%,transparent 0 43%,rgba(0,0,0,.25) 52%,#000 72%);
+ mask-image:radial-gradient(ellipse at 50% 49%,transparent 0 43%,rgba(0,0,0,.25) 52%,#000 72%);
+}
+#globe{position:relative;z-index:1;touch-action:none}
+#globe canvas{position:relative;z-index:1;display:block!important;pointer-events:auto!important;touch-action:none!important;-webkit-user-select:none;user-select:none}
+#globe>div:not(canvas){pointer-events:none!important}
+#globe .pin-hit-target{pointer-events:auto!important;touch-action:manipulation!important}
+.globe-shell:before,.globe-scene-label,.globe-help{pointer-events:none!important}
+.globe-explore-actions,.globe-controls{touch-action:manipulation}
+@media(max-width:700px){.globe-shell{height:420px;overscroll-behavior:contain}}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap nav"><div class="brand-group"><div class="brand">EARTH <b>ANOMALIES</b></div><div class="theme-controls"><button class="theme-toggle theme-icon-only" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☼</span></button><div class="theme-studio"><button class="theme-studio-trigger" id="themeStudioToggle" type="button" aria-label="Open theme options" aria-expanded="false" aria-controls="themeStudioPanel">◉</button><div class="theme-studio-panel" id="themeStudioPanel" hidden><div class="theme-studio-title">CHOOSE A COLOUR THEME</div><button class="theme-choice" type="button" data-palette="aurora" aria-pressed="true"><span class="theme-swatch"><i style="background:#72e0c0"></i><i style="background:#e5b96b"></i><i style="background:#17252d"></i></span>Aurora <span class="theme-check">✓</span></button><button class="theme-choice" type="button" data-palette="ocean" aria-pressed="false"><span class="theme-swatch"><i style="background:#62b8f2"></i><i style="background:#e8bd72"></i><i style="background:#17252d"></i></span>Ocean <span class="theme-check"></span></button><button class="theme-choice" type="button" data-palette="ember" aria-pressed="false"><span class="theme-swatch"><i style="background:#f2a45e"></i><i style="background:#f4cf79"></i><i style="background:#17252d"></i></span>Ember <span class="theme-check"></span></button><button class="theme-choice" type="button" data-palette="violet" aria-pressed="false"><span class="theme-swatch"><i style="background:#b69aff"></i><i style="background:#e5b4f2"></i><i style="background:#17252d"></i></span>Violet <span class="theme-check"></span></button><button class="theme-choice" type="button" data-palette="crimson" aria-pressed="false"><span class="theme-swatch"><i style="background:#f07887"></i><i style="background:#f3bd79"></i><i style="background:#17252d"></i></span>Crimson <span class="theme-check"></span></button>
@@ -4485,11 +4510,31 @@ try{
   globe.controls().dampingFactor=0.085;
   globe.controls().rotateSpeed=0.65;
   globe.controls().zoomSpeed=1.15;
+  // Explicit touch mappings: one finger rotates; two fingers pinch zoom.
+  const globeControls=globe.controls();
+  globeControls.enabled=true;
+  globeControls.enableRotate=true;
+  globeControls.enableZoom=true;
+  globeControls.enablePan=false;
+  globeControls.dampingFactor=0.12;
+  if(globeControls.touches){globeControls.touches.ONE=0;globeControls.touches.TWO=2;}
   globe.controls().minDistance=115;
   globe.controls().maxDistance=650;
   globe.width(globeEl.clientWidth).height(globeEl.clientHeight);
   // Keep the WebGL canvas transparent so the CSS starfield remains visible behind the globe.
   const globeRenderer=globe.renderer();
+  // Cap device pixel ratio to avoid excessive GPU load on high-density mobile screens.
+  if(globeRenderer&&typeof globeRenderer.setPixelRatio==='function'){
+    const mobileGlobe=window.matchMedia('(max-width:700px)').matches;
+    globeRenderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobileGlobe?1.5:1.85));
+  }
+  const globeCanvas=globeRenderer&&globeRenderer.domElement?globeRenderer.domElement:globeEl.querySelector('canvas');
+  if(globeCanvas){
+    globeCanvas.style.pointerEvents='auto';
+    globeCanvas.style.touchAction='none';
+    globeCanvas.style.webkitUserSelect='none';
+    globeCanvas.style.userSelect='none';
+  }
   if(globeRenderer&&typeof globeRenderer.setClearColor==='function')globeRenderer.setClearColor(0x000000,0);
   window.addEventListener('resize',()=>{
     if(!globe)return;
