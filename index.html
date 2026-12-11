@@ -650,7 +650,14 @@ html[data-theme="light"] #globeInfo .dossier-cell p{color:#53645e}
 @media(prefers-reduced-motion:reduce){.history-track{scroll-behavior:auto}}
 html[data-theme="light"] .history-track{scrollbar-color:#9ab4b2 #e2ece9}
 html[data-theme="light"] .history-section:after{background:#f2f7f5;color:#456361;border-color:#bdcfca}
-.visual-support-item{display:flex;flex-direction:column}.visual-support-image-link{display:block;line-height:0;background:#101d22}.visual-support-item img{width:100%;height:190px;object-fit:cover;transition:filter .2s ease}.visual-support-item img:hover{filter:brightness(1.06)}.visual-support-item figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:4px;flex:1}.visual-support-item figcaption strong{line-height:1.45}.visual-support-credit{color:inherit;overflow-wrap:anywhere}.visual-support-source,.visual-support-source-missing{display:inline-block;margin-top:3px;font-size:9px!important;letter-spacing:.06em}.visual-support-source-missing{color:#87999b;font-size:9px} .visual-image-unavailable{display:grid;place-items:center;min-height:145px;padding:18px;text-align:center;background:repeating-linear-gradient(135deg,#101d22,#101d22 12px,#14232a 12px,#14232a 24px);color:#aebfc1;font-size:10px;font-weight:800;letter-spacing:.08em;line-height:1.5}.visual-support-item a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}html[data-theme="light"] .visual-image-unavailable{background:repeating-linear-gradient(135deg,#edf3ef,#edf3ef 12px,#e3ece7 12px,#e3ece7 24px);color:#53645e}@media(max-width:560px){.visual-support-item img{height:205px}.visual-image-unavailable{min-height:175px}}</style>
+.visual-support-item{display:flex;flex-direction:column}.visual-support-image-link{display:block;line-height:0;background:#101d22}.visual-support-item img{width:100%;height:190px;object-fit:cover;transition:filter .2s ease}.visual-support-item img:hover{filter:brightness(1.06)}.visual-support-item figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:4px;flex:1}.visual-support-item figcaption strong{line-height:1.45}.visual-support-credit{color:inherit;overflow-wrap:anywhere}.visual-support-source,.visual-support-source-missing{display:inline-block;margin-top:3px;font-size:9px!important;letter-spacing:.06em}.visual-support-source-missing{color:#87999b;font-size:9px} .visual-image-unavailable{display:grid;place-items:center;min-height:145px;padding:18px;text-align:center;background:repeating-linear-gradient(135deg,#101d22,#101d22 12px,#14232a 12px,#14232a 24px);color:#aebfc1;font-size:10px;font-weight:800;letter-spacing:.08em;line-height:1.5}.visual-support-item a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}html[data-theme="light"] .visual-image-unavailable{background:repeating-linear-gradient(135deg,#edf3ef,#edf3ef 12px,#e3ece7 12px,#e3ece7 24px);color:#53645e}@media(max-width:560px){.visual-support-item img{height:205px}.visual-image-unavailable{min-height:175px}}
+/* Zoom-aware space backdrop: stars belong to the global view, not close-up exploration. */
+.globe-shell{background-image:radial-gradient(ellipse at 50% 48%,#173b4a 0%,#0c1b27 48%,#070d14 100%)!important;--space-opacity:1}
+.globe-shell::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:var(--space-opacity,1);transition:opacity .42s ease;background-image:radial-gradient(1px 1px at 7% 13%,rgba(255,255,255,.92) 99%,transparent 100%),radial-gradient(1px 1px at 18% 72%,rgba(196,224,255,.86) 99%,transparent 100%),radial-gradient(1.5px 1.5px at 31% 28%,rgba(255,255,255,.82) 99%,transparent 100%),radial-gradient(1px 1px at 44% 84%,rgba(184,215,255,.78) 99%,transparent 100%),radial-gradient(1px 1px at 58% 17%,rgba(255,255,255,.88) 99%,transparent 100%),radial-gradient(1.5px 1.5px at 72% 61%,rgba(211,231,255,.82) 99%,transparent 100%),radial-gradient(1px 1px at 86% 24%,rgba(255,255,255,.9) 99%,transparent 100%),radial-gradient(1px 1px at 94% 83%,rgba(187,218,255,.78) 99%,transparent 100%);background-size:193px 177px,229px 211px,271px 239px,307px 263px,347px 293px,383px 317px,419px 349px,457px 383px}
+#globe{z-index:1}
+.globe-shell:before{z-index:2}
+@media(prefers-reduced-motion:reduce){.globe-shell::after{transition:none}}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap nav"><div class="brand-group"><div class="brand">EARTH <b>ANOMALIES</b></div><div class="theme-controls"><button class="theme-toggle theme-icon-only" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☼</span></button><div class="theme-studio"><button class="theme-studio-trigger" id="themeStudioToggle" type="button" aria-label="Open theme options" aria-expanded="false" aria-controls="themeStudioPanel">◉</button><div class="theme-studio-panel" id="themeStudioPanel" hidden><div class="theme-studio-title">CHOOSE A COLOUR THEME</div><button class="theme-choice" type="button" data-palette="aurora" aria-pressed="true"><span class="theme-swatch"><i style="background:#72e0c0"></i><i style="background:#e5b96b"></i><i style="background:#17252d"></i></span>Aurora <span class="theme-check">✓</span></button><button class="theme-choice" type="button" data-palette="ocean" aria-pressed="false"><span class="theme-swatch"><i style="background:#62b8f2"></i><i style="background:#e8bd72"></i><i style="background:#17252d"></i></span>Ocean <span class="theme-check"></span></button><button class="theme-choice" type="button" data-palette="ember" aria-pressed="false"><span class="theme-swatch"><i style="background:#f2a45e"></i><i style="background:#f4cf79"></i><i style="background:#17252d"></i></span>Ember <span class="theme-check"></span></button><button class="theme-choice" type="button" data-palette="violet" aria-pressed="false"><span class="theme-swatch"><i style="background:#b69aff"></i><i style="background:#e5b4f2"></i><i style="background:#17252d"></i></span>Violet <span class="theme-check"></span></button><button class="theme-choice" type="button" data-palette="crimson" aria-pressed="false"><span class="theme-swatch"><i style="background:#f07887"></i><i style="background:#f3bd79"></i><i style="background:#17252d"></i></span>Crimson <span class="theme-check"></span></button>
@@ -4621,6 +4628,19 @@ const sourceVerification='<section class="source-verification" id="case-sources"
       }
     });
 
+    if(!panel.dataset.sectionScrollBound){
+      panel.dataset.sectionScrollBound='true';
+      panel.addEventListener('click',event=>{
+        const link=event.target.closest('.casefile-index a[href^="#"]');
+        if(!link||!panel.contains(link))return;
+        const target=document.getElementById(decodeURIComponent(link.getAttribute('href').slice(1)));
+        if(!target)return;
+        event.preventDefault();
+        const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        target.scrollIntoView({behavior:reducedMotion?'auto':'smooth',block:'start'});
+        if(history&&history.replaceState)history.replaceState(null,'',link.getAttribute('href'));
+      });
+    }
     const mobileLayout=window.matchMedia('(max-width: 700px)').matches;
     const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const scrollTarget=mobileLayout?panel:document.getElementById('globe');
@@ -4823,9 +4843,20 @@ if(globe){
             : regionalLabels;
       globe.labelsData(visible);
     }
+    const globeShell=globeEl.closest('.globe-shell');
+    function updateSpaceBackdrop(altitude){
+      if(!globeShell)return;
+      const value=Number(altitude);
+      const zoomAltitude=Number.isFinite(value)?value:2.5;
+      const opacity=Math.max(0,Math.min(1,(zoomAltitude-0.78)/(1.85-0.78)));
+      globeShell.style.setProperty('--space-opacity',opacity.toFixed(3));
+      globeShell.dataset.zoomState=opacity>=0.92?'global':opacity<=0.04?'close-up':'transition';
+    }
+    updateSpaceBackdrop(globe.pointOfView().altitude||2.5);
     globe.onZoom(({altitude})=>{
       try{
         labelAltitude=Number(altitude)||2.5;
+        updateSpaceBackdrop(labelAltitude);
         if(labelUpdateTimer!==null)clearTimeout(labelUpdateTimer);
         labelUpdateTimer=setTimeout(()=>{
           labelUpdateTimer=null;
