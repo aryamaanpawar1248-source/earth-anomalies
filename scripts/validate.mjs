@@ -115,6 +115,9 @@ assert.match(html, /function relatedInvestigations\(place\)/, 'Related investiga
 assert.ok(html.includes('data-archive-collection="recent"') && html.includes('data-archive-collection="unresolved"'), 'Archive discovery collections are missing');
 assert.ok(html.includes('id="archiveSort"'), 'Archive sorting control is missing');
 assert.match(html, /globeControls\.touches\.ONE=0;globeControls\.touches\.TWO=2/, 'Touch gesture mapping is missing');
+assert.match(html, /pointer: coarse.*?rotateSpeed=touchFirstGlobe\?0\.9/s, 'Touch-first tablets are not given responsive globe rotation');
+assert.match(html, /pointer: coarse.*?touchFirstGlobe\?1\.5:1\.85/s, 'Touch-first tablets are not given a bounded WebGL pixel ratio');
+assert.match(html, /Math\.max\(0\.2,1\.25\*zoomScale\)/, 'Discovery pins lack a minimum selectable radius at close zoom');
 assert.match(html, /\.htmlElementsData\(\[\]\)/, 'Ordinary discovery pins should not use overlay hit targets');
 assert.match(html, /globe-shell::after/, 'Orbital starfield layer is missing');
 assert.match(html, /prefers-reduced-motion/, 'Reduced-motion support is missing');
