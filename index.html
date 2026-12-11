@@ -4471,11 +4471,14 @@ try{
     .labelAltitude(0.012)
     .labelDotRadius(0)
     .labelResolution(2)
-    // Transparent hit targets preserve the visible marker size while improving selection at distant zoom levels.
+    // Keep ordinary discoveries on the native WebGL point layer. Creating 145
+    // transparent HTML buttons over the globe intercepted touch gestures and
+    // made dragging intermittent on mobile. HTML overlays are reserved for
+    // the two temporary callout markers only.
     .htmlElementsData([])
     .htmlLat(p=>p.lat)
     .htmlLng(p=>p.lon)
-    .htmlAltitude(p=>p.isSurpriseHighlight?0.055:p.isRandom?0.035:0.035)
+    .htmlAltitude(p=>p.isSurpriseHighlight?0.055:0.035)
     .htmlElement(p=>{
       if(p.isSurpriseHighlight){
         const marker=document.createElement('div');
@@ -4484,39 +4487,25 @@ try{
         marker.innerHTML='<span class="surprise-pin-core"></span><span class="surprise-pin-label">✦ SURPRISE PICK</span>';
         return marker;
       }
-      if(p.isRandom){
-        const marker=document.createElement('div');
-        marker.className='random-globe-marker';
-        marker.setAttribute('aria-label','Random coordinates '+p.coordinates);
-        marker.innerHTML='<span class="random-target"></span><span class="random-coordinate-label">'+p.coordinates+'</span>';
-        return marker;
-      }
-      const hit=document.createElement('button');
-      hit.type='button';
-      hit.className='pin-hit-target';
-      hit.setAttribute('aria-label','Open '+p.name);
-      hit.title='Open '+p.name;
-      hit.addEventListener('click',event=>{
-        event.preventDefault();
-        event.stopPropagation();
-        showDiscovery(p);
-      });
-      return hit;
+      const marker=document.createElement('div');
+      marker.className='random-globe-marker';
+      marker.setAttribute('aria-label','Random coordinates '+p.coordinates);
+      marker.innerHTML='<span class="random-target"></span><span class="random-coordinate-label">'+p.coordinates+'</span>';
+      return marker;
     });
   globe.controls().autoRotate=false;
   // Geographic labels are initialized after the globe's core setup, in their own error boundary.
 
-  globe.controls().enableDamping=true;
-  globe.controls().dampingFactor=0.085;
-  globe.controls().rotateSpeed=0.65;
-  globe.controls().zoomSpeed=1.15;
-  // Explicit touch mappings: one finger rotates; two fingers pinch zoom.
+  // Direct control is more predictable on touch screens than inertial damping.
+  // Disable damping so each finger movement maps cleanly to globe rotation.
   const globeControls=globe.controls();
   globeControls.enabled=true;
   globeControls.enableRotate=true;
   globeControls.enableZoom=true;
   globeControls.enablePan=false;
-  globeControls.dampingFactor=0.12;
+  globeControls.enableDamping=false;
+  globeControls.rotateSpeed=0.72;
+  globeControls.zoomSpeed=1.05;
   if(globeControls.touches){globeControls.touches.ONE=0;globeControls.touches.TWO=2;}
   globe.controls().minDistance=115;
   globe.controls().maxDistance=650;
@@ -4937,7 +4926,9 @@ function refreshGlobePins(data){
     const altitude=Number(globe.pointOfView()?.altitude)||2.5;
     globe.pointRadius(Math.max(0.035,0.72*Math.min(1,altitude/2.5)));
     globe.pointsData(visible);
-    globe.htmlElementsData(visible.concat([...(randomLocationMarker?[randomLocationMarker]:[]),...(selectedSurpriseMarker?[selectedSurpriseMarker]:[])]));
+    // Discovery pins are rendered and picked by WebGL; only temporary callouts
+    // use HTML overlays, keeping the canvas unobstructed for touch input.
+    globe.htmlElementsData([...(randomLocationMarker?[randomLocationMarker]:[]),...(selectedSurpriseMarker?[selectedSurpriseMarker]:[])]);
   }catch(error){console.error('Globe pin refresh failed:',error)}
 }
 function render(){
