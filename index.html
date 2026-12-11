@@ -4947,8 +4947,7 @@ if(globe){
           markerUpdateTimer=null;
           try{
             if(!globe)return;
-            const scale=Math.min(2.0,Math.max(1.35,1.5*Math.max(1,labelAltitude/2.5)));
-            globe.pointRadius(scale);
+            refreshGlobePins(currentGlobePlaces);
           }catch(error){console.warn('Globe marker scaling could not update:',error)}
         },90);
       }catch(error){console.warn('Globe zoom callback could not complete:',error)}
@@ -5299,6 +5298,7 @@ function updateMainFilterSummary(){
  document.getElementById('mainFilterSummary').textContent=active.length?active.length+' active filter'+(active.length===1?'':'s')+' · '+active.join(' / '):'No filters active';
  document.getElementById('mainClearFilters').hidden=!active.length;
 }
+let currentGlobePlaces=places;
 function clusterDiscoveries(data,altitude){
  if(altitude<1.18)return data;
  const cell=altitude>2.25?12:altitude>1.65?7:3.8,buckets=new Map();
@@ -5312,7 +5312,7 @@ function showDiscoveryCluster(cluster){
  panel.querySelectorAll('[data-cluster-id]').forEach(button=>button.addEventListener('click',()=>{const p=members.find(item=>String(item.id)===button.dataset.clusterId);if(p)showDiscovery(p)}));
 }
 function refreshGlobePins(data){
- if(!globe)return;const visible=Array.isArray(data)?data:places;
+ if(!globe)return;const visible=Array.isArray(data)?data:places;currentGlobePlaces=visible;
  try{const altitude=Number(globe.pointOfView()?.altitude)||2.5,clustered=clusterDiscoveries(visible,altitude);
  globe.pointRadius(p=>p&&p.isCluster?Math.min(2.8,1.45+Math.log2(p.members.length+1)*.35):Math.min(2,Math.max(1.35,1.5*Math.max(1,altitude/2.5))));
  globe.pointColor(p=>{if(p&&p.isCluster)return '#f2d17a';const status=String(p.investigationStatus||"");if(status==="Unidentified"||status==="Under investigation"||status==="Disputed")return "#ffb45c";const c=String(p.cat||"").toLowerCase();if(c.includes("ufo")||c.includes("extraterrestrial")||c.includes("uap"))return "#b69cff";if(c.includes("military")||c.includes("restricted")||c.includes("nuclear"))return "#ff806f";if(c.includes("natural")||c.includes("geological")||c.includes("geography"))return "#70d6a5";if(c.includes("structure")||c.includes("archaeolog")||c.includes("historical"))return "#f0c66e";if(c.includes("satellite")||c.includes("imagery")||c.includes("optical"))return "#70c9f0";return "#83e3d0"});globe.pointsData(clustered);
