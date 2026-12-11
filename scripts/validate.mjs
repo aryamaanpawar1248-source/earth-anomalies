@@ -47,6 +47,55 @@ for (const place of places) {
 }
 pass('All ' + places.length + ' discoveries have unique IDs, required fields and valid coordinates/URLs');
 
+// Research dossier and chronology completeness. These objects are embedded as
+// literals so this audit checks the actual catalogue data without running UI code.
+function extractObjectLiteral(name) {
+  const declaration = html.indexOf('const ' + name + '=');
+  const spacedDeclaration = html.indexOf('const ' + name + ' =');
+  const at = declaration >= 0 ? declaration : spacedDeclaration;
+  assert.ok(at >= 0, name + ' declaration is missing');
+  const start = html.indexOf('{', at);
+  assert.ok(start >= 0, name + ' object is missing');
+  let depth = 0, quote = null, escaped = false;
+  for (let i = start; i < html.length; i++) {
+    const char = html[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (char === '\\\\') escaped = true;
+      else if (char === quote) quote = null;
+      continue;
+    }
+    if (char === '"' || char === "'" || char === '`') { quote = char; continue; }
+    if (char === '{') depth++;
+    if (char === '}' && --depth === 0) {
+      return new Function('return (' + html.slice(start, i + 1) + ')')();
+    }
+  }
+  fail('Could not parse ' + name + ' object');
+}
+const researchNotes = extractObjectLiteral('researchNotes');
+const historyData = extractObjectLiteral('historyData');
+for (const place of places) {
+  const profile = researchNotes[place.id] || place.research;
+  assert.ok(profile, 'Discovery ' + place.id + ' has no research dossier');
+  for (const field of ['history', 'satellite', 'explanation', 'claims']) {
+    assert.ok(typeof profile[field] === 'string' && profile[field].trim(), 'Discovery ' + place.id + ' is missing dossier field ' + field);
+  }
+  assert.ok(Array.isArray(profile.sources) && profile.sources.length, 'Discovery ' + place.id + ' has no research sources');
+  for (const source of profile.sources) {
+    assert.ok(Array.isArray(source) && source.length >= 2 && /^https?:\\/\\//i.test(source[1]), 'Discovery ' + place.id + ' has an invalid research source');
+  }
+  assert.ok(Array.isArray(historyData[place.id]) && historyData[place.id].length, 'Discovery ' + place.id + ' has no historical timeline');
+}
+pass('All discoveries have complete research dossiers, valid source URLs and historical timelines');
+
+// Nearby discovery distances must use the place-to-place helper, not the
+// four-coordinate search-radius overload declared elsewhere in the app.
+assert.match(html, /function discoveryDistanceKm\\(a,b\\)/, 'Nearby discovery distance helper is missing');
+assert.match(html, /distance:discoveryDistanceKm\\(place,p\\)/, 'Nearby investigations use the wrong distance helper');
+assert.equal((html.match(/function distanceKm\\s*\\(/g) || []).length, 1, 'Ambiguous duplicate distanceKm declarations remain');
+pass('Nearby discovery distance calculations use the correct helper');
+
 // Critical user journeys and resilience safeguards.
 for (const id of ['globeNav', 'archiveNav', 'savedNav', 'submitNav', 'globe', 'archiveView', 'submitView', 'communitySubmissionForm', 'historyTrack', 'globeInfo']) {
   assert.ok(idSet.has(id), 'Required interface element is missing: ' + id);
