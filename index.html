@@ -4854,8 +4854,11 @@ try{
   globeControls.enableZoom=true;
   globeControls.enablePan=false;
   globeControls.enableDamping=false;
-  globeControls.rotateSpeed=0.72;
-  globeControls.zoomSpeed=1.05;
+  // Touch-first tablets (including full-size iPads) need a slightly more
+  // responsive drag rate; do not classify them by viewport width alone.
+  const touchFirstGlobe=window.matchMedia('(pointer: coarse)').matches||window.matchMedia('(max-width:700px)').matches;
+  globeControls.rotateSpeed=touchFirstGlobe?0.9:0.72;
+  globeControls.zoomSpeed=touchFirstGlobe?0.95:1.05;
   if(globeControls.touches){globeControls.touches.ONE=0;globeControls.touches.TWO=2;}
   globe.controls().minDistance=115;
   globe.controls().maxDistance=650;
@@ -4864,8 +4867,10 @@ try{
   const globeRenderer=globe.renderer();
   // Cap device pixel ratio to avoid excessive GPU load on high-density mobile screens.
   if(globeRenderer&&typeof globeRenderer.setPixelRatio==='function'){
-    const mobileGlobe=window.matchMedia('(max-width:700px)').matches;
-    globeRenderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobileGlobe?1.5:1.85));
+    // Retina iPads can report desktop-sized viewports. Use input capability,
+    // not width alone, to keep WebGL rendering within a stable touch-device budget.
+    const touchFirstGlobe=window.matchMedia('(pointer: coarse)').matches||window.matchMedia('(max-width:700px)').matches;
+    globeRenderer.setPixelRatio(Math.min(window.devicePixelRatio||1,touchFirstGlobe?1.5:1.85));
   }
   const globeCanvas=globeRenderer&&globeRenderer.domElement?globeRenderer.domElement:globeEl.querySelector('canvas');
   if(globeCanvas){
@@ -5355,10 +5360,12 @@ function refreshGlobePins(data){
  // Marker angular size contracts as the camera approaches the surface.
  // Keep a small non-zero hit target at close range, while retaining readable
  // markers in the global view. Cluster badges follow the same zoom scale.
- const zoomScale=Math.max(0.12,Math.min(1,altitude/2.5));
+ const zoomScale=Math.max(0.16,Math.min(1,altitude/2.5));
+ // Preserve a practical minimum selectable marker size at close zoom levels.
+ // This is deliberately a small floor so the recent zoom-based visual scaling remains intact.
  globe.pointRadius(p=>p&&p.isCluster
    ?Math.min(1.9,(1.55+Math.log2(p.members.length+1)*.2)*zoomScale)
-   :Math.max(0.12,1.25*zoomScale));
+   :Math.max(0.2,1.25*zoomScale));
  globe.pointColor(p=>{if(p&&p.isCluster)return '#f2d17a';const status=String(p.investigationStatus||"");if(status==="Unidentified"||status==="Under investigation"||status==="Disputed")return "#ffb45c";const c=String(p.cat||"").toLowerCase();if(c.includes("ufo")||c.includes("extraterrestrial")||c.includes("uap"))return "#b69cff";if(c.includes("military")||c.includes("restricted")||c.includes("nuclear"))return "#ff806f";if(c.includes("natural")||c.includes("geological")||c.includes("geography"))return "#70d6a5";if(c.includes("structure")||c.includes("archaeolog")||c.includes("historical"))return "#f0c66e";if(c.includes("satellite")||c.includes("imagery")||c.includes("optical"))return "#70c9f0";return "#83e3d0"});globe.pointsData(clustered);
  // Native WebGL picking is retained; no transparent HTML overlays intercept touch.
  globe.htmlElementsData([...(randomLocationMarker?[randomLocationMarker]:[]),...(selectedSurpriseMarker?[selectedSurpriseMarker]:[])]);
