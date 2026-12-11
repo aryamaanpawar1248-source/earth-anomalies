@@ -238,7 +238,190 @@ html[data-palette="gold"][data-theme="light"]{--accent:#8b6810;--gold:#8b6810}
 .archive-tools select{min-height:46px}
 
 .search-match-reason{margin-top:9px;color:var(--accent);font-size:10px;line-height:1.45;letter-spacing:.025em}.archive-card .search-match-reason{margin:0 0 12px;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--panel2)}
- .active-filter-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:10px 0 4px;color:var(--muted);font-size:11px}.active-filter-bar button[hidden]{display:none}.toolbar select{min-width:0}@media(max-width:760px){.toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar input{grid-column:1/-1}}@media(max-width:480px){.toolbar{grid-template-columns:minmax(0,1fr)}.toolbar input{grid-column:auto}}</style>
+ .active-filter-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:10px 0 4px;color:var(--muted);font-size:11px}.active-filter-bar button[hidden]{display:none}.toolbar select{min-width:0}@media(max-width:760px){.toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar input{grid-column:1/-1}}@media(max-width:480px){.toolbar{grid-template-columns:minmax(0,1fr)}.toolbar input{grid-column:auto}}
+
+/* Phase 1 — visual identity: satellite intelligence / scientific atlas */
+:root{
+ --bg:#070c12;
+ --panel:#0e1822;
+ --panel2:#142331;
+ --line:#263846;
+ --muted:#91a4b2;
+ --text:#eaf2f7;
+ --accent:#78c9e8;
+ --gold:#d8b879;
+}
+body{
+ background:
+  radial-gradient(ellipse at 50% -24%,#17364b 0,transparent 47%),
+  radial-gradient(ellipse at 100% 38%,#102536 0,transparent 38%),
+  var(--bg);
+ letter-spacing:.006em;
+}
+::selection{background:color-mix(in srgb,var(--accent) 32%,transparent);color:var(--text)}
+.top{
+ background:rgba(6,12,19,.88);
+ border-bottom-color:#314453;
+ box-shadow:0 8px 28px #0003;
+}
+.brand{letter-spacing:.17em;font-size:13px}
+.brand b{color:var(--accent)}
+.nav-tagline{font-size:9px;letter-spacing:.17em;color:#8197a6}
+.main-nav{gap:7px}
+.nav-view{
+ border:1px solid transparent;
+ border-radius:7px;
+ letter-spacing:.12em;
+ font-size:10px;
+ transition:background .18s ease,border-color .18s ease,color .18s ease;
+}
+.nav-view.active,.nav-view:hover{
+ background:#142838;
+ border-color:#36566b;
+ color:#a9e2f4;
+}
+.hero{padding-top:68px;gap:34px}
+.eyebrow,.history-kicker{letter-spacing:.24em;color:var(--accent)}
+.hero h1{font-weight:760;letter-spacing:-.06em}
+.hero p{color:#aebfca;line-height:1.75}
+.hero-note{
+ border-color:#344b5b;
+ background:linear-gradient(145deg,rgba(22,43,58,.96),rgba(10,20,30,.96));
+ border-radius:10px;
+ box-shadow:0 18px 42px #0003,inset 0 1px #ffffff0b;
+}
+.hero-note strong{color:var(--gold);letter-spacing:.15em;font-size:10px}
+.section-head{margin-top:32px}
+.section-head h2{font-weight:700;letter-spacing:-.025em}
+.section-head span{letter-spacing:.035em}
+.toolbar input,.toolbar select{
+ border-color:#304556;
+ background:linear-gradient(180deg,#111f2b,#0c1721);
+ border-radius:7px;
+ min-height:46px;
+ box-shadow:inset 0 1px #ffffff08;
+ transition:border-color .18s ease,box-shadow .18s ease;
+}
+.toolbar input:focus,.toolbar select:focus,
+.archive-tools input:focus,.archive-tools select:focus{
+ outline:none;
+ border-color:var(--accent);
+ box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 17%,transparent);
+}
+.chip{
+ background:#101d28;
+ border-color:#2a3d4c;
+ color:#b5c5d0;
+ transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease;
+}
+.chip.active,.chip:hover{
+ background:#142b3a;
+ border-color:color-mix(in srgb,var(--accent) 65%,#365064);
+ color:#bcecff;
+}
+.globe-shell{
+ border-color:#344b5d;
+ border-radius:10px;
+ background:
+  radial-gradient(ellipse at 50% 48%,#142d40 0,#0b1723 56%,#070d14 100%);
+ box-shadow:0 22px 54px #0005,inset 0 1px #ffffff0b;
+}
+#globeInfo{
+ border-color:#30495b;
+ background:linear-gradient(145deg,#122433,#0b151f);
+ box-shadow:0 14px 34px #0003,inset 0 1px #ffffff08;
+}
+.card,.archive-card{
+ border-color:#2b4050;
+ background:linear-gradient(155deg,#111f2b,#0b151f);
+ box-shadow:0 10px 28px #0002,inset 0 1px #ffffff08;
+ transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.card:hover,.archive-card:hover{
+ border-color:#52758a;
+ box-shadow:0 16px 34px #0004,0 0 0 1px #78c9e81a;
+}
+.card h3,.archive-card h3{letter-spacing:-.018em}
+.disclaimer{
+ border-color:#314656;
+ background:linear-gradient(145deg,#111f2b,#0b151f);
+}
+.history-section{
+ border-color:#2d4353;
+ background:linear-gradient(145deg,#101e2a,#0a141e);
+ box-shadow:0 12px 30px #0002;
+}
+.globe-controls{
+ border-color:#3b5669;
+ background:#08131ee8;
+ box-shadow:0 8px 22px #0004;
+}
+.globe-controls button{
+ border-color:#3a5365;
+ background:#142635;
+}
+.theme-studio-panel{
+ border-color:#344b5b;
+ background:#101d29;
+ box-shadow:0 18px 42px #0007;
+}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
+ outline:2px solid var(--accent);
+ outline-offset:3px;
+}
+@media(hover:hover){
+ .card:hover,.archive-card:hover{transform:translateY(-3px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .card,.archive-card,.chip,.nav-view,.toolbar input,.toolbar select{transition:none!important}
+}
+html[data-theme="light"] body{
+ background:
+  radial-gradient(ellipse at 50% -24%,#dceaf0 0,transparent 48%),
+  radial-gradient(ellipse at 100% 38%,#e7eff3 0,transparent 38%),
+  var(--bg);
+}
+html[data-theme="light"] .top{
+ background:rgba(246,250,252,.92);
+ border-bottom-color:#d3e0e7;
+}
+html[data-theme="light"] .nav-view.active,
+html[data-theme="light"] .nav-view:hover{
+ background:#e6f0f5;border-color:#c5d9e4;color:#245d78;
+}
+html[data-theme="light"] .hero-note{
+ border-color:#cbdce5;
+ background:linear-gradient(145deg,#fff,#edf4f7);
+}
+html[data-theme="light"] .hero p{color:#526873}
+html[data-theme="light"] .toolbar input,
+html[data-theme="light"] .toolbar select{
+ background:linear-gradient(180deg,#fff,#f5f9fb);
+ border-color:#cbd9e1;
+}
+html[data-theme="light"] .chip{background:#fff;border-color:#d0dce3;color:#526773}
+html[data-theme="light"] .chip.active,
+html[data-theme="light"] .chip:hover{background:#e9f3f8;border-color:#8db8ce;color:#245d78}
+html[data-theme="light"] .card,
+html[data-theme="light"] .archive-card,
+html[data-theme="light"] .disclaimer,
+html[data-theme="light"] .history-section{
+ background:linear-gradient(155deg,#fff,#f3f7f9);
+ border-color:#d2dfe6;
+ box-shadow:0 8px 22px #233b4a0b;
+}
+html[data-theme="light"] #globeInfo{
+ background:linear-gradient(145deg,#f5fafc,#eaf2f6);
+ border-color:#c8dbe5;
+}
+html[data-theme="light"] .theme-studio-panel{background:#fff;border-color:#d2dfe6}
+@media(max-width:560px){
+ .hero{padding-top:38px;gap:20px}
+ .nav-tagline{letter-spacing:.12em}
+ .section-head{margin-top:26px}
+}
+
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap nav"><div class="brand-group"><div class="brand">EARTH <b>ANOMALIES</b></div><div class="theme-controls"><button class="theme-toggle theme-icon-only" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☼</span></button><div class="theme-studio"><button class="theme-studio-trigger" id="themeStudioToggle" type="button" aria-label="Open theme options" aria-expanded="false" aria-controls="themeStudioPanel">◉</button><div class="theme-studio-panel" id="themeStudioPanel" hidden><div class="theme-studio-title">CHOOSE A COLOUR THEME</div><button class="theme-choice" type="button" data-palette="aurora" aria-pressed="true"><span class="theme-swatch"><i style="background:#72e0c0"></i><i style="background:#e5b96b"></i><i style="background:#17252d"></i></span>Aurora <span class="theme-check">✓</span></button><button class="theme-choice" type="button" data-palette="ocean" aria-pressed="false"><span class="theme-swatch"><i style="background:#62b8f2"></i><i style="background:#e8bd72"></i><i style="background:#17252d"></i></span>Ocean <span class="theme-check"></span></button><button class="theme-choice" type="button" data-palette="ember" aria-pressed="false"><span class="theme-swatch"><i style="background:#f2a45e"></i><i style="background:#f4cf79"></i><i style="background:#17252d"></i></span>Ember <span class="theme-check"></span></button><button class="theme-choice" type="button" data-palette="violet" aria-pressed="false"><span class="theme-swatch"><i style="background:#b69aff"></i><i style="background:#e5b4f2"></i><i style="background:#17252d"></i></span>Violet <span class="theme-check"></span></button><button class="theme-choice" type="button" data-palette="crimson" aria-pressed="false"><span class="theme-swatch"><i style="background:#f07887"></i><i style="background:#f3bd79"></i><i style="background:#17252d"></i></span>Crimson <span class="theme-check"></span></button>
