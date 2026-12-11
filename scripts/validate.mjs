@@ -51,7 +51,13 @@ pass('All ' + places.length + ' discoveries have unique IDs, required fields and
 for (const id of ['globeNav', 'archiveNav', 'savedNav', 'submitNav', 'globe', 'archiveView', 'submitView', 'communitySubmissionForm', 'historyTrack', 'globeInfo']) {
   assert.ok(idSet.has(id), 'Required interface element is missing: ' + id);
 }
-assert.match(html, /\.onPointClick\(p=>showDiscovery\(p\)\)/, 'Native globe point selection handler is missing');
+assert.match(html, /\.onPointClick\(p=>\{if\(p&&p\.isCluster\)\{showDiscoveryCluster\(p\);return\}showDiscovery\(p\)\}\)/, 'Native globe point selection and cluster handler is missing');
+assert.match(html, /function clusterDiscoveries\(data,altitude\)/, 'Zoom-aware discovery clustering is missing');
+assert.match(html, /function openEvidenceViewer\(img\)/, 'Immersive evidence viewer is missing');
+assert.match(html, /function nearbyInvestigations\(place\)/, 'Nearby discovery lookup is missing');
+assert.match(html, /function relatedInvestigations\(place\)/, 'Related investigation lookup is missing');
+assert.ok(html.includes('data-archive-collection="recent"') && html.includes('data-archive-collection="unresolved"'), 'Archive discovery collections are missing');
+assert.ok(html.includes('id="archiveSort"'), 'Archive sorting control is missing');
 assert.match(html, /globeControls\.touches\.ONE=0;globeControls\.touches\.TWO=2/, 'Touch gesture mapping is missing');
 assert.match(html, /\.htmlElementsData\(\[\]\)/, 'Ordinary discovery pins should not use overlay hit targets');
 assert.match(html, /globe-shell::after/, 'Orbital starfield layer is missing');
