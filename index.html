@@ -4907,7 +4907,7 @@ function switchMainView(view){
   submitView.hidden=next!=='submit';
   if(next==='saved')clearArchiveFilters(true);
   globeView.hidden=next!=='globe';
-  archiveView.hidden=next==='globe';
+  archiveView.hidden=!(next==='archive'||next==='saved');
   globeNav.classList.toggle('active',next==='globe');
   archiveNav.classList.toggle('active',next==='archive');
   savedNav.classList.toggle('active',next==='saved');
