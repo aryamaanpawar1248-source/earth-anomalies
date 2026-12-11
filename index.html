@@ -680,6 +680,20 @@ html[data-theme="light"] .globe-shell{background-image:radial-gradient(ellipse a
 .music-panel button:focus-visible,.music-panel select:focus-visible,.music-panel input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:560px){.music-menu-trigger.theme-icon-only{width:34px;height:34px;min-width:34px;min-height:34px;flex-basis:34px}.music-panel{right:-2px}}
 @media(prefers-reduced-motion:reduce){.music-panel{animation:none}.music-menu-trigger,.music-play-button{transition:none}}
+
+/* Investigation viewer and archive enhancements */
+.evidence-viewer{position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(2,7,11,.95);backdrop-filter:blur(12px)}
+.evidence-viewer.is-open{display:flex}.evidence-viewer-dialog{width:min(1200px,100%);max-height:95vh;display:flex;flex-direction:column;background:#0c151c;border:1px solid #35504d;border-radius:14px;overflow:hidden}
+.evidence-viewer-head,.evidence-viewer-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 15px;border-bottom:1px solid #263640}.evidence-viewer-foot{border-top:1px solid #263640;border-bottom:0;flex-wrap:wrap;color:#a9bac0;font-size:12px}
+.evidence-viewer-stage{min-height:180px;display:grid;grid-template-columns:1fr;place-items:center;overflow:auto;padding:12px;background:#050a0e}.evidence-viewer-stage img{max-width:100%;max-height:68vh;object-fit:contain;transform-origin:center}
+.evidence-viewer-stage.compare{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.evidence-viewer-stage.compare img{max-height:62vh}
+.evidence-viewer button,.archive-collection,.archive-sort{border:1px solid #40545d;border-radius:8px;background:#14232b;color:#eaf2f3;padding:8px 11px;cursor:pointer}.evidence-viewer button:hover,.archive-collection:hover{border-color:var(--accent);color:var(--accent)}
+.evidence-viewer-tools{display:flex;gap:6px;flex-wrap:wrap}.visual-support-item img,.info-photo img{cursor:zoom-in}
+.case-related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:9px;margin-top:12px}.case-related-card{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--panel);color:var(--text);cursor:pointer}.case-related-card strong{display:block;margin-bottom:4px}.case-related-card small,.case-related-note{color:var(--muted)}.case-related-note{font-size:11px}
+.archive-collections{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px}.archive-collection{border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.06em}.archive-collection[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:rgba(114,224,192,.08)}
+.archive-card{transition:transform .18s ease,border-color .18s ease}.archive-card:hover{transform:translateY(-3px);border-color:#52716d}
+@media(max-width:650px){.evidence-viewer{padding:7px}.evidence-viewer-dialog{max-height:97vh}.evidence-viewer-stage img{max-height:60vh}.evidence-viewer-stage.compare{grid-template-columns:1fr}.evidence-viewer-stage.compare img{max-height:38vh}}
+@media(prefers-reduced-motion:reduce){.archive-card{transition:none}.archive-card:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -732,7 +746,7 @@ html[data-theme="light"] .globe-shell{background-image:radial-gradient(ellipse a
 <div class="section-head" id="discoveryHeading"><h2>Discovery index</h2><span id="resultCount">103 records</span></div><p class="index-intro">Browse the archive, search coordinates and locations, and narrow discoveries by category, country or investigation status.</p><div class="grid" id="cards"></div>
 <div class="disclaimer"><strong>Evidence protocol:</strong> Every new find starts as <strong>Unidentified</strong>. It remains that way until reliable evidence supports a change. “Under investigation” means the lead is being checked; “Partially identified” means a plausible explanation exists but is not conclusive; “Explained” and “Identified” require credible supporting evidence; “Disputed” means credible interpretations conflict; “Imagery artefact” is used only when an imaging or processing effect is established. We do not infer paranormal, extraterrestrial or artificial origins from appearance alone. Community posts and videos are leads, not proof. Coordinates are approximate map pins.</div>
 </div>
-<section id="archiveView" class="archive-view" hidden aria-labelledby="archiveTitle"><div class="archive-heading"><div><div class="eyebrow">THE DISCOVERY REGISTER</div><h1 id="archiveTitle">Discovery <span>Archive</span></h1><p>Search and investigate every documented location in the atlas. Each record links to its existing investigation dossier and globe position.</p></div><div class="archive-total"><strong id="archiveTotal">0</strong><span>DOCUMENTED RECORDS</span></div></div><div class="archive-filter-heading"><strong>REFINE YOUR SEARCH</strong><span>Use the dropdowns to narrow discoveries by type, location and investigation status.</span></div><div class="archive-tools"><input id="archiveSearch" type="search" list="anomalySearchSuggestions" placeholder="Search clues or paste coordinates (lat, lon)…" aria-label="Search all anomaly records" autocomplete="off"><select id="archiveCategory" aria-label="Filter by category"><option value="">All categories</option></select><select id="archiveCountry" aria-label="Filter by country"><option value="">All countries</option></select><select id="archiveContinent" aria-label="Filter by continent"><option value="">All continents</option><option>Africa</option><option>Asia</option><option>Europe</option><option>North America</option><option>South America</option><option>Oceania</option><option>Antarctica</option></select><select id="archiveHemisphere" aria-label="Filter by coordinate hemisphere"><option value="">All coordinate regions</option><option value="north">Northern hemisphere</option><option value="south">Southern hemisphere</option><option value="east">Eastern hemisphere</option><option value="west">Western hemisphere</option></select><select id="archiveStatus" aria-label="Filter by investigation status"><option value="">All statuses</option></select><select id="archiveEnvironment" aria-label="Filter by environment"><option value="">All environments</option><option value="land">Land</option><option value="coastal">Coastal / surface water</option><option value="underwater">Underwater</option><option value="unknown">Unclassified</option></select><select id="archiveEvidence" aria-label="Filter by evidence availability"><option value="">Any evidence availability</option><option value="documented">Documented source / evidence</option><option value="imagery">Location imagery</option><option value="both">Both documentation and imagery</option><option value="neither">Neither recorded</option></select><p class="archive-filter-note">Combine filters to narrow results. Coordinate-region filters use each record’s stored latitude and longitude.</p><div class="archive-active-summary" id="archiveActiveFilterSummary" aria-live="polite"><strong>ACTIVE SEARCH</strong><span>No active filters</span></div></div><div class="archive-results-line"><span id="archiveResultCount">Showing all discoveries</span><button type="button" id="archiveClear" class="archive-clear">CLEAR FILTERS</button></div><div class="archive-grid" id="archiveCards"></div><p class="archive-note">Assigned photographs are shown where available. Entries without a verified photograph now use coordinate-based satellite imagery, clearly labelled as a satellite view rather than a ground photograph.</p></section>
+<section id="archiveView" class="archive-view" hidden aria-labelledby="archiveTitle"><div class="archive-heading"><div><div class="eyebrow">THE DISCOVERY REGISTER</div><h1 id="archiveTitle">Discovery <span>Archive</span></h1><p>Search and investigate every documented location in the atlas. Each record links to its existing investigation dossier and globe position.</p></div><div class="archive-total"><strong id="archiveTotal">0</strong><span>DOCUMENTED RECORDS</span></div></div><div class="archive-filter-heading"><strong>REFINE YOUR SEARCH</strong><span>Use the dropdowns to narrow discoveries by type, location and investigation status.</span></div><div class="archive-collections" role="group" aria-label="Archive collections"><button type="button" class="archive-collection" data-archive-collection="all" aria-pressed="true">ALL DISCOVERIES</button><button type="button" class="archive-collection" data-archive-collection="recent" aria-pressed="false">NEWLY ADDED</button><button type="button" class="archive-collection" data-archive-collection="unresolved" aria-pressed="false">UNRESOLVED MYSTERIES</button></div><div class="archive-tools"><input id="archiveSearch" type="search" list="anomalySearchSuggestions" placeholder="Search clues or paste coordinates (lat, lon)…" aria-label="Search all anomaly records" autocomplete="off"><select id="archiveCategory" aria-label="Filter by category"><option value="">All categories</option></select><select id="archiveCountry" aria-label="Filter by country"><option value="">All countries</option></select><select id="archiveContinent" aria-label="Filter by continent"><option value="">All continents</option><option>Africa</option><option>Asia</option><option>Europe</option><option>North America</option><option>South America</option><option>Oceania</option><option>Antarctica</option></select><select id="archiveHemisphere" aria-label="Filter by coordinate hemisphere"><option value="">All coordinate regions</option><option value="north">Northern hemisphere</option><option value="south">Southern hemisphere</option><option value="east">Eastern hemisphere</option><option value="west">Western hemisphere</option></select><select id="archiveStatus" aria-label="Filter by investigation status"><option value="">All statuses</option></select><select id="archiveEnvironment" aria-label="Filter by environment"><option value="">All environments</option><option value="land">Land</option><option value="coastal">Coastal / surface water</option><option value="underwater">Underwater</option><option value="unknown">Unclassified</option></select><select id="archiveEvidence" aria-label="Filter by evidence availability"><option value="">Any evidence availability</option><option value="documented">Documented source / evidence</option><option value="imagery">Location imagery</option><option value="both">Both documentation and imagery</option><option value="neither">Neither recorded</option></select><p class="archive-filter-note">Combine filters to narrow results. Coordinate-region filters use each record’s stored latitude and longitude.</p><div class="archive-active-summary" id="archiveActiveFilterSummary" aria-live="polite"><strong>ACTIVE SEARCH</strong><span>No active filters</span></div></div><div class="archive-results-line"><span id="archiveResultCount">Showing all discoveries</span><select id="archiveSort" class="archive-sort" aria-label="Sort archive discoveries"><option value="relevance">Sort: Relevance / default</option><option value="newest">Recently added first</option><option value="oldest">Oldest catalogue entries</option><option value="name">Name A to Z</option><option value="country">Country A to Z</option></select><button type="button" id="archiveClear" class="archive-clear">CLEAR FILTERS</button></div><div class="archive-grid" id="archiveCards"></div><p class="archive-note">Assigned photographs are shown where available. Entries without a verified photograph now use coordinate-based satellite imagery, clearly labelled as a satellite view rather than a ground photograph.</p></section>
 <section id="submitView" class="submit-view" hidden aria-labelledby="submitTitle">
 <div class="submit-heading"><div class="eyebrow">COMMUNITY FIELD NOTES</div><h1 id="submitTitle">Submit a <span>Discovery</span></h1><p>Found something unusual on satellite imagery? Send the location and supporting evidence for review. Submissions are research leads, not confirmed anomalies.</p></div>
 <div class="submit-policy"><strong>REVIEW BEFORE PUBLICATION</strong><p>Every submission enters the project review queue. It will not appear in the atlas automatically. Coordinates, sources, imagery context and plausible explanations are checked before publication.</p></div>
@@ -4594,6 +4608,17 @@ function renderLandingOverview(){
   });
  }
 }
+function distanceKm(a,b){
+ const rad=v=>Number(v)*Math.PI/180,lat1=rad(a.lat),lat2=rad(b.lat),dl=lat2-lat1,dn=rad(Number(b.lon)-Number(a.lon)),h=Math.sin(dl/2)**2+Math.cos(lat1)*Math.cos(lat2)*Math.sin(dn/2)**2;return 6371*2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h));
+}
+function nearbyInvestigations(place){return places.filter(p=>String(p.id)!==String(place.id)).map(p=>({place:p,distance:distanceKm(place,p)})).filter(x=>x.distance<=1800).sort((a,b)=>a.distance-b.distance).slice(0,4)}
+function relatedInvestigations(place){const same=places.filter(p=>String(p.id)!==String(place.id)&&p.cat===place.cat);const local=same.filter(p=>p.country===place.country);return (local.length?local:same).slice(0,4)}
+function dossierConnectionsMarkup(place){
+ const nearby=nearbyInvestigations(place),related=relatedInvestigations(place);
+ const nearbyHtml=nearby.length?nearby.map(x=>'<button type="button" class="case-related-card" data-related-id="'+x.place.id+'"><strong>'+String(x.place.name).replace(/[&<>"]/g,'')+'</strong><small>'+String(x.place.country||'')+' · '+Math.round(x.distance)+' km away</small></button>').join(''):'<p class="case-related-note">No other catalogued discovery is within 1,800 km.</p>';
+ const relatedHtml=related.length?related.map(p=>'<button type="button" class="case-related-card" data-related-id="'+p.id+'"><strong>'+String(p.name).replace(/[&<>"]/g,'')+'</strong><small>'+String(p.country||'')+' · '+String(p.cat||'')+'</small></button>').join(''):'<p class="case-related-note">No other discovery currently shares this category.</p>';
+ return '<section class="casefile-section" id="case-nearby"><div class="casefile-section-head"><span>05 / GEOGRAPHY</span><h4>Nearby anomalies</h4></div><p class="case-related-note">Straight-line distance between catalogue coordinates. Proximity does not imply a connection.</p><div class="case-related-grid">'+nearbyHtml+'</div></section><section class="casefile-section" id="case-connections"><div class="casefile-section-head"><span>06 / CROSS-REFERENCE</span><h4>Related investigations</h4></div><p class="case-related-note">Shared category or region only; this is not evidence of a documented causal or historical connection.</p><div class="case-related-grid">'+relatedHtml+'</div></section>';
+}
 function showDiscovery(p,options={}){
   const panel=document.getElementById('globeInfo');
   try{
@@ -4637,7 +4662,7 @@ const primarySourceMarkup=primarySource?'<a class="photo-source" href="'+escapeE
 const primaryImageFigure='<figure class="info-photo" aria-label="Primary imagery for '+escapeEvidenceHTML(p.name)+'"><img src="'+escapeEvidenceHTML(primaryImage)+'" data-satellite-fallback="'+escapeEvidenceHTML(satelliteFallback)+'" alt="'+primaryAlt+'" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption><span class="photo-credit">'+primaryCredit+'</span><span class="photo-caption">'+escapeEvidenceHTML(p.photoCaption||'Primary visual reference for this discovery.')+'</span>'+primarySourceMarkup+'</figcaption></figure>';
 const sourceVerification='<section class="source-verification" id="case-sources"><div class="visual-evidence-title">SOURCE REGISTER · '+allEvidenceSources.length+' REFERENCE'+(allEvidenceSources.length===1?'':'S')+'</div><div class="evidence-source-list">'+(evidenceSources||'<div class="evidence-empty">No external references have been attached to this case yet. Source verification is pending.</div>')+'</div><p class="source-type-note">Labels describe the type of source, not a reliability score. Each reference should be assessed on its own evidence.</p></section>';
 
-    panel.innerHTML=`<div class="casefile-hero"><div class="casefile-overline"><span>EARTH ANOMALIES · FIELD RECORD</span><span>CASE ${String(p.id??"—").padStart(3,"0")}</span></div><div class="casefile-heading"><div><div class="info-kicker">${p.cat||"Uncategorised"}</div><h3>${p.name}</h3><div class="info-place">${p.country} · ${Number(p.lat).toFixed(5)}, ${Number(p.lon).toFixed(5)}</div></div><span class="casefile-status" data-state="${assessmentStatus}">${assessmentStatus}</span></div><p class="casefile-summary">${p.desc||"No summary has been recorded for this discovery."}</p><nav class="casefile-index" aria-label="Dossier sections"><a href="#case-assessment">Assessment</a><a href="#case-history">History</a><a href="#historySection">Timeline</a><a href="#case-imagery">Imagery</a><a href="#case-explanation">Explanation</a><a href="#case-claims">Uncertainty</a><a href="#case-sources">Sources</a></nav></div><div class="dossier-bookmark-row"><button type="button" class="bookmark-button" id="dossierBookmark" data-bookmark-id="${p.id}" aria-pressed="${isBookmarked(p)}">${isBookmarked(p)?"★ SAVED":"☆ SAVE DISCOVERY"}</button></div>${primaryImageFigure}<div class="dossier" id="case-assessment"><div class="dossier-head"><span class="dossier-kicker">INVESTIGATION ASSESSMENT</span><span class="dossier-id">${sourceCount} REFERENCE${sourceCount===1?"":"S"} ON RECORD</span></div><div class="dossier-grid"><div class="dossier-cell"><strong>Current assessment · ${assessmentStatus}</strong><p>${dossierStatus}</p></div><div class="dossier-cell"><strong>Evidence on record</strong><p>${dossierEvidence}</p></div><div class="dossier-cell"><strong>Alternative explanations & uncertainty</strong><p>${dossierAlternatives}</p></div><div class="dossier-cell"><strong>Source audit · ${sourceCount} reference${sourceCount===1?"":"s"}</strong><p>${dossierAssessment}</p></div></div>${visualEvidence}${sourceVerification}</div><div class="casefile-fact"><span>FIELD NOTE</span><p>${p.fact||missing}</p></div><section class="casefile-section" id="case-history"><div class="casefile-section-head"><span>01 / CONTEXT</span><h4>History & background</h4></div><p>${research.history||missing}</p></section><section class="casefile-section" id="case-imagery"><div class="casefile-section-head"><span>02 / REMOTE SENSING</span><h4>What the imagery reveals</h4></div><p>${research.satellite||research.evidence||missing}</p></section><section class="casefile-section" id="case-explanation"><div class="casefile-section-head"><span>03 / INTERPRETATION</span><h4>What explains it?</h4></div><p>${research.explanation||research.alternatives||missing}</p></section><section class="casefile-section" id="case-claims"><div class="casefile-section-head"><span>04 / OPEN QUESTIONS</span><h4>Claims, mysteries & uncertainty</h4></div><p>${research.claims||research.alternatives||missing}</p></section><div class="info-links"><a href="${earth(p)}" target="_blank" rel="noopener">OPEN IN GOOGLE EARTH ↗</a>${p.source?`<a href="${p.source}" target="_blank" rel="noopener">${p.sourceLabel||'EXISTING SOURCE'} ↗</a>`:''}${sources}</div>${!p.research?'<p class="info-pending">This discovery is awaiting its full research profile.</p>':''}`;
+    panel.innerHTML=`<div class="casefile-hero"><div class="casefile-overline"><span>EARTH ANOMALIES · FIELD RECORD</span><span>CASE ${String(p.id??"—").padStart(3,"0")}</span></div><div class="casefile-heading"><div><div class="info-kicker">${p.cat||"Uncategorised"}</div><h3>${p.name}</h3><div class="info-place">${p.country} · ${Number(p.lat).toFixed(5)}, ${Number(p.lon).toFixed(5)}</div></div><span class="casefile-status" data-state="${assessmentStatus}">${assessmentStatus}</span></div><p class="casefile-summary">${p.desc||"No summary has been recorded for this discovery."}</p><nav class="casefile-index" aria-label="Dossier sections"><a href="#case-assessment">Assessment</a><a href="#case-history">History</a><a href="#historySection">Timeline</a><a href="#case-imagery">Imagery</a><a href="#case-explanation">Explanation</a><a href="#case-claims">Uncertainty</a><a href="#case-sources">Sources</a><a href="#case-nearby">Nearby</a><a href="#case-connections">Related</a></nav></div><div class="dossier-bookmark-row"><button type="button" class="bookmark-button" id="dossierBookmark" data-bookmark-id="${p.id}" aria-pressed="${isBookmarked(p)}">${isBookmarked(p)?"★ SAVED":"☆ SAVE DISCOVERY"}</button></div>${primaryImageFigure}<div class="dossier" id="case-assessment"><div class="dossier-head"><span class="dossier-kicker">INVESTIGATION ASSESSMENT</span><span class="dossier-id">${sourceCount} REFERENCE${sourceCount===1?"":"S"} ON RECORD</span></div><div class="dossier-grid"><div class="dossier-cell"><strong>Current assessment · ${assessmentStatus}</strong><p>${dossierStatus}</p></div><div class="dossier-cell"><strong>Evidence on record</strong><p>${dossierEvidence}</p></div><div class="dossier-cell"><strong>Alternative explanations & uncertainty</strong><p>${dossierAlternatives}</p></div><div class="dossier-cell"><strong>Source audit · ${sourceCount} reference${sourceCount===1?"":"s"}</strong><p>${dossierAssessment}</p></div></div>${visualEvidence}${sourceVerification}</div><div class="casefile-fact"><span>FIELD NOTE</span><p>${p.fact||missing}</p></div><section class="casefile-section" id="case-history"><div class="casefile-section-head"><span>01 / CONTEXT</span><h4>History & background</h4></div><p>${research.history||missing}</p></section><section class="casefile-section" id="case-imagery"><div class="casefile-section-head"><span>02 / REMOTE SENSING</span><h4>What the imagery reveals</h4></div><p>${research.satellite||research.evidence||missing}</p></section><section class="casefile-section" id="case-explanation"><div class="casefile-section-head"><span>03 / INTERPRETATION</span><h4>What explains it?</h4></div><p>${research.explanation||research.alternatives||missing}</p></section><section class="casefile-section" id="case-claims"><div class="casefile-section-head"><span>04 / OPEN QUESTIONS</span><h4>Claims, mysteries & uncertainty</h4></div><p>${research.claims||research.alternatives||missing}</p></section><div class="info-links"><a href="${earth(p)}" target="_blank" rel="noopener">OPEN IN GOOGLE EARTH ↗</a>${p.source?`<a href="${p.source}" target="_blank" rel="noopener">${p.sourceLabel||'EXISTING SOURCE'} ↗</a>`:''}${sources}</div>${dossierConnectionsMarkup(p)}${!p.research?'<p class="info-pending">This discovery is awaiting its full research profile.</p>':''}`;
     const dossierBookmark=document.getElementById("dossierBookmark");if(dossierBookmark){dossierBookmark.classList.toggle("is-saved",isBookmarked(p));dossierBookmark.addEventListener("click",()=>toggleBookmark(p))}
     try{renderHistoryTimeline(p)}catch(error){console.warn('Discovery timeline could not render; the dossier remains available:',error)}
     try{recordRecentlyOpened(p)}catch(error){console.warn('Recent discovery list could not update:',error)}
@@ -4673,6 +4698,10 @@ const sourceVerification='<section class="source-verification" id="case-sources"
       }
     },{once:false});
 
+    if(!panel.dataset.relatedBound){
+      panel.dataset.relatedBound='true';
+      panel.addEventListener('click',event=>{const button=event.target.closest('[data-related-id]');if(!button||!panel.contains(button))return;const next=places.find(item=>String(item.id)===button.dataset.relatedId);if(next)showDiscovery(next)});
+    }
     if(!panel.dataset.sectionScrollBound){
       panel.dataset.sectionScrollBound='true';
       panel.addEventListener('click',event=>{
@@ -4744,7 +4773,7 @@ try{
     .pointColor(p=>{const status=String(p.investigationStatus||"");if(status==="Unidentified"||status==="Under investigation"||status==="Disputed")return "#ffb45c";const c=String(p.cat||"").toLowerCase();if(c.includes("ufo")||c.includes("extraterrestrial")||c.includes("uap"))return "#b69cff";if(c.includes("military")||c.includes("restricted")||c.includes("nuclear"))return "#ff806f";if(c.includes("natural")||c.includes("geological")||c.includes("geography"))return "#70d6a5";if(c.includes("structure")||c.includes("archaeolog")||c.includes("historical"))return "#f0c66e";if(c.includes("satellite")||c.includes("imagery")||c.includes("optical"))return "#70c9f0";return "#83e3d0"})
     .pointResolution(16)
     .pointsMerge(false)
-    .onPointClick(p=>showDiscovery(p))
+    .onPointClick(p=>{if(p&&p.isCluster){showDiscoveryCluster(p);return}showDiscovery(p)})
     .labelsData([])
     .labelLat(d=>d.lat)
     .labelLng(d=>d.lng)
@@ -4884,11 +4913,11 @@ if(globe){
       if(!force&&tier===activeLabelTier)return;
       activeLabelTier=tier;
       const visible=tier===0
-        ? countryLabels.filter(d=>['United States of America','United States','Canada','Brazil','Russia','China','India','Australia','Argentina','Mexico','Kazakhstan','Algeria','Saudi Arabia','Indonesia','Greenland','Democratic Republic of the Congo'].includes(d.name))
+        ? countryLabels.filter(d=>['United States of America','United States','Canada','Brazil','Russia','China','India','Australia','Argentina','Mexico','Kazakhstan','Algeria','Saudi Arabia','Indonesia','Greenland','Democratic Republic of the Congo','Japan','United Kingdom','France','Germany','South Africa','Egypt'].includes(d.name))
         : tier===1
           ? countryLabels
           : tier===2
-            ? countryLabels.filter(d=>d.name.length<19).concat(regionalLabels.filter(d=>d.kind==='state'))
+            ? countryLabels.filter(d=>d.name.length<22).concat(regionalLabels.filter(d=>d.kind==='state'||d.kind==='region'))
             : regionalLabels;
       globe.labelsData(visible);
     }
@@ -5270,17 +5299,26 @@ function updateMainFilterSummary(){
  document.getElementById('mainFilterSummary').textContent=active.length?active.length+' active filter'+(active.length===1?'':'s')+' · '+active.join(' / '):'No filters active';
  document.getElementById('mainClearFilters').hidden=!active.length;
 }
+function clusterDiscoveries(data,altitude){
+ if(altitude<1.18)return data;
+ const cell=altitude>2.25?12:altitude>1.65?7:3.8,buckets=new Map();
+ data.forEach(place=>{const key=Math.floor((Number(place.lat)+90)/cell)+':'+Math.floor((Number(place.lon)+180)/cell);if(!buckets.has(key))buckets.set(key,[]);buckets.get(key).push(place)});
+ const result=[];buckets.forEach((members,key)=>{if(members.length===1){result.push(members[0]);return}result.push({id:'cluster-'+key,name:members.length+' nearby discoveries',lat:members.reduce((a,p)=>a+Number(p.lat),0)/members.length,lon:members.reduce((a,p)=>a+Number(p.lon),0)/members.length,isCluster:true,members,cat:'Discovery cluster'})});return result;
+}
+function showDiscoveryCluster(cluster){
+ const panel=document.getElementById('globeInfo');if(!panel||!Array.isArray(cluster.members))return;
+ const members=cluster.members.slice().sort((a,b)=>a.name.localeCompare(b.name));
+ panel.innerHTML='<div class="casefile-hero"><div class="casefile-overline"><span>ATLAS EXPLORATION</span><span>'+members.length+' RECORDS</span></div><h3>Discovery cluster</h3><p class="casefile-summary">These pins are grouped at the current zoom level. Zoom in to separate them, or select a discovery below. Proximity does not imply a connection.</p></div><div class="case-related-grid">'+members.map(p=>'<button type="button" class="case-related-card" data-cluster-id="'+p.id+'"><strong>'+String(p.name).replace(/[&<>"]/g,'')+'</strong><small>'+String(p.country||'')+' · '+String(p.cat||'')+'</small></button>').join('')+'</div>';
+ panel.querySelectorAll('[data-cluster-id]').forEach(button=>button.addEventListener('click',()=>{const p=members.find(item=>String(item.id)===button.dataset.clusterId);if(p)showDiscovery(p)}));
+}
 function refreshGlobePins(data){
-  if(!globe)return;
-  const visible=Array.isArray(data)?data:places;
-  try{
-    const altitude=Number(globe.pointOfView()?.altitude)||2.5;
-    globe.pointRadius(Math.min(2.0,Math.max(1.35,1.5*Math.max(1,altitude/2.5))));
-    globe.pointsData(visible);
-    // Discovery pins are rendered and picked by WebGL; only temporary callouts
-    // use HTML overlays, keeping the canvas unobstructed for touch input.
-    globe.htmlElementsData([...(randomLocationMarker?[randomLocationMarker]:[]),...(selectedSurpriseMarker?[selectedSurpriseMarker]:[])]);
-  }catch(error){console.error('Globe pin refresh failed:',error)}
+ if(!globe)return;const visible=Array.isArray(data)?data:places;
+ try{const altitude=Number(globe.pointOfView()?.altitude)||2.5,clustered=clusterDiscoveries(visible,altitude);
+ globe.pointRadius(p=>p&&p.isCluster?Math.min(2.8,1.45+Math.log2(p.members.length+1)*.35):Math.min(2,Math.max(1.35,1.5*Math.max(1,altitude/2.5))));
+ globe.pointColor(p=>p&&p.isCluster?'#f2d17a':undefined);globe.pointsData(clustered);
+ // Native WebGL picking is retained; no transparent HTML overlays intercept touch.
+ globe.htmlElementsData([...(randomLocationMarker?[randomLocationMarker]:[]),...(selectedSurpriseMarker?[selectedSurpriseMarker]:[])]);
+ }catch(error){console.error('Globe pin refresh failed:',error)}
 }
 function render(){
   try{
@@ -5318,6 +5356,8 @@ const savedNav=document.getElementById('savedNav');
 const submitNav=document.getElementById('submitNav');
 const submitView=document.getElementById('submitView');
 let archiveSavedOnly=false;
+let archiveCollection="all";
+const archiveSort=document.getElementById("archiveSort");
 const archiveCategory=document.getElementById('archiveCategory');
 const archiveCountry=document.getElementById('archiveCountry');
 const archiveContinent=document.getElementById('archiveContinent');
@@ -5397,8 +5437,9 @@ function renderArchive(){
   if(requiredControls.some(control=>!control))throw new Error('Archive filter controls are unavailable');
   const query=archiveSearch.value;
   updateArchiveFilterSummary(query);
-  const eligible=places.filter(p=>(!archiveSavedOnly||isBookmarked(p))&&(!archiveCategory.value||p.cat===archiveCategory.value)&&(!archiveCountry.value||p.country===archiveCountry.value)&&(!archiveContinent.value||continentForCountry(p.country)===archiveContinent.value)&&(!archiveHemisphere.value||(archiveHemisphere.value==='north'?Number(p.lat)>=0:archiveHemisphere.value==='south'?Number(p.lat)<0:archiveHemisphere.value==='east'?Number(p.lon)>=0:Number(p.lon)<0))&&(!archiveStatus.value||getInvestigationStatus(p)===archiveStatus.value)&&matchesAdvancedFilters(p,archiveEnvironment.value,archiveEvidence.value,''));
-  const ranked=getOrderedSearchResults(eligible,query);
+  const eligible=places.filter(p=>(!archiveSavedOnly||isBookmarked(p))&&(!archiveCategory.value||p.cat===archiveCategory.value)&&(!archiveCountry.value||p.country===archiveCountry.value)&&(!archiveContinent.value||continentForCountry(p.country)===archiveContinent.value)&&(!archiveHemisphere.value||(archiveHemisphere.value==='north'?Number(p.lat)>=0:archiveHemisphere.value==='south'?Number(p.lat)<0:archiveHemisphere.value==='east'?Number(p.lon)>=0:Number(p.lon)<0))&&(!archiveStatus.value||getInvestigationStatus(p)===archiveStatus.value)&&matchesAdvancedFilters(p,archiveEnvironment.value,archiveEvidence.value,'')&&(archiveCollection!=='unresolved'||['Unidentified','Under investigation','Disputed'].includes(getInvestigationStatus(p)))&&(archiveCollection!=='recent'||Number(p.id)>=Math.max(1,...places.map(x=>Number(x.id)||0))-19));
+  let ranked=getOrderedSearchResults(eligible,query);
+  if(archiveSort&&archiveSort.value!=='relevance'){ranked=[...ranked];ranked.sort((a,b)=>archiveSort.value==='newest'?Number(b.place.id)-Number(a.place.id):archiveSort.value==='oldest'?Number(a.place.id)-Number(b.place.id):archiveSort.value==='name'?a.place.name.localeCompare(b.place.name):archiveSort.value==='country'?a.place.country.localeCompare(b.place.country):0)}
   const filtered=ranked.map(item=>item.place);
   archiveCards.innerHTML='';
   ranked.forEach(({place:p,match})=>{
@@ -5441,8 +5482,39 @@ function renderArchive(){
     archiveCards.innerHTML='<div class="archive-empty" role="status">The Archive could not be displayed. Return to the Globe view and try again.</div>';
   }
 }
+function ensureEvidenceViewer(){
+ let v=document.getElementById('evidenceViewer');if(v)return v;
+ v=document.createElement('div');v.id='evidenceViewer';v.className='evidence-viewer';v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');v.setAttribute('aria-label','Evidence image viewer');
+ v.innerHTML='<div class="evidence-viewer-dialog"><div class="evidence-viewer-head"><strong class="evidence-viewer-title">Image inspection</strong><button type="button" class="evidence-viewer-close" aria-label="Close">×</button></div><div class="evidence-viewer-stage"><img alt=""></div><div class="evidence-viewer-foot"><span class="evidence-viewer-caption"></span><div class="evidence-viewer-tools"><button data-viewer="prev">← PREVIOUS</button><button data-viewer="next">NEXT →</button><button data-viewer="minus">−</button><button data-viewer="plus">+</button><button data-viewer="compare">COMPARE TWO</button></div></div></div>';document.body.append(v);return v;
+}
+let evidenceViewerState={items:[],index:0,zoom:1,compare:false};
+function renderEvidenceViewer(){
+ const v=ensureEvidenceViewer(),s=evidenceViewerState,item=s.items[s.index];if(!item)return;
+ const stage=v.querySelector('.evidence-viewer-stage');stage.classList.toggle('compare',s.compare);stage.replaceChildren();
+ const add=img=>{const copy=document.createElement('img');copy.src=img.currentSrc||img.src;copy.alt=img.alt||'Evidence image';copy.style.transform='scale('+s.zoom+')';stage.append(copy)};add(item);
+ if(s.compare&&s.items.length>1)add(s.items[(s.index+1)%s.items.length]);
+ v.querySelector('.evidence-viewer-caption').textContent=(item.alt||'Evidence image')+' · '+(s.index+1)+' / '+s.items.length;v.querySelector('.evidence-viewer-title').textContent=item.alt||'Image inspection';
+}
+function openEvidenceViewer(img){
+ const panel=document.getElementById('globeInfo');if(!panel)return;
+ const items=[...panel.querySelectorAll('.info-photo img,.visual-support-item img')].filter(x=>x.isConnected&&x.src);
+ evidenceViewerState={items,index:Math.max(0,items.indexOf(img)),zoom:1,compare:false};renderEvidenceViewer();
+ const v=ensureEvidenceViewer();v.classList.add('is-open');document.body.style.overflow='hidden';v.querySelector('.evidence-viewer-close').focus();
+}
+function closeEvidenceViewer(){const v=document.getElementById('evidenceViewer');if(v){v.classList.remove('is-open');document.body.style.overflow=''}}
+document.addEventListener('click',event=>{
+ const img=event.target.closest('#globeInfo .info-photo img,#globeInfo .visual-support-item img');if(img){event.preventDefault();openEvidenceViewer(img);return}
+ const v=event.target.closest('#evidenceViewer');if(!v)return;
+ if(event.target===v||event.target.closest('.evidence-viewer-close')){closeEvidenceViewer();return}
+ const action=event.target.closest('[data-viewer]')?.dataset.viewer;if(!action)return;const s=evidenceViewerState;
+ if(action==='prev')s.index=(s.index-1+s.items.length)%s.items.length;if(action==='next')s.index=(s.index+1)%s.items.length;
+ if(action==='plus')s.zoom=Math.min(3,s.zoom+.25);if(action==='minus')s.zoom=Math.max(.5,s.zoom-.25);if(action==='compare')s.compare=!s.compare;renderEvidenceViewer();
+});
+document.addEventListener('keydown',event=>{const v=document.getElementById('evidenceViewer');if(!v?.classList.contains('is-open'))return;if(event.key==='Escape')closeEvidenceViewer();if(event.key==='ArrowRight'){evidenceViewerState.index=(evidenceViewerState.index+1)%evidenceViewerState.items.length;renderEvidenceViewer()}if(event.key==='ArrowLeft'){evidenceViewerState.index=(evidenceViewerState.index-1+evidenceViewerState.items.length)%evidenceViewerState.items.length;renderEvidenceViewer()}});
 globeNav.addEventListener('click',()=>switchMainView('globe'));
 archiveNav.addEventListener('click',()=>switchMainView('archive'));
+document.querySelectorAll('[data-archive-collection]').forEach(button=>button.addEventListener('click',()=>{archiveCollection=button.dataset.archiveCollection||'all';document.querySelectorAll('[data-archive-collection]').forEach(x=>x.setAttribute('aria-pressed',String(x===button)));if(archiveSort&&archiveSort.value==='relevance'&&archiveCollection==='recent')archiveSort.value='newest';renderArchive()}));
+if(archiveSort)archiveSort.addEventListener('change',renderArchive);
 savedNav.addEventListener('click',()=>switchMainView('saved'));
 submitNav.addEventListener('click',()=>switchMainView('submit'));
 document.getElementById('communitySubmissionForm').addEventListener('submit',event=>{
@@ -5475,7 +5547,7 @@ document.getElementById('communitySubmissionForm').addEventListener('submit',eve
 });
 [archiveSearch,archiveCategory,archiveCountry,archiveContinent,archiveHemisphere,archiveStatus,archiveEnvironment,archiveEvidence].forEach(control=>control.addEventListener(control===archiveSearch?'input':'change',renderArchive));
 archiveSearch.addEventListener('input',()=>{if(search.value!==archiveSearch.value){search.value=archiveSearch.value;render();}renderArchive();});
-document.getElementById('archiveClear').addEventListener('click',()=>{clearArchiveFilters(true);render();renderArchive()});
+document.getElementById('archiveClear').addEventListener('click',()=>{archiveCollection='all';document.querySelectorAll('[data-archive-collection]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.archiveCollection==='all')));clearArchiveFilters(true);render();renderArchive()});
 try{populateArchiveFilters()}catch(error){console.error('Archive filters could not initialise:',error)}
 renderArchive();
 updateSavedCount();
