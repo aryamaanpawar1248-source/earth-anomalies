@@ -6,9 +6,9 @@ const fail = (message) => { throw new Error(message); };
 const pass = (message) => console.log('PASS', message);
 
 // Document structure and script syntax.
-assert.equal((html.match(/<style\\b/gi) || []).length, (html.match(/<\\/style>/gi) || []).length, 'Unbalanced style tags');
-assert.equal((html.match(/<script\\b/gi) || []).length, (html.match(/<\\/script>/gi) || []).length, 'Unbalanced script tags');
-const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(match => match[1]).filter(source => source.trim());
+assert.equal((html.match(/<style\b/gi) || []).length, (html.match(/<\/style>/gi) || []).length, 'Unbalanced style tags');
+assert.equal((html.match(/<script\b/gi) || []).length, (html.match(/<\/script>/gi) || []).length, 'Unbalanced script tags');
+const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(match => match[1]).filter(source => source.trim());
 assert.ok(scripts.length, 'No inline application script found');
 for (const [index, source] of scripts.entries()) {
   try { new Function(source); } catch (error) { fail('Inline script ' + (index + 1) + ' has a syntax error: ' + error.message); }
@@ -16,11 +16,11 @@ for (const [index, source] of scripts.entries()) {
 pass('HTML style/script tags are balanced and inline JavaScript parses');
 
 // IDs and direct DOM references.
-const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map(match => match[1]);
+const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
 const duplicates = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
 assert.deepEqual(duplicates, [], 'Duplicate HTML IDs: ' + duplicates.join(', '));
 const idSet = new Set(ids);
-const domReferences = [...html.matchAll(/getElementById\\(['"]([^'"]+)['"]\\)/g)].map(match => match[1]);
+const domReferences = [...html.matchAll(/getElementById\(['"]([^'"]+)['"]\)/g)].map(match => match[1]);
 const missing = [...new Set(domReferences.filter(id => !idSet.has(id)))];
 assert.deepEqual(missing, [], 'getElementById references without matching HTML IDs: ' + missing.join(', '));
 pass('HTML IDs are unique and direct DOM references resolve');
@@ -42,7 +42,7 @@ for (const place of places) {
   assert.ok(Number.isFinite(place.lat) && Math.abs(place.lat) <= 90, 'Discovery ' + place.id + ' has invalid latitude');
   assert.ok(Number.isFinite(place.lon) && Math.abs(place.lon) <= 180, 'Discovery ' + place.id + ' has invalid longitude');
   for (const key of ['photo', 'photoSource', 'source']) {
-    if (place[key]) assert.match(place[key], /^https?:\\/\\//i, 'Discovery ' + place.id + ' has an invalid ' + key + ' URL');
+    if (place[key]) assert.match(place[key], /^https?:\/\//i, 'Discovery ' + place.id + ' has an invalid ' + key + ' URL');
   }
 }
 pass('All ' + places.length + ' discoveries have unique IDs, required fields and valid coordinates/URLs');
@@ -51,12 +51,12 @@ pass('All ' + places.length + ' discoveries have unique IDs, required fields and
 for (const id of ['globeNav', 'archiveNav', 'savedNav', 'submitNav', 'globe', 'archiveView', 'submitView', 'communitySubmissionForm', 'historyTrack', 'globeInfo']) {
   assert.ok(idSet.has(id), 'Required interface element is missing: ' + id);
 }
-assert.match(html, /\\.onPointClick\\(p=>showDiscovery\\(p\\)\\)/, 'Native globe point selection handler is missing');
-assert.match(html, /globeControls\\.touches\\.ONE=0;globeControls\\.touches\\.TWO=2/, 'Touch gesture mapping is missing');
-assert.match(html, /\\.htmlElementsData\\(\\[\\]\\)/, 'Ordinary discovery pins should not use overlay hit targets');
+assert.match(html, /\.onPointClick\(p=>showDiscovery\(p\)\)/, 'Native globe point selection handler is missing');
+assert.match(html, /globeControls\.touches\.ONE=0;globeControls\.touches\.TWO=2/, 'Touch gesture mapping is missing');
+assert.match(html, /\.htmlElementsData\(\[\]\)/, 'Ordinary discovery pins should not use overlay hit targets');
 assert.match(html, /globe-shell::after/, 'Orbital starfield layer is missing');
 assert.match(html, /prefers-reduced-motion/, 'Reduced-motion support is missing');
-assert.match(html, /archiveView\\.hidden=!\\(next==='archive'\\|\\|next==='saved'\\)/, 'Archive view visibility guard is missing');
+assert.match(html, /archiveView\.hidden=!\(next==='archive'\|\|next==='saved'\)/, 'Archive view visibility guard is missing');
 pass('Globe, navigation, history, submission and accessibility safeguards are present');
 
-console.log('\\nAll stability checks passed.');
+console.log('\nAll stability checks passed.');
