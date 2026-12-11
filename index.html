@@ -479,7 +479,80 @@ html[data-theme="light"] .recent-item-copy small,html[data-theme="light"] .recen
 @media(max-width:600px){.landing-overview{margin:22px 0 30px;padding:14px}.overview-heading h2{font-size:18px}.overview-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.overview-stat{padding:12px}.overview-stat-label{font-size:8px}.overview-stat small{font-size:9px}.featured-discovery{grid-template-columns:minmax(0,1fr);min-height:0}.feature-copy{min-height:220px;padding:17px}.feature-visual{position:absolute;inset:0 0 0 38%;opacity:.24;min-height:0}.feature-visual img{min-height:100%;height:100%}.feature-visual:after{background:linear-gradient(90deg,#102437 0,transparent 100%),linear-gradient(0deg,#07111b88,transparent)}.feature-copy h3{max-width:75%}.feature-copy p{max-width:78%}.recent-list{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.recent-item,.feature-open{transition:none!important}}
 
-.submit-view{max-width:900px;margin:42px auto 70px}.submit-heading{margin-bottom:22px}.submit-heading h1{font-size:clamp(34px,5vw,56px);line-height:1.05;letter-spacing:-.04em;margin:10px 0}.submit-heading h1 span{color:var(--accent)}.submit-heading p{max-width:700px;color:var(--muted)}.submit-policy{padding:17px 19px;border:1px solid #78613b;border-left:3px solid var(--gold);border-radius:9px;background:#1b1913;margin:20px 0 24px}.submit-policy strong{font-size:10px;letter-spacing:.14em;color:var(--gold)}.submit-policy p{margin:6px 0 0;color:#d0c6ad;font-size:13px}.submit-form{display:grid;gap:10px;padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.submit-form label{font-size:12px;font-weight:750;color:var(--text);margin-top:7px}.submit-form input,.submit-form select,.submit-form textarea{width:100%;min-width:0;padding:12px 13px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)}.submit-form textarea{resize:vertical;line-height:1.55}.submit-form input:focus,.submit-form select:focus,.submit-form textarea:focus{outline:2px solid var(--accent);outline-offset:1px}.submit-two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}.submit-two-col>div{display:grid;gap:10px}.submit-privacy,.submit-status{font-size:11px;color:var(--muted);line-height:1.5}.submit-button{justify-self:start;padding:13px 17px;border:1px solid var(--accent);border-radius:8px;background:#14312d;color:#c8fff0;font-size:11px;font-weight:850;letter-spacing:.08em;cursor:pointer}.submit-button:hover{background:#1c443d}.submit-status{margin:0}@media(max-width:600px){.submit-view{margin:28px auto 50px}.submit-form{padding:16px}.submit-two-col{grid-template-columns:1fr}.submit-button{width:100%}}html[data-theme="light"] .submit-policy{background:#fff7e8}html[data-theme="light"] .submit-policy p{color:#66583e}html[data-theme="light"] .submit-form{background:#fff}html[data-theme="light"] .submit-form input,html[data-theme="light"] .submit-form select,html[data-theme="light"] .submit-form textarea{background:#f7faf8;color:#17231f}</style>
+.submit-view{max-width:900px;margin:42px auto 70px}.submit-heading{margin-bottom:22px}.submit-heading h1{font-size:clamp(34px,5vw,56px);line-height:1.05;letter-spacing:-.04em;margin:10px 0}.submit-heading h1 span{color:var(--accent)}.submit-heading p{max-width:700px;color:var(--muted)}.submit-policy{padding:17px 19px;border:1px solid #78613b;border-left:3px solid var(--gold);border-radius:9px;background:#1b1913;margin:20px 0 24px}.submit-policy strong{font-size:10px;letter-spacing:.14em;color:var(--gold)}.submit-policy p{margin:6px 0 0;color:#d0c6ad;font-size:13px}.submit-form{display:grid;gap:10px;padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.submit-form label{font-size:12px;font-weight:750;color:var(--text);margin-top:7px}.submit-form input,.submit-form select,.submit-form textarea{width:100%;min-width:0;padding:12px 13px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)}.submit-form textarea{resize:vertical;line-height:1.55}.submit-form input:focus,.submit-form select:focus,.submit-form textarea:focus{outline:2px solid var(--accent);outline-offset:1px}.submit-two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}.submit-two-col>div{display:grid;gap:10px}.submit-privacy,.submit-status{font-size:11px;color:var(--muted);line-height:1.5}.submit-button{justify-self:start;padding:13px 17px;border:1px solid var(--accent);border-radius:8px;background:#14312d;color:#c8fff0;font-size:11px;font-weight:850;letter-spacing:.08em;cursor:pointer}.submit-button:hover{background:#1c443d}.submit-status{margin:0}@media(max-width:600px){.submit-view{margin:28px auto 50px}.submit-form{padding:16px}.submit-two-col{grid-template-columns:1fr}.submit-button{width:100%}}html[data-theme="light"] .submit-policy{background:#fff7e8}html[data-theme="light"] .submit-policy p{color:#66583e}html[data-theme="light"] .submit-form{background:#fff}html[data-theme="light"] .submit-form input,html[data-theme="light"] .submit-form select,html[data-theme="light"] .submit-form textarea{background:#f7faf8;color:#17231f}
+/* Pass 1: orbital globe atmosphere, clearer navigation and responsive map controls. */
+.globe-shell{
+ background-color:#030711;
+ background-image:
+  radial-gradient(ellipse at 50% 48%,rgba(24,48,72,.92) 0%,rgba(9,19,33,.96) 47%,#02050b 100%),
+  radial-gradient(1px 1px at 7% 13%,rgba(255,255,255,.9) 99%,transparent 100%),
+  radial-gradient(1px 1px at 18% 72%,rgba(196,224,255,.8) 99%,transparent 100%),
+  radial-gradient(1.5px 1.5px at 31% 28%,rgba(255,255,255,.75) 99%,transparent 100%),
+  radial-gradient(1px 1px at 44% 84%,rgba(184,215,255,.7) 99%,transparent 100%),
+  radial-gradient(1px 1px at 58% 17%,rgba(255,255,255,.8) 99%,transparent 100%),
+  radial-gradient(1.5px 1.5px at 72% 61%,rgba(211,231,255,.75) 99%,transparent 100%),
+  radial-gradient(1px 1px at 86% 24%,rgba(255,255,255,.85) 99%,transparent 100%),
+  radial-gradient(1px 1px at 94% 83%,rgba(187,218,255,.7) 99%,transparent 100%);
+ background-size:100% 100%, 193px 177px, 229px 211px, 271px 239px, 307px 263px, 347px 293px, 383px 317px, 419px 349px, 457px 383px;
+ box-shadow:inset 0 0 110px rgba(36,92,139,.18),0 22px 58px rgba(0,0,0,.48);
+}
+#globe{z-index:1}
+#globe canvas{background:transparent!important}
+.globe-shell:before{z-index:2}
+.globe-scene-label{
+ position:absolute;right:15px;top:15px;z-index:4;display:flex;align-items:center;gap:8px;
+ padding:8px 11px;border:1px solid rgba(135,174,202,.28);border-radius:7px;
+ background:rgba(4,10,19,.72);backdrop-filter:blur(9px);
+ color:#b7c9d8;font:800 9px/1.2 ui-monospace,SFMono-Regular,monospace;letter-spacing:.13em;
+ pointer-events:none;
+}
+.globe-scene-label span{width:6px;height:6px;border-radius:50%;background:#72e0c0;box-shadow:0 0 10px #72e0c0}
+.globe-controls{background:rgba(4,10,19,.82);border-color:rgba(135,174,202,.35);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.globe-controls button{border-color:rgba(135,174,202,.28);background:rgba(21,35,49,.94);transition:background .18s,border-color .18s,transform .18s}
+.globe-controls button:active{transform:scale(.95)}
+.toolbar{
+ display:grid;grid-template-columns:minmax(220px,2fr) repeat(5,minmax(0,1fr));
+ gap:10px;align-items:center;
+}
+.toolbar input,.toolbar select{width:100%;min-width:0;outline:none;transition:border-color .18s,background .18s}
+.toolbar input:focus,.toolbar select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(114,224,192,.09)}
+.main-nav{gap:7px}
+.nav-view{transition:color .18s,border-color .18s,background .18s,transform .18s}
+.nav-view:active{transform:scale(.97)}
+.nav-view.active{box-shadow:inset 0 0 0 1px rgba(114,224,192,.08)}
+.nav-view:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:1100px){
+ .toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .toolbar input{grid-column:1/-1}
+}
+@media(max-width:600px){
+ .toolbar{grid-template-columns:1fr;gap:8px}
+ .toolbar input{grid-column:auto}
+ .globe-scene-label{top:10px;right:10px;padding:7px 8px;font-size:8px;letter-spacing:.08em}
+ .globe-explore-actions{top:10px;left:10px;gap:6px}
+ .globe-explore-actions .random-explore{padding:8px 9px;font-size:8px;letter-spacing:.07em}
+ .globe-shell{background-size:100% 100%,173px 157px,207px 191px,241px 219px,277px 243px,317px 273px,353px 297px,389px 329px,427px 363px}
+ .globe-controls{gap:4px}
+}
+@media(max-width:390px){
+ .globe-scene-label{right:8px;top:58px}
+ .globe-explore-actions .random-explore{font-size:7px}
+ .globe-help{max-width:calc(100% - 145px)}
+}
+html[data-theme="light"] .globe-shell{
+ background-color:#030711;
+ background-image:
+  radial-gradient(ellipse at 50% 48%,rgba(24,48,72,.92) 0%,rgba(9,19,33,.96) 47%,#02050b 100%),
+  radial-gradient(1px 1px at 7% 13%,rgba(255,255,255,.9) 99%,transparent 100%),
+  radial-gradient(1px 1px at 18% 72%,rgba(196,224,255,.8) 99%,transparent 100%),
+  radial-gradient(1.5px 1.5px at 31% 28%,rgba(255,255,255,.75) 99%,transparent 100%),
+  radial-gradient(1px 1px at 44% 84%,rgba(184,215,255,.7) 99%,transparent 100%),
+  radial-gradient(1px 1px at 58% 17%,rgba(255,255,255,.8) 99%,transparent 100%),
+  radial-gradient(1.5px 1.5px at 72% 61%,rgba(211,231,255,.75) 99%,transparent 100%),
+  radial-gradient(1px 1px at 86% 24%,rgba(255,255,255,.85) 99%,transparent 100%),
+  radial-gradient(1px 1px at 94% 83%,rgba(187,218,255,.7) 99%,transparent 100%);
+}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap nav"><div class="brand-group"><div class="brand">EARTH <b>ANOMALIES</b></div><div class="theme-controls"><button class="theme-toggle theme-icon-only" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☼</span></button><div class="theme-studio"><button class="theme-studio-trigger" id="themeStudioToggle" type="button" aria-label="Open theme options" aria-expanded="false" aria-controls="themeStudioPanel">◉</button><div class="theme-studio-panel" id="themeStudioPanel" hidden><div class="theme-studio-title">CHOOSE A COLOUR THEME</div><button class="theme-choice" type="button" data-palette="aurora" aria-pressed="true"><span class="theme-swatch"><i style="background:#72e0c0"></i><i style="background:#e5b96b"></i><i style="background:#17252d"></i></span>Aurora <span class="theme-check">✓</span></button><button class="theme-choice" type="button" data-palette="ocean" aria-pressed="false"><span class="theme-swatch"><i style="background:#62b8f2"></i><i style="background:#e8bd72"></i><i style="background:#17252d"></i></span>Ocean <span class="theme-check"></span></button><button class="theme-choice" type="button" data-palette="ember" aria-pressed="false"><span class="theme-swatch"><i style="background:#f2a45e"></i><i style="background:#f4cf79"></i><i style="background:#17252d"></i></span>Ember <span class="theme-check"></span></button><button class="theme-choice" type="button" data-palette="violet" aria-pressed="false"><span class="theme-swatch"><i style="background:#b69aff"></i><i style="background:#e5b4f2"></i><i style="background:#17252d"></i></span>Violet <span class="theme-check"></span></button><button class="theme-choice" type="button" data-palette="crimson" aria-pressed="false"><span class="theme-swatch"><i style="background:#f07887"></i><i style="background:#f3bd79"></i><i style="background:#17252d"></i></span>Crimson <span class="theme-check"></span></button>
@@ -513,7 +586,7 @@ html[data-theme="light"] .recent-item-copy small,html[data-theme="light"] .recen
 <datalist id="anomalySearchSuggestions"></datalist>
 <div class="filters" id="filters"><button class="chip active" data-cat="All">All discoveries</button><button class="chip" data-cat="Geographical formations">Geographical formations</button><button class="chip" data-cat="Abandoned places">Abandoned places</button><button class="chip" data-cat="Man-made structures">Man-made structures</button><button class="chip" data-cat="Ocean & underwater">Ocean & underwater</button><button class="chip" data-cat="Optical illusions">Optical illusions</button><button class="chip" data-cat="Unusual objects">Unusual objects</button><button class="chip" data-cat="Mysteries">Mysteries</button><button class="chip" data-cat="Dark history & abandoned places">Dark history & abandoned places</button></div>
 <div class="section-head lens-section-head"><h2>Investigation lenses</h2><span>Choose a lens to filter discoveries by theme, atmosphere or the questions surrounding them.</span></div><div class="filters" id="lenses"><button class="chip active" data-lens="All">All lenses</button><button class="chip" data-lens="Dark history">Dark history</button><button class="chip" data-lens="Unsettling locations">Unsettling locations</button><button class="chip" data-lens="Unexplained claims">Unexplained claims</button><button class="chip" data-lens="Restricted locations">Restricted locations</button></div>
-<div class="section-head globe-section-head"><h2>Global locations</h2><span>Select a marker to investigate a location, or use Surprise Me to uncover a random discovery.</span></div><div class="globe-shell"><div id="globe" aria-label="Interactive 3D satellite globe showing Earth anomaly locations"></div><div class="globe-explore-actions"><button type="button" class="random-explore surprise-explore" id="surpriseExplore" aria-label="Surprise me with a random anomaly"><span aria-hidden="true">✦</span> SURPRISE ME</button><button type="button" class="random-explore" id="randomExplore" aria-label="Explore random coordinates"><span aria-hidden="true">⤨</span> RANDOM LOCATION</button></div><div class="globe-help">Drag to rotate · Scroll or pinch to zoom</div><div class="globe-controls" aria-label="Globe navigation controls"><button type="button" id="zoomIn" aria-label="Zoom in" title="Zoom in">+</button><button type="button" id="zoomOut" aria-label="Zoom out" title="Zoom out">−</button><button type="button" id="resetGlobe" class="globe-reset" aria-label="Reset globe view" title="Reset globe view">RESET</button><button type="button" id="fullscreenGlobe" class="globe-fullscreen" aria-label="Enter full screen globe" title="Full screen">⛶</button></div></div><div id="globeInfo">Select a marker on the globe to inspect a discovery.</div>
+<div class="section-head globe-section-head"><h2>Global locations</h2><span>Select a marker to investigate a location, or use Surprise Me to uncover a random discovery.</span></div><div class="globe-shell"><div class="globe-scene-label" aria-hidden="true"><span></span> ORBITAL VIEW · GLOBAL ATLAS</div><div id="globe" aria-label="Interactive 3D satellite globe showing Earth anomaly locations"></div><div class="globe-explore-actions"><button type="button" class="random-explore surprise-explore" id="surpriseExplore" aria-label="Surprise me with a random anomaly"><span aria-hidden="true">✦</span> SURPRISE ME</button><button type="button" class="random-explore" id="randomExplore" aria-label="Explore random coordinates"><span aria-hidden="true">⤨</span> RANDOM LOCATION</button></div><div class="globe-help">Drag to rotate · Scroll or pinch to zoom</div><div class="globe-controls" aria-label="Globe navigation controls"><button type="button" id="zoomIn" aria-label="Zoom in" title="Zoom in">+</button><button type="button" id="zoomOut" aria-label="Zoom out" title="Zoom out">−</button><button type="button" id="resetGlobe" class="globe-reset" aria-label="Reset globe view" title="Reset globe view">RESET</button><button type="button" id="fullscreenGlobe" class="globe-fullscreen" aria-label="Enter full screen globe" title="Full screen">⛶</button></div></div><div id="globeInfo">Select a marker on the globe to inspect a discovery.</div>
 <section class="history-section" id="historySection"><div class="history-kicker">THE PLACE THROUGH TIME</div><h2>Historical Timeline</h2><p class="history-intro">Select a discovery to trace its documented history. Dates describe events at the place, not the capture dates of satellite images.</p><div class="history-current" id="historyCurrent">Awaiting a discovery selection</div><div class="history-track" id="historyTrack"><div class="history-empty">Choose a location on the globe or in the discovery index to load its timeline.</div></div><div class="history-foot">This is a historical record timeline, not a historical-imagery playback control. For dated satellite imagery, open the location in Google Earth and use its Historical Imagery feature where available.</div></section>
 
 <div class="section-head" id="discoveryHeading"><h2>Discovery index</h2><span id="resultCount">103 records</span></div><p class="index-intro">Browse the archive, search coordinates and locations, and narrow discoveries by category, country or investigation status.</p><div class="grid" id="cards"></div>
@@ -4361,7 +4434,7 @@ try{
   if(typeof Globe!=='function') throw new Error('Globe library did not load');
   globe=Globe()(globeEl)
     .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg')
-    .backgroundColor('#080d12')
+    .backgroundColor('rgba(0,0,0,0)')
     .showAtmosphere(true)
     .atmosphereColor('#83cfff')
     .atmosphereAltitude(0.19)
