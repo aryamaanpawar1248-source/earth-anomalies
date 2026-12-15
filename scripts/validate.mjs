@@ -204,6 +204,7 @@ assert.equal(timelineApproxYear('4th century onward'), 350, 'Century dates shoul
 assert.equal(timelineApproxYear('9th–10th centuries'), 900, 'Century ranges should use an approximate midpoint');
 assert.equal(timelineApproxYear('c. 500 BCE–500 CE'), -500, 'BCE dates should sort before CE dates');
 assert.equal(timelineApproxYear('~100 million years ago'), -100000000, 'Geological timescales should remain ancient');
+assert.equal(timelineApproxYear('~5,000 years ago'), new Date().getFullYear() - 5000, 'Relative dates should use the current year');
 assert.equal(timelineApproxYear('Modern era'), null, 'Broad era labels must not be assigned fabricated exact years');
 pass('Global timeline navigation, filters, location jumps and approximate chronology are validated');
 
