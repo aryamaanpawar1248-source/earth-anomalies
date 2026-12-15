@@ -4831,9 +4831,9 @@ function timelineApproxYear(label){
  const million=value.match(/([\d,.]+)\s*million\s+years?\s+ago/i);
  if(million)return -Number(million[1].replace(/,/g,''))*1000000;
  const thousand=value.match(/([\d,.]+)\s+thousand\s+years?\s+ago/i);
- if(thousand)return 2026-Number(thousand[1].replace(/,/g,''))*1000;
+ if(thousand)return new Date().getFullYear()-Number(thousand[1].replace(/,/g,''))*1000;
  const yearsAgo=value.match(/([\d,.]+)\s+years?\s+ago/i);
- if(yearsAgo)return 2026-Number(yearsAgo[1].replace(/,/g,''));
+ if(yearsAgo)return new Date().getFullYear()-Number(yearsAgo[1].replace(/,/g,''));
  const century=value.match(/(\d{1,2})(?:st|nd|rd|th)(?:\s*[–-]\s*(\d{1,2})(?:st|nd|rd|th))?\s+centur/i);
  if(century){const first=Number(century[1]),second=Number(century[2]||century[1]);let year=century[2]?((first-1)*100+second*100)/2:(first-1)*100+50;if(/\blate\b/i.test(value)&&!century[2])year=(first-1)*100+80;if(/\bearly\b/i.test(value)&&!century[2])year=(first-1)*100+20;if(/BCE|BC/i.test(value))year=-year;return year}
  const explicitEra=value.match(/([\d,]{1,8})\s*(BCE|BC|CE|AD)\b/i);
