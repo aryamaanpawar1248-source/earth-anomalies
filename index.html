@@ -773,6 +773,51 @@ html[data-theme="light"] .globe-shell{background-image:radial-gradient(ellipse a
 }
 html[data-theme="light"] .search-advanced,html[data-theme="light"] .archive-advanced{background:#fff}
 
+
+/* Global chronology explorer */
+.global-timeline-view{max-width:1440px;margin:0 auto;padding:42px 24px 64px;min-height:70vh}
+.global-timeline-view[hidden]{display:none!important}
+.timeline-explorer-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:12px 0 28px}
+.timeline-explorer-heading h1{font-size:clamp(34px,5vw,58px);line-height:1.05;margin:8px 0 12px}
+.timeline-explorer-heading h1 span{color:var(--accent)}
+.timeline-explorer-heading p{max-width:760px;color:var(--muted);margin:0}
+.timeline-explorer-total{border:1px solid var(--line);border-radius:14px;padding:14px 20px;min-width:130px;text-align:center;background:var(--panel)}
+.timeline-explorer-total strong{display:block;font-size:28px;color:var(--accent);line-height:1.2}
+.timeline-explorer-total span{font-size:9px;letter-spacing:.12em;color:var(--muted);font-weight:800}
+.timeline-explorer-controls{display:grid;grid-template-columns:minmax(260px,2fr) repeat(3,minmax(150px,1fr));gap:10px;margin:24px 0 14px}
+.timeline-explorer-controls input,.timeline-explorer-controls select,.timeline-explorer-toolbar select{width:100%;min-width:0;min-height:46px;padding:11px 13px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text)}
+.timeline-explorer-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0;color:var(--muted);font-size:12px}
+.timeline-explorer-toolbar>div{display:flex;align-items:center;gap:8px}
+.timeline-explorer-toolbar label{font-size:9px;letter-spacing:.1em;font-weight:800}
+.timeline-explorer-toolbar select{min-height:36px;padding:7px 10px}
+.global-timeline-list{position:relative;display:grid;gap:10px;padding-left:22px}
+.global-timeline-list:before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.global-timeline-item{position:relative;display:grid;grid-template-columns:minmax(125px,.45fr) minmax(0,1.55fr) auto;align-items:center;gap:14px;padding:15px 16px;border:1px solid var(--line);border-radius:11px;background:var(--panel);min-width:0}
+.global-timeline-item:before{content:"";position:absolute;left:-20px;top:22px;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.global-timeline-date{font-size:12px;font-weight:850;color:var(--gold);font-variant-numeric:tabular-nums}
+.global-timeline-event h3{font-size:14px;line-height:1.35;margin:0 0 4px;color:var(--text)}
+.global-timeline-event p{font-size:12px;line-height:1.55;color:var(--muted);margin:0}
+.global-timeline-place{font-size:10px;color:var(--accent);font-weight:800;letter-spacing:.035em;margin-top:6px}
+.global-timeline-open{border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--text);padding:9px 11px;font-size:9px;font-weight:850;letter-spacing:.06em;white-space:nowrap;cursor:pointer}
+.global-timeline-open:hover{border-color:var(--accent);color:var(--accent)}
+.global-timeline-empty{padding:36px 18px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
+.global-timeline-note{font-size:11px;line-height:1.6;color:var(--muted);margin-top:20px;max-width:1000px}
+html[data-theme="light"] .global-timeline-item{background:#fff}
+@media(max-width:900px){.timeline-explorer-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.timeline-explorer-controls input{grid-column:1/-1}}
+@media(max-width:600px){
+ .global-timeline-view{padding:28px 16px 48px}
+ .timeline-explorer-heading{align-items:flex-start;gap:12px}
+ .timeline-explorer-total{min-width:76px;padding:10px}
+ .timeline-explorer-total strong{font-size:22px}
+ .timeline-explorer-total span{font-size:8px}
+ .timeline-explorer-controls{grid-template-columns:1fr}
+ .timeline-explorer-controls input{grid-column:auto}
+ .timeline-explorer-toolbar{align-items:flex-start;flex-direction:column}
+ .global-timeline-item{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:13px}
+ .global-timeline-date{grid-column:1/-1}
+ .global-timeline-event{grid-column:1}
+ .global-timeline-open{grid-column:2;grid-row:2}
+}
 </style>
 </head>
 <body>
@@ -793,7 +838,7 @@ html[data-theme="light"] .search-advanced,html[data-theme="light"] .archive-adva
 <p id="musicStatus" role="status" aria-live="polite">Playback will start automatically when permitted. Otherwise, tap Play.</p>
 </div>
 <audio id="siteMusic" preload="auto" autoplay loop playsinline></audio>
-</div></div></div><nav class="main-nav" aria-label="Main navigation"><button type="button" class="nav-view active" id="globeNav">GLOBE</button><button type="button" class="nav-view" id="archiveNav">DISCOVERY ARCHIVE</button><button type="button" class="nav-view" id="savedNav">SAVED <span id="savedCount">0</span></button><button type="button" class="nav-view" id="submitNav">SUBMIT A FIND</button></nav><small class="nav-tagline">FIELD ATLAS · SATELLITE INVESTIGATIONS</small></div></header>
+</div></div></div><nav class="main-nav" aria-label="Main navigation"><button type="button" class="nav-view active" id="globeNav">GLOBE</button><button type="button" class="nav-view" id="archiveNav">DISCOVERY ARCHIVE</button><button type="button" class="nav-view" id="timelineNav">GLOBAL TIMELINE</button><button type="button" class="nav-view" id="savedNav">SAVED <span id="savedCount">0</span></button><button type="button" class="nav-view" id="submitNav">SUBMIT A FIND</button></nav><small class="nav-tagline">FIELD ATLAS · SATELLITE INVESTIGATIONS</small></div></header>
 <main class="wrap">
 <div id="globeView">
 <section class="hero"><div><div class="eyebrow">A GLOBAL ATLAS OF THE UNUSUAL</div><h1>The Earth is<br><span id="heroQuote" class="hero-quote" style="color:var(--accent)">not always what it seems.</span></h1><p>Explore an interactive global atlas of unusual discoveries: mysterious aircraft, abandoned sites, strange structures, underwater anomalies, unexplained objects and extraordinary satellite imagery. Investigate each location through photographs, coordinates, historical records, evidence dossiers and competing explanations.</p></div><aside class="hero-note"><strong>INVESTIGATION PRINCIPLE</strong>Every discovery begins with a question, not an assumption. We distinguish verified facts, plausible explanations and unresolved claims, updating each investigation as stronger evidence emerges.</aside></section>
@@ -855,6 +900,21 @@ html[data-theme="light"] .search-advanced,html[data-theme="light"] .archive-adva
  </details>
  <div class="archive-active-summary" id="archiveActiveFilterSummary" aria-live="polite"><strong>ACTIVE SEARCH</strong><span>No active filters</span></div>
 </div><div class="archive-results-line"><span id="archiveResultCount">Showing all discoveries</span><select id="archiveSort" class="archive-sort" aria-label="Sort archive discoveries"><option value="relevance">Sort: Relevance / default</option><option value="newest">Recently added first</option><option value="oldest">Oldest catalogue entries</option><option value="name">Name A to Z</option><option value="country">Country A to Z</option></select><button type="button" id="archiveClear" class="archive-clear">CLEAR FILTERS</button></div><div class="archive-grid" id="archiveCards"></div><p class="archive-note">Assigned photographs are shown where available. Entries without a verified photograph now use coordinate-based satellite imagery, clearly labelled as a satellite view rather than a ground photograph.</p></section>
+<section id="globalTimelineView" class="global-timeline-view" hidden aria-labelledby="globalTimelineTitle">
+ <div class="timeline-explorer-heading">
+  <div><div class="eyebrow">THE ATLAS IN CHRONOLOGY</div><h1 id="globalTimelineTitle">Global <span>Timeline</span></h1><p>Explore the recorded history of discoveries across the atlas, from ancient construction and geological events to modern investigations. Select any event to open its location on the globe.</p></div>
+  <div class="timeline-explorer-total"><strong id="globalTimelineTotal">0</strong><span>RECORDED EVENTS</span></div>
+ </div>
+ <div class="timeline-explorer-controls">
+  <input id="globalTimelineSearch" type="search" placeholder="Search events, places, countries or historical details…" aria-label="Search global timeline">
+  <select id="globalTimelinePeriod" aria-label="Filter timeline by historical period"><option value="">All periods</option><option value="ancient">Before 500 CE</option><option value="medieval">500–1499 CE</option><option value="early-modern">1500–1799</option><option value="modern">1800–1944</option><option value="contemporary">1945–present</option><option value="undated">Date unclear / era only</option></select>
+  <select id="globalTimelineCategory" aria-label="Filter timeline by discovery category"><option value="">All categories</option></select>
+  <select id="globalTimelineCountry" aria-label="Filter timeline by country"><option value="">All countries</option></select>
+ </div>
+ <div class="timeline-explorer-toolbar"><span id="globalTimelineCount" aria-live="polite">Loading timeline events…</span><div><label for="globalTimelineSort">ORDER</label><select id="globalTimelineSort" aria-label="Timeline order"><option value="oldest">Oldest first</option><option value="newest">Newest first</option></select><button type="button" id="globalTimelineReset" class="archive-clear">RESET</button></div></div>
+ <div id="globalTimelineList" class="global-timeline-list" aria-live="polite"></div>
+ <p class="global-timeline-note">Dates are shown as recorded in each investigation. Broad ranges, approximate dates and era labels are not converted into exact dates; they are only approximately positioned for chronological browsing. Events describe the associated location's documented history, not necessarily the date it was discovered by modern researchers.</p>
+</section>
 <section id="submitView" class="submit-view" hidden aria-labelledby="submitTitle">
 <div class="submit-heading"><div class="eyebrow">COMMUNITY FIELD NOTES</div><h1 id="submitTitle">Submit a <span>Discovery</span></h1><p>Found something unusual on satellite imagery? Send the location and supporting evidence for review. Submissions are research leads, not confirmed anomalies.</p></div>
 <div class="submit-policy"><strong>REVIEW BEFORE PUBLICATION</strong><p>Every submission enters the project review queue. It will not appear in the atlas automatically. Coordinates, sources, imagery context and plausible explanations are checked before publication.</p></div>
@@ -4757,6 +4817,92 @@ Object.assign(historyData,{"98":[["19 June 1979","Wildlife sanctuary established
 Object.assign(historyData,{"141":[["1990s","Reports gain attention","The Sherman family's accounts helped establish the property's modern reputation."],["1996–2004","NIDS investigation","The National Institute for Discovery Science investigated reports at the ranch."],["Late 2000s","AAWSAP-linked investigation","Contractor personnel investigated reports at the property, as documented in AARO's 2024 historical review."],["2024","AARO historical report","AARO described the ranch-related work while noting it was not specifically authorized by DIA."]],"142":[["1981–1984","Reports increase","A wave of unusual-light reports brought attention to the valley."],["1983","Scientific fieldwork","Researchers began organized investigations and observations."],["1998","Automated station","An automated measurement station was established to monitor the phenomena."],["Ongoing","Continued observations","Project Hessdalen maintains a research and observation archive."]],"143":[["1987","Sightings reported","A wave of reported sightings brought Gulf Breeze to wider attention."],["1987–1988","Photographs publicized","Photographs attributed to Ed Walters became central to the case."],["Later years","Authenticity debated","Investigators and UFO researchers disputed the photographs and their interpretation."]],"144":[["26 April 2013","Infrared footage recorded","A CBP aircraft sensor recorded objects near Aguadilla airport."],["2013 onward","Video circulates","The footage became a widely discussed UAP case."],["2023–2024","AARO assessment","AARO published a reconstruction concluding the objects did not show anomalous performance."]],"145":[["14 November 2004","Navy encounter reported","Navy personnel associated with the Nimitz group reported an unusual aerial object."],["2004","Infrared video recorded","A Navy aircraft recorded the object using an infrared sensor."],["2007–2009","Video circulates","The recording was shared among crew and later posted publicly, according to Navy briefing material."],["2017–2020","Public acknowledgement","The encounter and video became widely known; Navy material confirmed the recording's authenticity."]]});
 Object.assign(historyData,{"66":[["2012","ICJ judgment published","The International Court of Justice's Territorial and Maritime Dispute judgment described the geography and competing claims concerning Serranilla Bank."],["Modern mapping","Cay and facilities mapped","Satellite and map imagery made the small cay, lighthouse and built structures easier to identify."],["Recent years","Community discovery circulated","A satellite-image post drew attention to the remote cay; the post is a discovery lead, not evidence about sovereignty."]],"67":[["Modern era","Island airstrip mapped","Maps identify an airstrip on Great Swan Island, also known as Islas del Cisne."],["Ongoing","Remote outpost","The island remains a remote Honduran-administered location; detailed public information about current staffing and operations is limited."]],"68":[["Kofun period","Burial mound constructed","Daisen Kofun was built as part of Japan's monumental Kofun-period burial landscape."],["Modern era","Archaeological monument documented","Sakai City records the mound's keyhole plan, approximate length and triple moat."],["2019","World Heritage inscription","The Mozu-Furuichi Kofungun group was inscribed on the UNESCO World Heritage List."]],"69":[["1943","China Lake test range established","The U.S. Navy established the Naval Ordnance Test Station in the China Lake region."],["Recent years","Aircraft-like shape discussed online","A satellite-image object near the range circulated in online discussions; its exact aircraft identity remains unconfirmed."],["Later assessment","Range-target explanation considered","Navy records document aircraft hulls used as targets at range sites, but do not identify the object at this exact coordinate."]],"70":[["2 October 1943","USS LST-203 lost","U.S. Navy casualty records list the landing ship as destroyed by grounding near Nanumea."],["Recent years","Satellite-image lead circulated","A community post highlighted a shallow-water shape on Nanumea; its direct match to LST-203 remains provisional."]],"71":[["1994","Saint-Paul tide gauge installed","The ROSAME sea-level observing network records installation of the Saint-Paul station."],["Ongoing","Sea-level monitoring","The station contributes observations from the isolated island to long-term sea-level monitoring."],["Recent years","Structure identified","The apparently isolated building was linked to the documented tide-gauge site."]],"72":[["March 2024","Mock-up highlighted in satellite imagery","A desert layout in Inner Mongolia was publicized for its resemblance to Taipei's Bo'ai Special Zone."],["April 2024","Media reporting expands","News coverage discussed the mock-up and possible military-training context, while specific operational intentions remained unverified."]],"76":[["2012","Border-road crossing documented","A field account described East Richford Slide Road briefly crossing the Vermont–Québec boundary."],["Modern mapping","Alignment visible in map overlays","The short deviation can be seen by comparing the road alignment with the surveyed international boundary."]]});
 Object.assign(historyData,{"146":[["9600–8200 BCE","Monumental enclosures constructed","UNESCO dates Göbekli Tepe's principal structures to the Pre-Pottery Neolithic period."],["2018","UNESCO World Heritage inscription","Göbekli Tepe was inscribed on the World Heritage List."],["Ongoing","Excavation and interpretation","Archaeologists continue to investigate construction phases and use."]],"147":[["1200–1500 CE","Nan Madol's monumental phase","The islets and stone complexes developed as the ceremonial centre of the Saudeleur dynasty."],["1820s","Residential use declines","UNESCO records the end of residential use while traditional and religious significance continued."],["2016","World Heritage inscription and Danger listing","Nan Madol was inscribed on the World Heritage List and the List of World Heritage in Danger."],["Ongoing","Conservation concerns","Siltation, mangrove growth, storm surge and deterioration threaten the remains."]],"148":[["11th century","Great Zimbabwe founded","Shona ancestors established the settlement that developed into a major stone-built city."],["14th century","Regional political and trading centre","The city reached its height and participated in regional and Indian Ocean trade."],["Around 1450","Capital gradually abandoned","UNESCO describes the abandonment of the capital and the rise of other regional centres."],["1986","UNESCO World Heritage inscription","Great Zimbabwe was inscribed for its testimony to Shona civilisation."]],"149":[["June 1992","First chambers exposed","Local residents drained ponds at Fenghuang Hill and revealed large rock-cut chambers."],["Late 1992","Wider complex surveyed","Local authorities and researchers documented additional chambers, with 24 recorded."],["2005","Provincial heritage protection","Zhejiang included the Xiaonanhai Stone Chambers in a protected heritage list."],["Ongoing","Purpose and chronology investigated","Researchers continue to examine construction methods, engineering and original function."]],"150":[["1911","Red discharge observed","The feature was noted during Scott's Terra Nova expedition; early observers proposed red algae."],["1960s","Iron-rich saline discharge described","Scientific work identified a saline, iron-rich discharge."],["2003","Subglacial brine explanation developed","Research advanced an explanation involving ancient seawater and iron-rich brine beneath Taylor Glacier."],["2014","Brine sampled within the glacier","Researchers used clean-entry techniques and an IceMole probe."],["2026","Further microbial evidence published","Research reported a relict marine microbial community associated with the brine-fed system."]],"151":[["19th–20th centuries","Lake Hillier becomes widely known","Its vivid pink appearance attracted scientific and public attention."],["2022","Metagenomic study published","Researchers described pigment-producing microbes in the hypersaline lake."],["2022","Colour fades after heavy rainfall","Tourism Western Australia reports rainfall diluted salinity and the bright pink colour faded."],["Ongoing","Colour remains variable","Appearance depends on salinity, microorganisms, sunlight and rainfall."]],"152":[["Around 60 million years ago","Concretions form in marine mudstone","The boulders formed within sediment on an ancient sea floor."],["Ongoing geological process","Coastal erosion exposes the boulders","Wave action and erosion reveal the harder concretions along Koekohe Beach."],["Modern era","Geological and cultural accounts documented","The boulders are recognised as a geological feature and part of local Māori tradition."]],"153":[["19th century","Serpent Mound enters scholarly record","The earthwork was mapped and brought to wider scholarly attention."],["1880s","Frederic Ward Putnam investigates","The Harvard archaeologist excavated and worked to preserve the effigy."],["1991","Radiocarbon dating supports a later date","Excavation produced dates associated with the Fort Ancient period."],["2014","Further dating arguments published","Additional interpretations renewed debate about an earlier Adena association."],["Ongoing","Construction date remains debated","Ohio History Connection notes more work is needed to clarify age and builders."]],"154":[["4th century onward","Christian communities inhabit Cappadocia","UNESCO describes early monastic activity and rock-hewn sanctuaries in the region."],["9th–10th centuries","Major Derinkuyu development estimated","Türkiye's Ministry of Culture dates major construction to this period."],["1985","Cappadocia inscribed by UNESCO","The wider Göreme and Cappadocia property was inscribed as a World Heritage site."],["Modern era","Underground city interpreted for visitors","Derinkuyu became one of the best-known subterranean towns in Cappadocia."]],"155":[["15th century","Inca construction begins","Construction is associated with Pachacuti and continued under later Inca rulers."],["16th century","Colonial reuse of masonry","Many smaller stones were removed and reused in Cusco, while the largest blocks remained."],["1982","National cultural heritage recognition","Saqsaywaman received formal national heritage recognition in Peru."],["2006","Archaeological park boundary formalised","The site received further official delimitation and protection measures."],["2024–2030","Updated master plan","Peru's Ministry of Culture published a new master plan for the archaeological park."]]});
+
+const globalTimelineSearch=document.getElementById('globalTimelineSearch');
+const globalTimelinePeriod=document.getElementById('globalTimelinePeriod');
+const globalTimelineCategory=document.getElementById('globalTimelineCategory');
+const globalTimelineCountry=document.getElementById('globalTimelineCountry');
+const globalTimelineSort=document.getElementById('globalTimelineSort');
+const globalTimelineList=document.getElementById('globalTimelineList');
+let globalTimelineEvents=[];
+function timelineApproxYear(label){
+ const value=String(label||'').trim();
+ const era=value.match(/(\d{1,4})(?:\s*(BCE|BC|CE|AD))?/i);
+ if(era){let year=Number(era[1]);if(/BCE|BC/i.test(era[2]||''))year=-year;return year}
+ const century=value.match(/(\d{1,2})(?:st|nd|rd|th)\s+centur/i);
+ if(century){const n=Number(century[1]);return (n-1)*100+50}
+ if(/ancient|prehistoric|neolithic|palaeolithic|paleolithic/i.test(value))return -100000;
+ if(/modern era|modern period|contemporary|ongoing|present day/i.test(value))return 2000;
+ return null;
+}
+function timelinePeriodForYear(year){
+ if(year===null)return 'undated';
+ if(year<500)return 'ancient';
+ if(year<1500)return 'medieval';
+ if(year<1800)return 'early-modern';
+ if(year<1945)return 'modern';
+ return 'contemporary';
+}
+function buildGlobalTimeline(){
+ const byId=new Map(places.map(place=>[String(place.id),place]));
+ globalTimelineEvents=[];
+ Object.entries(historyData||{}).forEach(([id,events])=>{
+  const place=byId.get(String(id));if(!place||!Array.isArray(events))return;
+  events.forEach((event,index)=>{
+   if(!Array.isArray(event))return;
+   const date=String(event[0]??'Date not recorded');
+   const year=timelineApproxYear(date);
+   globalTimelineEvents.push({id:String(id),place:place.name,date,title:String(event[1]??'Historical note'),detail:String(event[2]??''),year,period:timelinePeriodForYear(year),index});
+  });
+ });
+ const fill=(select,values)=>{if(!select)return;[...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b)).forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;select.append(option)})};
+ fill(globalTimelineCategory,places.map(p=>p.cat));
+ fill(globalTimelineCountry,places.map(p=>p.country));
+ const total=document.getElementById('globalTimelineTotal');if(total)total.textContent=globalTimelineEvents.length.toLocaleString();
+}
+function renderGlobalTimeline(){
+ if(!globalTimelineList)return;
+ if(!globalTimelineEvents.length)buildGlobalTimeline();
+ const query=(globalTimelineSearch.value||'').trim().toLowerCase();
+ const period=globalTimelinePeriod.value,category=globalTimelineCategory.value,country=globalTimelineCountry.value;
+ const results=globalTimelineEvents.filter(event=>{
+  const place=places.find(p=>String(p.id)===event.id);if(!place)return false;
+  if(period&&event.period!==period)return false;
+  if(category&&place.cat!==category)return false;
+  if(country&&place.country!==country)return false;
+  if(query&&!([event.date,event.title,event.detail,place.name,place.country,place.cat,String(place.lat),String(place.lon)].join(' ').toLowerCase().includes(query)))return false;
+  return true;
+ });
+ results.sort((a,b)=>{
+  const av=a.year===null?(globalTimelineSort.value==='newest'?Infinity:-Infinity):a.year;
+  const bv=b.year===null?(globalTimelineSort.value==='newest'?Infinity:-Infinity):b.year;
+  return globalTimelineSort.value==='newest'?(bv-av||a.place.localeCompare(b.place)||a.index-b.index):(av-bv||a.place.localeCompare(b.place)||a.index-b.index);
+ });
+ const count=document.getElementById('globalTimelineCount');
+ if(count)count.textContent='Showing '+results.length.toLocaleString()+' of '+globalTimelineEvents.length.toLocaleString()+' recorded events';
+ globalTimelineList.replaceChildren();
+ if(!results.length){const empty=document.createElement('div');empty.className='global-timeline-empty';empty.textContent='No timeline events match these filters. Try another period, category or search term.';globalTimelineList.append(empty);return}
+ const fragment=document.createDocumentFragment();
+ results.forEach(event=>{
+  const place=places.find(p=>String(p.id)===event.id);if(!place)return;
+  const card=document.createElement('article');card.className='global-timeline-item';
+  const date=document.createElement('div');date.className='global-timeline-date';date.textContent=event.date;
+  const content=document.createElement('div');content.className='global-timeline-event';
+  const title=document.createElement('h3');title.textContent=event.title;
+  const detail=document.createElement('p');detail.textContent=event.detail;
+  const location=document.createElement('div');location.className='global-timeline-place';location.textContent=place.name+' · '+place.country+' · '+place.cat;
+  content.append(title,detail,location);
+  const open=document.createElement('button');open.type='button';open.className='global-timeline-open';open.textContent='VIEW LOCATION';open.dataset.timelinePlace=event.id;open.setAttribute('aria-label','View '+place.name+' on the globe');
+  card.append(date,content,open);fragment.append(card);
+ });
+ globalTimelineList.append(fragment);
+}
+function openTimelineLocation(id){
+ const place=places.find(p=>String(p.id)===String(id));if(!place)return;
+ switchMainView('globe');
+ showDiscovery(place);
+}
+
 function renderHistoryTimeline(p){
  const track=document.getElementById('historyTrack');
  const current=document.getElementById('historyCurrent');
@@ -5645,6 +5791,8 @@ const archiveView=document.getElementById('archiveView');
 const globeView=document.getElementById('globeView');
 const globeNav=document.getElementById('globeNav');
 const archiveNav=document.getElementById('archiveNav');
+const timelineNav=document.getElementById('timelineNav');
+const globalTimelineView=document.getElementById('globalTimelineView');
 const savedNav=document.getElementById('savedNav');
 const submitNav=document.getElementById('submitNav');
 const submitView=document.getElementById('submitView');
@@ -5686,22 +5834,25 @@ function clearArchiveFilters(clearQuery=true){
   archiveHemisphere.value='';archiveStatus.value='';archiveEnvironment.value='';archiveEvidence.value='';
 }
 function switchMainView(view){
-  const next=view==='saved'?'saved':view==='archive'?'archive':view==='submit'?'submit':'globe';
+  const next=view==='saved'?'saved':view==='archive'?'archive':view==='timeline'?'timeline':view==='submit'?'submit':'globe';
   archiveSavedOnly=next==='saved';
   submitView.hidden=next!=='submit';
+  globalTimelineView.hidden=next!=='timeline';
   if(next==='saved')clearArchiveFilters(true);
   globeView.hidden=next!=='globe';
   archiveView.hidden=!(next==='archive'||next==='saved');
   globeNav.classList.toggle('active',next==='globe');
   archiveNav.classList.toggle('active',next==='archive');
+  timelineNav.classList.toggle('active',next==='timeline');
   savedNav.classList.toggle('active',next==='saved');
   submitNav.classList.toggle('active',next==='submit');
   globeNav.setAttribute('aria-pressed',String(next==='globe'));
   archiveNav.setAttribute('aria-pressed',String(next==='archive'));
+  timelineNav.setAttribute('aria-pressed',String(next==='timeline'));
   savedNav.setAttribute('aria-pressed',String(next==='saved'));
   submitNav.setAttribute('aria-pressed',String(next==='submit'));
   document.getElementById('backToGlobe').classList.remove('visible');
-  if(next==='globe')render();else if(next==='archive'||next==='saved')renderArchive();
+  if(next==='globe')render();else if(next==='archive'||next==='saved')renderArchive();else if(next==='timeline')renderGlobalTimeline();
   updateBackToGlobeVisibility();
   window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 }
@@ -5806,6 +5957,10 @@ document.addEventListener('click',event=>{
 document.addEventListener('keydown',event=>{const v=document.getElementById('evidenceViewer');if(!v?.classList.contains('is-open'))return;if(event.key==='Escape')closeEvidenceViewer();if(event.key==='ArrowRight'){evidenceViewerState.index=(evidenceViewerState.index+1)%evidenceViewerState.items.length;renderEvidenceViewer()}if(event.key==='ArrowLeft'){evidenceViewerState.index=(evidenceViewerState.index-1+evidenceViewerState.items.length)%evidenceViewerState.items.length;renderEvidenceViewer()}});
 globeNav.addEventListener('click',()=>switchMainView('globe'));
 archiveNav.addEventListener('click',()=>switchMainView('archive'));
+timelineNav.addEventListener('click',()=>switchMainView('timeline'));
+[globalTimelineSearch,globalTimelinePeriod,globalTimelineCategory,globalTimelineCountry,globalTimelineSort].forEach(control=>control.addEventListener(control===globalTimelineSearch?'input':'change',renderGlobalTimeline));
+document.getElementById('globalTimelineReset').addEventListener('click',()=>{globalTimelineSearch.value='';globalTimelinePeriod.value='';globalTimelineCategory.value='';globalTimelineCountry.value='';globalTimelineSort.value='oldest';renderGlobalTimeline()});
+globalTimelineList.addEventListener('click',event=>{const button=event.target.closest('[data-timeline-place]');if(button)openTimelineLocation(button.dataset.timelinePlace)});
 document.querySelectorAll('[data-archive-collection]').forEach(button=>button.addEventListener('click',()=>{archiveCollection=button.dataset.archiveCollection||'all';document.querySelectorAll('[data-archive-collection]').forEach(x=>x.setAttribute('aria-pressed',String(x===button)));if(archiveSort&&archiveSort.value==='relevance'&&archiveCollection==='recent')archiveSort.value='newest';renderArchive()}));
 if(archiveSort)archiveSort.addEventListener('change',renderArchive);
 savedNav.addEventListener('click',()=>switchMainView('saved'));
