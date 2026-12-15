@@ -171,4 +171,19 @@ pass('Responsive viewport, breakpoints, safe areas, touch targets and mobile vie
 assert.match(html, /archiveView\.hidden=!\(next==='archive'\|\|next==='saved'\)/, 'Archive view visibility guard is missing');
 pass('Globe, navigation, history, submission and accessibility safeguards are present');
 
+// Search interface hierarchy: common filters stay visible; specialist filters are disclosed on demand.
+assert.match(html, /class="toolbar search-primary"/, 'Primary search controls are missing');
+for (const id of ['mainCategory','status','mainAdvancedFilters','mainLens','archiveSearch','archiveCategory','archiveStatus','archiveCountry','archiveContinent','archiveHemisphere','archiveEnvironment','archiveEvidence']) {
+  assert.ok(idSet.has(id), 'Search interface control is missing: ' + id);
+}
+assert.match(html, /<details class="search-advanced" id="mainAdvancedFilters">/, 'Globe search advanced filters are not progressively disclosed');
+assert.match(html, /<details class="archive-advanced">/, 'Archive advanced filters are not progressively disclosed');
+assert.match(html, /mainCategory\.addEventListener\('change'/, 'Main category dropdown is not wired to filtering');
+assert.match(html, /mainLens\.addEventListener\('change'/, 'Main investigation lens dropdown is not wired to filtering');
+assert.doesNotMatch(html, /id="filters"|id="lenses"/, 'Legacy category or lens chip groups remain in the search interface');
+assert.match(html, /\.search-primary\{display:grid/, 'Simplified primary search layout is missing');
+assert.match(html, /\.archive-advanced-grid\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)\}/, 'Archive advanced filters lack a structured grid');
+assert.match(html, /@media\(max-width:520px\)[\s\S]*?\.search-advanced-grid,.archive-advanced-grid\{grid-template-columns:1fr\}/, 'Advanced search controls do not stack on narrow phones');
+pass('Simplified search hierarchy, advanced filter disclosure and responsive layouts are present');
+
 console.log('\nAll stability checks passed.');
