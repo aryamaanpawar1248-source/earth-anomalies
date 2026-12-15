@@ -114,8 +114,8 @@ for (const place of places) {
   }
   assert.ok(Array.isArray(historyData[place.id]) && historyData[place.id].length, 'Discovery ' + place.id + ' has no historical timeline');
 }
-assert.equal(places.length, 155, 'Expected 155 catalogue entries after the latest expansion');
-for (const id of ['146','147','148','149','150','151','152','153','154','155']) {
+assert.equal(places.length, 164, 'Expected 164 catalogue entries after the latest expansion');
+for (const id of ['146','147','148','149','150','151','152','153','154','155','156','157','158','159','160','161','162','163','164']) {
   assert.ok(researchNotes[id] && historyData[id], 'New discovery ' + id + ' is missing its research profile or timeline');
 }
 pass('All 155 discoveries have complete research dossiers, valid source URLs and historical timelines');
