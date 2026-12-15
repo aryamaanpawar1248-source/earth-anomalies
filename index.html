@@ -784,6 +784,7 @@ html[data-theme="light"] .search-advanced,html[data-theme="light"] .archive-adva
 .timeline-explorer-total{border:1px solid var(--line);border-radius:14px;padding:14px 20px;min-width:130px;text-align:center;background:var(--panel)}
 .timeline-explorer-total strong{display:block;font-size:28px;color:var(--accent);line-height:1.2}
 .timeline-explorer-total span{font-size:9px;letter-spacing:.12em;color:var(--muted);font-weight:800}
+.timeline-explorer-total small{display:block;margin-top:5px;font-size:9px;color:var(--muted)}
 .timeline-explorer-controls{display:grid;grid-template-columns:minmax(260px,2fr) repeat(3,minmax(150px,1fr));gap:10px;margin:24px 0 14px}
 .timeline-explorer-controls input,.timeline-explorer-controls select,.timeline-explorer-toolbar select{width:100%;min-width:0;min-height:46px;padding:11px 13px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text)}
 .timeline-explorer-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0;color:var(--muted);font-size:12px}
@@ -903,7 +904,7 @@ html[data-theme="light"] .global-timeline-item{background:#fff}
 <section id="globalTimelineView" class="global-timeline-view" hidden aria-labelledby="globalTimelineTitle">
  <div class="timeline-explorer-heading">
   <div><div class="eyebrow">THE ATLAS IN CHRONOLOGY</div><h1 id="globalTimelineTitle">Global <span>Timeline</span></h1><p>Explore the recorded history of discoveries across the atlas, from ancient construction and geological events to modern investigations. Select any event to open its location on the globe.</p></div>
-  <div class="timeline-explorer-total"><strong id="globalTimelineTotal">0</strong><span>RECORDED EVENTS</span></div>
+  <div class="timeline-explorer-total"><strong id="globalTimelineTotal">0</strong><span>RECORDED EVENTS</span><small id="globalTimelineCoverage">Loading location coverage…</small></div>
  </div>
  <div class="timeline-explorer-controls">
   <input id="globalTimelineSearch" type="search" placeholder="Search events, places, countries or historical details…" aria-label="Search global timeline">
@@ -4827,10 +4828,20 @@ const globalTimelineList=document.getElementById('globalTimelineList');
 let globalTimelineEvents=[];
 function timelineApproxYear(label){
  const value=String(label||'').trim();
- const era=value.match(/(\d{1,4})(?:\s*(BCE|BC|CE|AD))?/i);
- if(era){let year=Number(era[1]);if(/BCE|BC/i.test(era[2]||''))year=-year;return year}
- const century=value.match(/(\d{1,2})(?:st|nd|rd|th)\s+centur/i);
- if(century){const n=Number(century[1]);return (n-1)*100+50}
+ const million=value.match(/([\d,.]+)\s*million\s+years?\s+ago/i);
+ if(million)return -Number(million[1].replace(/,/g,''))*1000000;
+ const thousand=value.match(/([\d,.]+)\s+thousand\s+years?\s+ago/i);
+ if(thousand)return 2026-Number(thousand[1].replace(/,/g,''))*1000;
+ const yearsAgo=value.match(/([\d,.]+)\s+years?\s+ago/i);
+ if(yearsAgo)return 2026-Number(yearsAgo[1].replace(/,/g,''));
+ const century=value.match(/(\d{1,2})(?:st|nd|rd|th)(?:\s*[–-]\s*\d{1,2}(?:st|nd|rd|th))?\s+centur/i);
+ if(century){const n=Number(century[1]);const year=(n-1)*100+50;return /BCE|BC/i.test(value)?-year:year}
+ const explicitEra=value.match(/([\d,]{1,8})\s*(BCE|BC|CE|AD)\b/i);
+ if(explicitEra){const year=Number(explicitEra[1].replace(/,/g,''));return /BCE|BC/i.test(explicitEra[2])?-year:year}
+ const millennium=value.match(/(\d{1,2})(?:st|nd|rd|th)\s+millennium/i);
+ if(millennium){const year=(Number(millennium[1])-1)*1000+500;return /BCE|BC/i.test(value)?-year:year}
+ const yearMatch=value.match(/(?:^|\D)(\d{3,4})(?:s)?(?:\s*(?:onward|onwards|CE|AD))?/i);
+ if(yearMatch)return Number(yearMatch[1]);
  if(/ancient|prehistoric|neolithic|palaeolithic|paleolithic/i.test(value))return -100000;
  if(/modern era|modern period|contemporary|ongoing|present day/i.test(value))return 2000;
  return null;
@@ -4858,7 +4869,7 @@ function buildGlobalTimeline(){
  const fill=(select,values)=>{if(!select)return;[...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b)).forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;select.append(option)})};
  fill(globalTimelineCategory,places.map(p=>p.cat));
  fill(globalTimelineCountry,places.map(p=>p.country));
- const total=document.getElementById('globalTimelineTotal');if(total)total.textContent=globalTimelineEvents.length.toLocaleString();
+ const total=document.getElementById('globalTimelineTotal');if(total)total.textContent=globalTimelineEvents.length.toLocaleString();const coverage=document.getElementById('globalTimelineCoverage');if(coverage){const covered=new Set(globalTimelineEvents.map(event=>event.id)).size;coverage.textContent=covered+' of '+places.length+' locations';}
 }
 function renderGlobalTimeline(){
  if(!globalTimelineList)return;
@@ -4879,7 +4890,7 @@ function renderGlobalTimeline(){
   return globalTimelineSort.value==='newest'?(bv-av||a.place.localeCompare(b.place)||a.index-b.index):(av-bv||a.place.localeCompare(b.place)||a.index-b.index);
  });
  const count=document.getElementById('globalTimelineCount');
- if(count)count.textContent='Showing '+results.length.toLocaleString()+' of '+globalTimelineEvents.length.toLocaleString()+' recorded events';
+ if(count){const covered=new Set(globalTimelineEvents.map(event=>event.id)).size;count.textContent='Showing '+results.length.toLocaleString()+' of '+globalTimelineEvents.length.toLocaleString()+' events · Timeline data for '+covered+' of '+places.length+' locations';}
  globalTimelineList.replaceChildren();
  if(!results.length){const empty=document.createElement('div');empty.className='global-timeline-empty';empty.textContent='No timeline events match these filters. Try another period, category or search term.';globalTimelineList.append(empty);return}
  const fragment=document.createDocumentFragment();
