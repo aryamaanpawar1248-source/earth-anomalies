@@ -186,4 +186,27 @@ assert.match(html, /\.archive-advanced-grid\{grid-template-columns:repeat\(3,min
 assert.match(html, /@media\(max-width:520px\)[\s\S]*?\.search-advanced-grid,.archive-advanced-grid\{grid-template-columns:1fr\}/, 'Advanced search controls do not stack on narrow phones');
 pass('Simplified search hierarchy, advanced filter disclosure and responsive layouts are present');
 
+// Global chronological timeline explorer.
+for (const id of ['timelineNav','globalTimelineView','globalTimelineSearch','globalTimelinePeriod','globalTimelineCategory','globalTimelineCountry','globalTimelineSort','globalTimelineList','globalTimelineReset','globalTimelineTotal','globalTimelineCoverage','globalTimelineCount']) {
+  assert.ok(idSet.has(id), 'Global timeline UI element is missing: ' + id);
+}
+assert.match(html, /timelineNav\.addEventListener\('click',\(\)=>switchMainView\('timeline'\)\)/, 'Timeline navigation is not wired');
+assert.match(html, /view==='timeline'\?'timeline'/, 'Main view switch does not recognise the timeline view');
+assert.match(html, /Object\.entries\(historyData\|\|\{\}\)/, 'Global timeline does not aggregate the existing history data');
+assert.match(html, /globalTimelinePeriod\.addEventListener/, 'Timeline period filter is not wired');
+assert.match(html, /globalTimelineCategory\.addEventListener/, 'Timeline category filter is not wired');
+assert.match(html, /globalTimelineCountry\.addEventListener/, 'Timeline country filter is not wired');
+assert.match(html, /data-timeline-place/, 'Timeline events do not provide a location jump action');
+assert.match(html, /Timeline data for '\+covered\+' of '\+places\.length\+' locations/, 'Timeline coverage is not disclosed');
+const timelineParserSource = scripts.join('\n').match(/function timelineApproxYear\(label\)\{[\s\S]*?\n\}/)?.[0];
+assert.ok(timelineParserSource, 'Timeline date parser is missing');
+const timelineApproxYear = new Function(timelineParserSource + '; return timelineApproxYear;')();
+assert.equal(timelineApproxYear('1 July 1941'), 1941, 'Full dates should sort by their year, not day');
+assert.equal(timelineApproxYear('4th century onward'), 350, 'Century dates should use an approximate midpoint');
+assert.equal(timelineApproxYear('9th–10th centuries'), 900, 'Century ranges should use an approximate midpoint');
+assert.equal(timelineApproxYear('c. 500 BCE–500 CE'), -500, 'BCE dates should sort before CE dates');
+assert.equal(timelineApproxYear('~100 million years ago'), -100000000, 'Geological timescales should remain ancient');
+assert.equal(timelineApproxYear('Modern era'), null, 'Broad era labels must not be assigned fabricated exact years');
+pass('Global timeline navigation, filters, location jumps and approximate chronology are validated');
+
 console.log('\nAll stability checks passed.');
