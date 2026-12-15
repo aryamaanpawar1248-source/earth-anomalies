@@ -132,6 +132,10 @@ assert.match(html, /evidence-viewer-stage\.compare\{grid-template-columns:1fr\}/
 assert.match(html, /submit-form input[^}]*font-size:16px|submit-form input[^}]*font-size:\s*16px/, 'Mobile form fields may trigger iOS focus zoom');
 assert.match(html, /pointer:coarse/, 'Touch-device control sizing is missing');
 assert.match(html, /orientation:landscape\) and \(max-height:500px\) and \(pointer:coarse\)/, 'Short landscape touch-screen layout is missing');
+assert.match(html, /orientationchange',resizeGlobe/, 'Globe does not remeasure after device orientation changes');
+assert.match(html, /new ResizeObserver\(resizeGlobe\)/, 'Globe does not observe container-size changes such as iPad split view');
+assert.match(html, /getBoundingClientRect\(\);[\s\S]*?globe\.width\(width\)\.height\(height\)/, 'Globe resize does not use its measured container dimensions');
+assert.equal((html.match(/<button\b(?![^>]*\btype\s*=)[^>]*>/gi) || []).length, 0, 'Every button must declare an explicit type');
 pass('Responsive viewport, breakpoints, safe areas, touch targets and mobile viewer safeguards are present');
 assert.match(html, /archiveView\.hidden=!\(next==='archive'\|\|next==='saved'\)/, 'Archive view visibility guard is missing');
 pass('Globe, navigation, history, submission and accessibility safeguards are present');
