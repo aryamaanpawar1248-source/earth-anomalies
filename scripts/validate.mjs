@@ -118,7 +118,7 @@ assert.equal(places.length, 164, 'Expected 164 catalogue entries after the lates
 for (const id of ['146','147','148','149','150','151','152','153','154','155','156','157','158','159','160','161','162','163','164']) {
   assert.ok(researchNotes[id] && historyData[id], 'New discovery ' + id + ' is missing its research profile or timeline');
 }
-pass('All 155 discoveries have complete research dossiers, valid source URLs and historical timelines');
+pass('All ' + places.length + ' discoveries have complete research dossiers, valid source URLs and historical timelines');
 
 // Nearby discovery distances must use the place-to-place helper, not the
 // four-coordinate search-radius overload declared elsewhere in the app.
