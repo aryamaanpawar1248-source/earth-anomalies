@@ -193,9 +193,7 @@ for (const id of ['timelineNav','globalTimelineView','globalTimelineSearch','glo
 assert.match(html, /timelineNav\.addEventListener\('click',\(\)=>switchMainView\('timeline'\)\)/, 'Timeline navigation is not wired');
 assert.match(html, /view==='timeline'\?'timeline'/, 'Main view switch does not recognise the timeline view');
 assert.match(html, /Object\.entries\(historyData\|\|\{\}\)/, 'Global timeline does not aggregate the existing history data');
-assert.match(html, /globalTimelinePeriod\.addEventListener/, 'Timeline period filter is not wired');
-assert.match(html, /globalTimelineCategory\.addEventListener/, 'Timeline category filter is not wired');
-assert.match(html, /globalTimelineCountry\.addEventListener/, 'Timeline country filter is not wired');
+assert.match(html, /\[globalTimelineSearch,globalTimelinePeriod,globalTimelineCategory,globalTimelineCountry,globalTimelineSort\]\.forEach\(control=>control\.addEventListener/, 'Timeline search and filters are not wired');
 assert.match(html, /data-timeline-place/, 'Timeline events do not provide a location jump action');
 assert.match(html, /Timeline data for '\+covered\+' of '\+places\.length\+' locations/, 'Timeline coverage is not disclosed');
 const timelineParserSource = scripts.join('\n').match(/function timelineApproxYear\(label\)\{[\s\S]*?\n\}/)?.[0];
