@@ -776,8 +776,8 @@ html[data-theme="light"] .globe-shell{background-image:radial-gradient(ellipse a
 
 <div class="toolbar"><input id="search" type="search" list="anomalySearchSuggestions" placeholder="Search clues or paste coordinates (lat, lon)…" aria-label="Search all anomaly records" autocomplete="off"><select id="country"><option value="">All countries</option></select><select id="status" aria-label="Filter by investigation status"><option value="">All investigation statuses</option><option>Unidentified</option><option>Under investigation</option><option>Partially identified</option><option>Explained</option><option>Identified</option><option>Disputed</option><option>Imagery artefact</option></select><select id="mainContinent" aria-label="Filter by continent"><option value="">All continents</option><option>Africa</option><option>Asia</option><option>Europe</option><option>North America</option><option>South America</option><option>Oceania</option><option>Antarctica</option></select><select id="mainEnvironment" aria-label="Filter by environment"><option value="">All environments</option><option value="land">Land</option><option value="coastal">Coastal / surface water</option><option value="underwater">Underwater</option><option value="unknown">Unclassified</option></select><select id="mainEvidence" aria-label="Filter by evidence availability"><option value="">Any evidence availability</option><option value="documented">Documented source / evidence</option><option value="imagery">Location imagery</option><option value="both">Both documentation and imagery</option><option value="neither">Neither recorded</option></select></div><div class="active-filter-bar" id="mainActiveFilters" aria-live="polite"><span id="mainFilterSummary">No filters active</span><button type="button" id="mainClearFilters" class="archive-clear" hidden>CLEAR FILTERS</button></div>
 <datalist id="anomalySearchSuggestions"></datalist>
-<div class="filters" id="filters"><button class="chip active" data-cat="All">All discoveries</button><button class="chip" data-cat="Geographical formations">Geographical formations</button><button class="chip" data-cat="Abandoned places">Abandoned places</button><button class="chip" data-cat="Man-made structures">Man-made structures</button><button class="chip" data-cat="Ocean & underwater">Ocean & underwater</button><button class="chip" data-cat="Optical illusions">Optical illusions</button><button class="chip" data-cat="Unusual objects">Unusual objects</button><button class="chip" data-cat="Mysteries">Mysteries</button><button class="chip" data-cat="Dark history & abandoned places">Dark history & abandoned places</button></div>
-<div class="section-head lens-section-head"><h2>Investigation lenses</h2><span>Choose a lens to filter discoveries by theme, atmosphere or the questions surrounding them.</span></div><div class="filters" id="lenses"><button class="chip active" data-lens="All">All lenses</button><button class="chip" data-lens="Dark history">Dark history</button><button class="chip" data-lens="Unsettling locations">Unsettling locations</button><button class="chip" data-lens="Unexplained claims">Unexplained claims</button><button class="chip" data-lens="Restricted locations">Restricted locations</button></div>
+<div class="filters" id="filters"><button type="button" class="chip active" data-cat="All">All discoveries</button><button type="button" class="chip" data-cat="Geographical formations">Geographical formations</button><button type="button" class="chip" data-cat="Abandoned places">Abandoned places</button><button type="button" class="chip" data-cat="Man-made structures">Man-made structures</button><button type="button" class="chip" data-cat="Ocean & underwater">Ocean & underwater</button><button type="button" class="chip" data-cat="Optical illusions">Optical illusions</button><button type="button" class="chip" data-cat="Unusual objects">Unusual objects</button><button type="button" class="chip" data-cat="Mysteries">Mysteries</button><button type="button" class="chip" data-cat="Dark history & abandoned places">Dark history & abandoned places</button></div>
+<div class="section-head lens-section-head"><h2>Investigation lenses</h2><span>Choose a lens to filter discoveries by theme, atmosphere or the questions surrounding them.</span></div><div class="filters" id="lenses"><button type="button" class="chip active" data-lens="All">All lenses</button><button type="button" class="chip" data-lens="Dark history">Dark history</button><button type="button" class="chip" data-lens="Unsettling locations">Unsettling locations</button><button type="button" class="chip" data-lens="Unexplained claims">Unexplained claims</button><button type="button" class="chip" data-lens="Restricted locations">Restricted locations</button></div>
 <div class="section-head globe-section-head"><h2>Global locations</h2><span>Select a marker to investigate a location, or use Surprise Me to uncover a random discovery.</span></div><div class="globe-shell"><div class="globe-scene-label" aria-hidden="true"><span></span> ORBITAL VIEW · GLOBAL ATLAS</div><div id="globe" aria-label="Interactive 3D satellite globe showing Earth anomaly locations"></div><div class="globe-explore-actions"><button type="button" class="random-explore surprise-explore" id="surpriseExplore" aria-label="Surprise me with a random anomaly"><span aria-hidden="true">✦</span> SURPRISE ME</button><button type="button" class="random-explore" id="randomExplore" aria-label="Explore random coordinates"><span aria-hidden="true">⤨</span> RANDOM LOCATION</button></div><div class="globe-help">Drag to rotate · Scroll or pinch to zoom</div><div class="globe-controls" aria-label="Globe navigation controls"><button type="button" id="zoomIn" aria-label="Zoom in" title="Zoom in">+</button><button type="button" id="zoomOut" aria-label="Zoom out" title="Zoom out">−</button><button type="button" id="resetGlobe" class="globe-reset" aria-label="Reset globe view" title="Reset globe view">RESET</button><button type="button" id="fullscreenGlobe" class="globe-fullscreen" aria-label="Enter full screen globe" title="Full screen">⛶</button></div></div><div id="globeInfo">Select a marker on the globe to inspect a discovery.</div>
 <section class="history-section" id="historySection"><div class="history-kicker">THE PLACE THROUGH TIME</div><h2>Historical Timeline</h2><p class="history-intro">Select a discovery to trace its documented history. Dates describe events at the place, not the capture dates of satellite images.</p><div class="history-current" id="historyCurrent">Awaiting a discovery selection</div><div class="history-track" id="historyTrack"><div class="history-empty">Choose a location on the globe or in the discovery index to load its timeline.</div></div><div class="history-foot">This is a historical record timeline, not a historical-imagery playback control. For dated satellite imagery, open the location in Google Earth and use its Historical Imagery feature where available.</div></section>
 
@@ -4880,11 +4880,29 @@ try{
     globeCanvas.style.userSelect='none';
   }
   if(globeRenderer&&typeof globeRenderer.setClearColor==='function')globeRenderer.setClearColor(0x000000,0);
-  window.addEventListener('resize',()=>{
+  // Re-measure the globe when its container changes, not only when the
+  // browser window resizes. This covers iPad split view, orientation changes,
+  // responsive panels and fullscreen transitions.
+  let globeResizeFrame=null;
+  const resizeGlobe=()=>{
     if(!globe)return;
-    try{globe.width(globeEl.clientWidth).height(globeEl.clientHeight)}
-    catch(error){console.warn('Globe resize could not complete; the discovery archive remains available:',error)}
-  });
+    if(globeResizeFrame!==null)cancelAnimationFrame(globeResizeFrame);
+    globeResizeFrame=requestAnimationFrame(()=>{
+      globeResizeFrame=null;
+      try{
+        const bounds=globeEl.getBoundingClientRect();
+        const width=Math.max(1,Math.round(bounds.width));
+        const height=Math.max(1,Math.round(bounds.height));
+        globe.width(width).height(height);
+      }catch(error){console.warn('Globe resize could not complete; the discovery archive remains available:',error)}
+    });
+  };
+  window.addEventListener('resize',resizeGlobe,{passive:true});
+  window.addEventListener('orientationchange',resizeGlobe,{passive:true});
+  if(typeof ResizeObserver==='function'){
+    const globeResizeObserver=new ResizeObserver(resizeGlobe);
+    globeResizeObserver.observe(globeEl);
+  }
 }catch(error){
   console.error('3D globe unavailable; keeping the discovery archive usable:',error);
   globe=null;
@@ -5536,7 +5554,7 @@ function renderArchive(){
 function ensureEvidenceViewer(){
  let v=document.getElementById('evidenceViewer');if(v)return v;
  v=document.createElement('div');v.id='evidenceViewer';v.className='evidence-viewer';v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');v.setAttribute('aria-label','Evidence image viewer');
- v.innerHTML='<div class="evidence-viewer-dialog"><div class="evidence-viewer-head"><strong class="evidence-viewer-title">Image inspection</strong><button type="button" class="evidence-viewer-close" aria-label="Close">×</button></div><div class="evidence-viewer-stage"><img alt=""></div><div class="evidence-viewer-foot"><span class="evidence-viewer-caption"></span><div class="evidence-viewer-tools"><button data-viewer="prev">← PREVIOUS</button><button data-viewer="next">NEXT →</button><button data-viewer="minus">−</button><button data-viewer="plus">+</button><button data-viewer="compare">COMPARE TWO</button></div></div></div>';document.body.append(v);return v;
+ v.innerHTML='<div class="evidence-viewer-dialog"><div class="evidence-viewer-head"><strong class="evidence-viewer-title">Image inspection</strong><button type="button" class="evidence-viewer-close" aria-label="Close">×</button></div><div class="evidence-viewer-stage"><img alt=""></div><div class="evidence-viewer-foot"><span class="evidence-viewer-caption"></span><div class="evidence-viewer-tools"><button type="button" data-viewer="prev">← PREVIOUS</button><button type="button" data-viewer="next">NEXT →</button><button type="button" data-viewer="minus">−</button><button type="button" data-viewer="plus">+</button><button type="button" data-viewer="compare">COMPARE TWO</button></div></div></div>';document.body.append(v);return v;
 }
 let evidenceViewerState={items:[],index:0,zoom:1,compare:false};
 function renderEvidenceViewer(){
