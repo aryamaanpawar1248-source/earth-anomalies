@@ -75,25 +75,30 @@ function extractObjectLiteral(name) {
 }
 function applyObjectAssignment(target, name) {
   const marker = 'Object.assign(' + name + ',';
-  const at = html.indexOf(marker);
-  if (at < 0) return target;
-  const start = html.indexOf('{', at);
-  let depth = 0, inString = false, escaped = false;
-  for (let i = start; i < html.length; i++) {
-    const char = html[i];
-    if (inString) {
-      if (escaped) escaped = false;
-      else if (char === '\\') escaped = true;
-      else if (char === '"') inString = false;
-      continue;
+  let searchFrom = 0;
+  while (true) {
+    const at = html.indexOf(marker, searchFrom);
+    if (at < 0) break;
+    const start = html.indexOf('{', at);
+    let depth = 0, inString = false, escaped = false;
+    let parsedEnd = -1;
+    for (let i = start; i < html.length; i++) {
+      const char = html[i];
+      if (inString) {
+        if (escaped) escaped = false;
+        else if (char === '\\') escaped = true;
+        else if (char === '"') inString = false;
+        continue;
+      }
+      if (char === '"') { inString = true; continue; }
+      if (char === '{') depth++;
+      if (char === '}' && --depth === 0) { parsedEnd = i; break; }
     }
-    if (char === '"') { inString = true; continue; }
-    if (char === '{') depth++;
-    if (char === '}' && --depth === 0) {
-      return Object.assign(target, new Function('return (' + html.slice(start, i + 1) + ')')());
-    }
+    if (parsedEnd < 0) fail('Could not parse ' + name + ' extension');
+    Object.assign(target, new Function('return (' + html.slice(start, parsedEnd + 1) + ')')());
+    searchFrom = parsedEnd + 1;
   }
-  fail('Could not parse ' + name + ' extension');
+  return target;
 }
 const researchNotes = applyObjectAssignment(extractObjectLiteral('researchNotes'), 'researchNotes');
 const historyData = applyObjectAssignment(extractObjectLiteral('historyData'), 'historyData');
