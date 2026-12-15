@@ -17,7 +17,7 @@ Explore the atlas: https://earth-anomalies.vercel.app/
 
 ## Research scope
 
-The catalogue currently contains **155 discoveries across more than 100 countries and territories**. Entries range from documented archaeological and historical sites to natural formations, imagery artefacts, abandoned places, shipwrecks, military installations and unresolved UAP reports.
+The catalogue currently contains **164 discoveries across more than 100 countries and territories**. Entries range from documented archaeological and historical sites to natural formations, imagery artefacts, abandoned places, shipwrecks, military installations and unresolved UAP reports.
 
 A mystery label does not mean a claim is verified. Each dossier separates observable imagery, documented history, the best-supported explanation and unresolved or disputed claims. Some cases remain genuinely uncertain; others are well explained despite unusual appearances.
 
