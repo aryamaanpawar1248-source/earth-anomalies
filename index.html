@@ -839,7 +839,7 @@ html[data-theme="light"] .global-timeline-item{background:#fff}
 <p id="musicStatus" role="status" aria-live="polite">Playback will start automatically when permitted. Otherwise, tap Play.</p>
 </div>
 <audio id="siteMusic" preload="auto" autoplay loop playsinline></audio>
-</div></div></div><nav class="main-nav" aria-label="Main navigation"><button type="button" class="nav-view active" id="globeNav">GLOBE</button><button type="button" class="nav-view" id="archiveNav">DISCOVERY ARCHIVE</button><button type="button" class="nav-view" id="timelineNav">GLOBAL TIMELINE</button><button type="button" class="nav-view" id="savedNav">SAVED <span id="savedCount">0</span></button><button type="button" class="nav-view" id="submitNav">SUBMIT A FIND</button></nav><small class="nav-tagline">FIELD ATLAS · SATELLITE INVESTIGATIONS</small></div></header>
+</div></div></div><nav class="main-nav" aria-label="Main navigation"><button type="button" class="nav-view active" id="globeNav">GLOBE</button><button type="button" class="nav-view" id="archiveNav">DISCOVERY ARCHIVE</button><button type="button" class="nav-view" id="timelineNav" aria-label="Global timeline explorer">TIMELINE</button><button type="button" class="nav-view" id="savedNav">SAVED <span id="savedCount">0</span></button><button type="button" class="nav-view" id="submitNav">SUBMIT A FIND</button></nav><small class="nav-tagline">FIELD ATLAS · SATELLITE INVESTIGATIONS</small></div></header>
 <main class="wrap">
 <div id="globeView">
 <section class="hero"><div><div class="eyebrow">A GLOBAL ATLAS OF THE UNUSUAL</div><h1>The Earth is<br><span id="heroQuote" class="hero-quote" style="color:var(--accent)">not always what it seems.</span></h1><p>Explore an interactive global atlas of unusual discoveries: mysterious aircraft, abandoned sites, strange structures, underwater anomalies, unexplained objects and extraordinary satellite imagery. Investigate each location through photographs, coordinates, historical records, evidence dossiers and competing explanations.</p></div><aside class="hero-note"><strong>INVESTIGATION PRINCIPLE</strong>Every discovery begins with a question, not an assumption. We distinguish verified facts, plausible explanations and unresolved claims, updating each investigation as stronger evidence emerges.</aside></section>
@@ -4834,17 +4834,15 @@ function timelineApproxYear(label){
  if(thousand)return 2026-Number(thousand[1].replace(/,/g,''))*1000;
  const yearsAgo=value.match(/([\d,.]+)\s+years?\s+ago/i);
  if(yearsAgo)return 2026-Number(yearsAgo[1].replace(/,/g,''));
- const century=value.match(/(\d{1,2})(?:st|nd|rd|th)(?:\s*[–-]\s*\d{1,2}(?:st|nd|rd|th))?\s+centur/i);
- if(century){const n=Number(century[1]);const year=(n-1)*100+50;return /BCE|BC/i.test(value)?-year:year}
+ const century=value.match(/(\d{1,2})(?:st|nd|rd|th)(?:\s*[–-]\s*(\d{1,2})(?:st|nd|rd|th))?\s+centur/i);
+ if(century){const first=Number(century[1]),second=Number(century[2]||century[1]);let year=century[2]?((first-1)*100+second*100)/2:(first-1)*100+50;if(/\blate\b/i.test(value)&&!century[2])year=(first-1)*100+80;if(/\bearly\b/i.test(value)&&!century[2])year=(first-1)*100+20;if(/BCE|BC/i.test(value))year=-year;return year}
  const explicitEra=value.match(/([\d,]{1,8})\s*(BCE|BC|CE|AD)\b/i);
  if(explicitEra){const year=Number(explicitEra[1].replace(/,/g,''));return /BCE|BC/i.test(explicitEra[2])?-year:year}
  const millennium=value.match(/(\d{1,2})(?:st|nd|rd|th)\s+millennium/i);
  if(millennium){const year=(Number(millennium[1])-1)*1000+500;return /BCE|BC/i.test(value)?-year:year}
  const yearMatch=value.match(/(?:^|\D)(\d{3,4})(?:s)?(?:\s*(?:onward|onwards|CE|AD))?/i);
  if(yearMatch)return Number(yearMatch[1]);
- if(/ancient|prehistoric|neolithic|palaeolithic|paleolithic/i.test(value))return -100000;
- if(/modern era|modern period|contemporary|ongoing|present day/i.test(value))return 2000;
- return null;
+  return null;
 }
 function timelinePeriodForYear(year){
  if(year===null)return 'undated';
@@ -4885,9 +4883,10 @@ function renderGlobalTimeline(){
   return true;
  });
  results.sort((a,b)=>{
-  const av=a.year===null?(globalTimelineSort.value==='newest'?Infinity:-Infinity):a.year;
-  const bv=b.year===null?(globalTimelineSort.value==='newest'?Infinity:-Infinity):b.year;
-  return globalTimelineSort.value==='newest'?(bv-av||a.place.localeCompare(b.place)||a.index-b.index):(av-bv||a.place.localeCompare(b.place)||a.index-b.index);
+  if(a.year===null&&b.year!==null)return 1;
+  if(b.year===null&&a.year!==null)return -1;
+  if(a.year===null&&b.year===null)return a.place.localeCompare(b.place)||a.index-b.index;
+  return globalTimelineSort.value==='newest'?(b.year-a.year||a.place.localeCompare(b.place)||a.index-b.index):(a.year-b.year||a.place.localeCompare(b.place)||a.index-b.index);
  });
  const count=document.getElementById('globalTimelineCount');
  if(count){const covered=new Set(globalTimelineEvents.map(event=>event.id)).size;count.textContent='Showing '+results.length.toLocaleString()+' of '+globalTimelineEvents.length.toLocaleString()+' events · Timeline data for '+covered+' of '+places.length+' locations';}
