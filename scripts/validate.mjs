@@ -73,8 +73,30 @@ function extractObjectLiteral(name) {
   }
   fail('Could not parse ' + name + ' object');
 }
-const researchNotes = extractObjectLiteral('researchNotes');
-const historyData = extractObjectLiteral('historyData');
+function applyObjectAssignment(target, name) {
+  const marker = 'Object.assign(' + name + ',';
+  const at = html.indexOf(marker);
+  if (at < 0) return target;
+  const start = html.indexOf('{', at);
+  let depth = 0, inString = false, escaped = false;
+  for (let i = start; i < html.length; i++) {
+    const char = html[i];
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (char === '\\') escaped = true;
+      else if (char === '"') inString = false;
+      continue;
+    }
+    if (char === '"') { inString = true; continue; }
+    if (char === '{') depth++;
+    if (char === '}' && --depth === 0) {
+      return Object.assign(target, new Function('return (' + html.slice(start, i + 1) + ')')());
+    }
+  }
+  fail('Could not parse ' + name + ' extension');
+}
+const researchNotes = applyObjectAssignment(extractObjectLiteral('researchNotes'), 'researchNotes');
+const historyData = applyObjectAssignment(extractObjectLiteral('historyData'), 'historyData');
 for (const place of places) {
   const profile = researchNotes[place.id] || place.research;
   assert.ok(profile, 'Discovery ' + place.id + ' has no research dossier');
@@ -87,7 +109,11 @@ for (const place of places) {
   }
   assert.ok(Array.isArray(historyData[place.id]) && historyData[place.id].length, 'Discovery ' + place.id + ' has no historical timeline');
 }
-pass('All discoveries have complete research dossiers, valid source URLs and historical timelines');
+assert.equal(places.length, 155, 'Expected 155 catalogue entries after the latest expansion');
+for (const id of ['146','147','148','149','150','151','152','153','154','155']) {
+  assert.ok(researchNotes[id] && historyData[id], 'New discovery ' + id + ' is missing its research profile or timeline');
+}
+pass('All 155 discoveries have complete research dossiers, valid source URLs and historical timelines');
 
 // Nearby discovery distances must use the place-to-place helper, not the
 // four-coordinate search-radius overload declared elsewhere in the app.
